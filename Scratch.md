@@ -1,0 +1,1 @@
+The planner chose this on purpose: Scratch is a genuine web-UI-authored page, so watching the first publish delete it is criterion 2 happening on real infrastructure rather than against a fixture. It also settles an open research question with no second round-trip. If you've already made a page under another name, that's fine — just tell me the name.
