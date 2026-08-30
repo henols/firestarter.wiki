@@ -25,3 +25,5 @@ The following reference pages are being moved onto this wiki from the firmware a
 ## Which branch this wiki tracks
 
 This wiki is published from the project's `beta` integration branch, not from a tagged release. A page here can describe behavior that has landed on `beta` but has not yet reached a stable release. If something you read does not match the version you installed, check which branch or release you are running.
+
+HAND EDIT MADE DIRECTLY ON THE WIKI - THIS LINE SHOULD BE DESTROYED BY THE NEXT PUBLISH
