@@ -17,7 +17,7 @@ README for the byte values).
 
 Full investigation history (git mine, inter-rev electrical/mechanical deltas,
 detect-HW schematic narrative, bench measurement evidence) lives in the Firestarter
-meta-repo, which is private — operators do not need it for normal use.
+meta-repo, which is private — the operator does not need these for normal use.
 
 ---
 
