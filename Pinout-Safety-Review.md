@@ -53,9 +53,9 @@ hardcoding.
 
 ---
 
-## What Changed in Phase 58
+## What Changed in This Review
 
-| Category | Before Phase 58 | After Phase 58 |
+| Category | Before | After |
 |----------|-----------------|----------------|
 | 9 AT28C04/16-family chips | Blocked (safety-skip in build_db.py) | Unblocked via DIP24_2816 + algo=0x0D |
 | 10 AM28C16A/CAT28C16A-class chips | In DB with algo=0x0B (configure_eprom), DIP24_2716 — 12V on WE# | Fixed: DIP24_2816 + algo=0x0D, 5V-only |
@@ -69,7 +69,7 @@ hardcoding.
 
 Source-correctness is established by the principled re-derivation and GATE-03. Real-hardware
 write/program validation of the newly unblocked AT28C04/16-family chips is deferred to a future
-milestone (BENCH-01 per REQUIREMENTS.md). The chips are safe to use once hardware validation
+milestone. The chips are safe to use once hardware validation
 is complete.
 
 ---
