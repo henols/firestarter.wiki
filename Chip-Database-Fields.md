@@ -68,7 +68,7 @@ delivered to the socket.
 
 | Field | Meaning |
 |---|---|
-| `algorithm` | The protocol ID — how the chip is driven. See [Protocol ID](Protocol-ID) |
+| `algorithm` | The protocol ID — how the chip is driven. See [Programming Protocols](Programming-Protocols) |
 | `pulse_duration_us` | Programming pulse width, in microseconds |
 | `chip_id_check` | Whether the chip can report a manufacturer and device ID |
 | `chip_id_value` | The ID it should report, when it can |

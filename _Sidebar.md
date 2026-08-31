@@ -2,8 +2,6 @@
 - [Install Beta](Install-Beta)
 - [Testing Chips](Testing-Chips)
 - [Programming-Protocols](Programming-Protocols)
-- [Protocol-ID](Protocol-ID)
-- [Protocol-Flags](Protocol-Flags)
 - [Chip-Database-Fields](Chip-Database-Fields)
 - [Pin-Maps](Pin-Maps)
 - [Lockable-PROMs](Lockable-PROMs)

@@ -39,16 +39,11 @@ firestarter hw     # the shield's hardware revision
 Neither of those touches a chip in the socket. If both answer, you are ready to
 read and write chips.
 
-## Protocols
+## Reference
 
-- [Programming-Protocols](Programming-Protocols) — the canonical protocol vocabulary: every protocol ID, its canonical name, and how it behaves
-- [Protocol-ID](Protocol-ID) — which protocol drives which kind of chip
-- [Protocol-Flags](Protocol-Flags) — the per-chip capability flags
-
-## Chip and hardware reference
-
+- [Programming-Protocols](Programming-Protocols) — how each protocol works and which chips it is for
 - [Chip-Database-Fields](Chip-Database-Fields) — what every field in the chip database means
-- [Pin-Maps](Pin-Maps) — pin maps for every chip family, the DIP24 adapter, and the shield's own wiring
+- [Pin-Maps](Pin-Maps) — which chips need an adapter, and how to wire one
 - [Lockable-PROMs](Lockable-PROMs) — which flash families can report whether they are write-protected
 - [Shield-Revisions](Shield-Revisions) — telling the RURP shield revisions apart
 
