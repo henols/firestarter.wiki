@@ -2,25 +2,28 @@
 
 Firestarter is an Arduino-based programmer for EPROM, Flash, and SRAM devices built around the RURP shield, made up of two companion repositories: the AVR firmware and the Python host CLI. This wiki collects the reference documentation for both.
 
-See [How this wiki is published](How-This-Wiki-Is-Published) for how these pages are kept in sync with the source repository, and why you should not edit them here directly.
+See [How To Edit This Wiki](How-To-Edit-This-Wiki) for the editing conventions this wiki uses.
 
-## Coming to this wiki
+## Getting started
 
-The following reference pages are being moved onto this wiki from the firmware and host CLI repositories:
+- [Beta-Testing-Install](Beta-Testing-Install) — installing the beta host CLI and flashing beta firmware to help test PROMs
+- [Community-Validation](Community-Validation) — the community chip-validation graduation ladder
 
-- PROTOCOLS
-- SHIELD-REVISIONS
-- AT28C04-ADAPTER
-- beta-testing-install
-- community-validation
-- infoic-field-dictionary
-- lockable-proms
-- package-details
-- pinout-safety-review
-- protocol-flags
-- protocol-id
-- sram-nvram-behavior
+## Hardware
 
-## Which branch this wiki tracks
+- [Shield-Revisions](Shield-Revisions) — per-revision reference for RURP shield hardware, its silkscreen-to-code alias table, and per-revision ADC bands
+- [AT28C04-Adapter](AT28C04-Adapter) — pin-map reference for the DIP24-to-DIP32 adapter used to program AT28C04/AT28C16 family EEPROMs
+- [Pinout-Safety-Review](Pinout-Safety-Review) — safety guarantees for the pinout re-derivation, including the DIP24_2816 5V-only, no-VPP-path guarantee
 
-This wiki is published from the project's `beta` integration branch, not from a tagged release. A page here can describe behavior that has landed on `beta` but has not yet reached a stable release. If something you read does not match the version you installed, check which branch or release you are running.
+## Protocols
+
+- [Programming-Protocols](Programming-Protocols) — the canonical protocol vocabulary mapping every `protocol_id` to its datasheet folder, canonical name, and behavioral facets
+- [Protocol-ID](Protocol-ID) — the protocol ID field reference
+- [Protocol-Flags](Protocol-Flags) — the protocol flags field reference
+- [SRAM-and-NVRAM-Behavior](SRAM-and-NVRAM-Behavior) — behavioral characteristics of NVRAM and FRAM devices programmed via the SRAM protocol set
+
+## Chip reference
+
+- [Infoic-Field-Dictionary](Infoic-Field-Dictionary) — the infoic.xml field dictionary
+- [Lockable-PROMs](Lockable-PROMs) — a family-level master list of JEDEC-compatible parallel NOR flash and EEPROM-style flash with readable lock/protection state
+- [Package-Details](Package-Details) — the package_details field reference
