@@ -1,3 +1,7 @@
+<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter_app/refs/heads/main/images/firestarter_logo.png" alt="Firestarter EPROM Programmer" width="200"></p>
+
+---
+
 # Shield Revisions
 
 The RURP shield has gone through several revisions. They all program the same

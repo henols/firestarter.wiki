@@ -1,3 +1,7 @@
+<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter_app/refs/heads/main/images/firestarter_logo.png" alt="Firestarter EPROM Programmer" width="200"></p>
+
+---
+
 # Lockable PROMs
 
 Many parallel NOR flash and EEPROM-style flash parts can protect part or all of

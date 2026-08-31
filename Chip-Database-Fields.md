@@ -1,3 +1,7 @@
+<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter_app/refs/heads/main/images/firestarter_logo.png" alt="Firestarter EPROM Programmer" width="200"></p>
+
+---
+
 # Chip Database Fields
 
 Firestarter ships a chip database describing every part it knows how to drive —
