@@ -42,16 +42,15 @@ read and write chips.
 ## Protocols
 
 - [Programming-Protocols](Programming-Protocols) — the canonical protocol vocabulary: every protocol ID, its canonical name, and how it behaves
-- [Protocol-ID](Protocol-ID) — the protocol ID field reference
-- [Protocol-Flags](Protocol-Flags) — the protocol flags field reference
-- [SRAM-and-NVRAM-Behavior](SRAM-and-NVRAM-Behavior) — how NVRAM and FRAM devices behave when programmed through the SRAM protocols
+- [Protocol-ID](Protocol-ID) — which protocol drives which kind of chip
+- [Protocol-Flags](Protocol-Flags) — the per-chip capability flags
 
-## Chip reference
+## Chip and hardware reference
 
-- [Infoic-Field-Dictionary](Infoic-Field-Dictionary) — the infoic.xml field dictionary
-- [Lockable-PROMs](Lockable-PROMs) — parallel NOR flash and EEPROM-style flash with readable lock/protection state
-- [Package-Details](Package-Details) — the package_details field reference
-- [Shield-Revisions](Shield-Revisions) — per-revision reference for the RURP shield, its silkscreen-to-code alias table, and per-revision ADC bands
+- [Chip-Database-Fields](Chip-Database-Fields) — what every field in the chip database means
+- [Pin-Maps](Pin-Maps) — pin maps for every chip family, the DIP24 adapter, and the shield's own wiring
+- [Lockable-PROMs](Lockable-PROMs) — which flash families can report whether they are write-protected
+- [Shield-Revisions](Shield-Revisions) — telling the RURP shield revisions apart
 
 ---
 

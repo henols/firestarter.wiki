@@ -1,8 +1,17 @@
 # Lockable PROMs
 
-Below is a **family-level master list for common JEDEC-compatible parallel NOR flash and EEPROM-style flash**, mainly from the 1990s through mid-2000s.
+Many parallel NOR flash and EEPROM-style flash parts can protect part or all of
+their contents, and some can be asked whether that protection is currently on.
+This is a family-level survey of which ones can — mostly parts from the 1990s
+to the mid-2000s.
 
-“Readable” means a programmer can issue a documented command and directly determine whether a sector, block, boot block, OTP area, or protection mechanism is active. It does **not** include merely attempting a write and seeing whether it fails.
+It matters because a protected region will refuse to program, usually without
+saying why. If a write fails on one of these families, protection state is the
+first thing to check.
+
+"Readable" here means a programmer can issue a documented command and get the
+answer back directly. It does not mean Firestarter currently does so — see
+[Programming Protocols](Programming-Protocols) for what is implemented.
 
 ## Key
 
@@ -391,13 +400,13 @@ unlockability:
 
 A part may have several simultaneously. For example, an S29GL device can have a readable volatile DYB, a readable persistent PPB, a PPB lock state and a permanently locked OTP region. A single “locked/unlocked” result would be misleading.
 
-[1]: https://www.infineon.com/assets/row/public/documents/10/57/infineon-am29f002b-am29f002nb-2-megabit-256-k-x-8-bit-datasheet-additionaltechnicalinformation-en.pdf?fileId=8ac78c8c7d0d8da4017d0ed59d8b5539&utm_source=chatgpt.com "AM29F002B/AM29F002NB 2 Megabit (256 K x 8-Bit) Datasheet"
-[2]: https://www.infineon.com/assets/row/public/documents/10/49/infineon-s29gl01gp-s29gl512p-s29gl256p-s29gl128p-1-gbit512256128-mbit-3-v-page-flash-with-90-nm-mirrorbit-process-technology-datasheet-en.pdf?fileId=8ac78c8c7d0d8da4017d0ed7850458a5&utm_source=chatgpt.com "S29GL01GP, S29GL512P, S29GL256P, S29GL128P 1 Gbit, 512, 256, 128 Mbit ..."
-[3]: https://www.infineon.com/assets/row/public/documents/10/49/infineon-s29gl064s-64-mbit8-mbyte3-datasheet-en.pdf?utm_source=chatgpt.com "S29GL064S, 64 Mb (8 MB) GL-S MIRRORBIT flash, parallel, 3"
-[4]: https://www.macronix.com/Lists/Datasheet/Attachments/8545/MX29F200C%20T-B%2C%205V%2C%202Mb%2C%20v2.1.pdf?utm_source=chatgpt.com "MX29F200C T/B - Macronix"
-[5]: https://www.macronix.com/Lists/Datasheet/Attachments/8527/MX29GL256F%2C%203V%2C%20256Mb%2C%20v1.5.pdf?utm_source=chatgpt.com "MX29GL256F DATASHEET - Macronix"
-[6]: https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/SST39SF010A-SST39SF020A-SST39SF040-Data-Sheet-DS20005022.pdf?utm_source=chatgpt.com "SST39SF010A/SST39SF020A/SST39SF040 - 1-Mbit/2-Mbit/4-Mbit (x8) Multi ..."
-[7]: https://www.microchip.com/en-us/product/AT29C020?utm_source=chatgpt.com "AT29C020 - Microchip Technology"
-[8]: https://ww1.microchip.com/downloads/en/DeviceDoc/doc0006.pdf?utm_source=chatgpt.com "AT28C256 - Microchip Technology"
+[1]: https://www.infineon.com/assets/row/public/documents/10/57/infineon-am29f002b-am29f002nb-2-megabit-256-k-x-8-bit-datasheet-additionaltechnicalinformation-en.pdf?fileId=8ac78c8c7d0d8da4017d0ed59d8b5539 "AM29F002B/AM29F002NB 2 Megabit (256 K x 8-Bit) Datasheet"
+[2]: https://www.infineon.com/assets/row/public/documents/10/49/infineon-s29gl01gp-s29gl512p-s29gl256p-s29gl128p-1-gbit512256128-mbit-3-v-page-flash-with-90-nm-mirrorbit-process-technology-datasheet-en.pdf?fileId=8ac78c8c7d0d8da4017d0ed7850458a5 "S29GL01GP, S29GL512P, S29GL256P, S29GL128P 1 Gbit, 512, 256, 128 Mbit ..."
+[3]: https://www.infineon.com/assets/row/public/documents/10/49/infineon-s29gl064s-64-mbit8-mbyte3-datasheet-en.pdf "S29GL064S, 64 Mb (8 MB) GL-S MIRRORBIT flash, parallel, 3"
+[4]: https://www.macronix.com/Lists/Datasheet/Attachments/8545/MX29F200C%20T-B%2C%205V%2C%202Mb%2C%20v2.1.pdf "MX29F200C T/B - Macronix"
+[5]: https://www.macronix.com/Lists/Datasheet/Attachments/8527/MX29GL256F%2C%203V%2C%20256Mb%2C%20v1.5.pdf "MX29GL256F DATASHEET - Macronix"
+[6]: https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/SST39SF010A-SST39SF020A-SST39SF040-Data-Sheet-DS20005022.pdf "SST39SF010A/SST39SF020A/SST39SF040 - 1-Mbit/2-Mbit/4-Mbit (x8) Multi ..."
+[7]: https://www.microchip.com/en-us/product/AT29C020 "AT29C020 - Microchip Technology"
+[8]: https://ww1.microchip.com/downloads/en/DeviceDoc/doc0006.pdf "AT28C256 - Microchip Technology"
 
 <!-- firestarter-claim-stamp: db-sha256-16=ccbc8d2c4866a5af verified=2026-08-31 -->

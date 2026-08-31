@@ -268,10 +268,9 @@ full per-cell citation.
 
 **Erase model:** UV light erasure only for UV-EPROM variants (2716, 2732, 2732A, 2516). Small 24-pin EEPROMs in this bucket (AT28C04, 28C16) erase via `eprom_internal_erase()` applying VPE to A9 pin.
 
-**Hardware references for this bucket:** programming the small 24-pin EEPROMs needs a
-DIP24-to-DIP32 adapter — see [AT28C04 Adapter](AT28C04-Adapter) for its pin map, and
-[Pinout Safety Review](Pinout-Safety-Review) for the safety guarantees behind that pinout,
-including the 5V-only, no-VPP-path guarantee that applies to these parts.
+**Hardware reference for this bucket:** the small 24-pin EEPROMs need a DIP24-to-DIP32
+adapter before they fit the socket — see [Pin Maps](Pin-Maps) for the pin map, the reroute
+the adapter makes, and the 5 V-only guarantee that applies to these parts.
 
 **VPP behavior:** VPP = 12–25V via `CTRL_VPP_REGULATOR_ENABLE` ONLY — the direct-VPE rail (no drop resistor). See INV-01 (0x0B direct-VPE rail in §3): unlike 0x07/0x08, 0x0B uses `FLAG_VPE_AS_VPP` to apply VPE directly without `CTRL_VPP_VPE_DROP_ENABLE`. The RURP trimpot must be set to the target voltage before programming. NMOS variants (Intel 2716, 2732) historically required 25V — RURP is physically capable of this via the adjustable regulator; firmware warns on under-voltage and proceeds (Phase 79 operator override D-07, best-effort).
 Citation: `datasheets/0x0B-EPROM-LEGACY/2516_EPROM.pdf` p.2 §Vpp Programming Voltage.
