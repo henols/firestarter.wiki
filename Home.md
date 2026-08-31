@@ -46,6 +46,7 @@ read and write chips.
 - [Pin-Maps](Pin-Maps) — pin maps for every chip family, and the DIP24 adapter
 - [Lockable-PROMs](Lockable-PROMs) — which flash families can report whether they are write-protected
 - [Shield-Revisions](Shield-Revisions) — telling the RURP shield revisions apart
+- [Breaking-Changes](Breaking-Changes) — what changed between versions, and what to do about it
 
 ---
 
