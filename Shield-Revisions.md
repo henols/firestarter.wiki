@@ -5,9 +5,8 @@
 # Shield Revisions
 
 The RURP shield has gone through several revisions. **They all program the same
-chips**, at the same 13 V maximum VPP, over the same 20 address lines — the
-socket and bus have not changed. What differs is how the board identifies
-itself and where the VPP jumper sits.
+chips**, at the same 13 V maximum VPP — the socket and bus have not changed.
+What differs is how the board identifies itself and where the VPP jumper sits.
 
 If the firmware cannot identify your board it reports an unknown revision. You
 can set it by hand with `firestarter rev <N>`.
@@ -16,14 +15,14 @@ can set it by hand with `firestarter rev <N>`.
 
 ## The revisions
 
-| Revision | How to tell it apart |
-|---|---|
-| Rev 0 | The first public RURP. No detect resistor fitted, so it is never identified automatically — set the revision by hand. |
-| Rev 1 | Divider on A2 rather than A3, for an unrelated purpose. Still no detect resistor at A3, so A3 floats and it is never identified automatically — set the revision by hand. |
-| Rev 2.0 | First board with the detect resistor R41 at A3, fitted at 4.7 kΩ. VPP jumper JP4 is a 1×2 header. |
-| Rev 2.1 | First formally released Rev 2 board. R41 = 4.7 kΩ, JP4 a 1×2 header. |
-| Rev 2.2 | R41 = 10 kΩ. Otherwise as Rev 2.1. |
-| Rev 2.3 | Current board. R41 = 10 kΩ, JP4 footprint widened to 2×2. |
+| Revision | Address lines | How to tell it apart |
+|---|---:|---|
+| Rev 0 | 20 | The first public RURP. No detect resistor fitted, so it is never identified automatically — set the revision by hand. |
+| Rev 1 | 20 | Divider on A2 rather than A3, for an unrelated purpose. Still no detect resistor at A3, so A3 floats and it is never identified automatically — set the revision by hand. |
+| Rev 2.0 | 20 | First board with the detect resistor R41 at A3, fitted at 4.7 kΩ. VPP jumper JP4 is a 1×2 header. |
+| Rev 2.1 | 20 | First formally released Rev 2 board. R41 = 4.7 kΩ, JP4 a 1×2 header. |
+| Rev 2.2 | 20 | R41 = 10 kΩ. Otherwise as Rev 2.1. |
+| Rev 2.3 | 20 | Current board. R41 = 10 kΩ, JP4 footprint widened to 2×2. |
 
 **Rev 2.1 and Rev 2.2 look identical.** The only difference is the value of
 R41, and that is what the board is identified by — so a board reporting the
