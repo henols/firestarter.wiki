@@ -1,9 +1,13 @@
 # Pin Maps
 
-Almost every chip Firestarter supports drops straight into the socket. Line pin
-1 up with the notch at the socket's lever end and you are done.
+Which pin is which, for every chip family Firestarter drives.
 
-Two things are worth knowing before you power anything.
+Line pin 1 up with the notch at the socket's lever end. Pin 1 is the end marked
+by the notch or the dot on the package.
+
+**Check the programming voltage before you power anything.** The 24-pin UV
+families run up to 25 V on VPP, and the voltage varies by part. A family listed
+as having no VPP pin never sees a boosted rail at all.
 
 ---
 
@@ -45,20 +49,334 @@ programming voltage pin, and it carries **up to 25 V**.
 On the 24-pin **5 V EEPROM** families it is write enable, and no high voltage
 reaches the socket at all.
 
-The two layouts are otherwise identical. Putting a 5 V EEPROM into a socket
-configured for a UV-EPROM is the one case worth being careful about — which is
-why Firestarter picks the layout from the part number rather than the pin count.
-
-**The 5 V EEPROM families never receive a programming voltage**, whatever the
-chip's flags say. Parts that arrive mislabelled are corrected before they reach
-the firmware, and the handler that drives them never switches the regulator on.
+The two layouts are otherwise identical. That is why Firestarter picks the
+layout from the part number rather than from the pin count.
 
 ---
 
-## Full pin maps
+## The pin maps
 
-The complete socket pin map for all 15 chip families, and the shield's own pin
-and register wiring, are in
+### `DIP24_2532` — TI 2532 (4KB) — non-JEDEC 24-pin UV-EPROM
+
+**Programming voltage: 25.0 V.** Read voltage 5.0 V.
+
+VPP pin: yes — pin 21
+
+| Pin | Signal | Pin | Signal |
+|---:|---|---:|---|
+| 1 | A7 | 13 | D3 |
+| 2 | A6 | 14 | D4 |
+| 3 | A5 | 15 | D5 |
+| 4 | A4 | 16 | D6 |
+| 5 | A3 | 17 | D7 |
+| 6 | A2 | 18 | A11 |
+| 7 | A1 | 19 | A10 |
+| 8 | A0 | 20 | /CE |
+| 9 | D0 | 21 | VPP |
+| 10 | D1 | 22 | A9 |
+| 11 | D2 | 23 | A8 |
+| 12 | GND | 24 | tied high |
+
+### `DIP24_2716` — JEDEC 2716 (2KB)
+
+**Programming voltage: 25.0 V.** Read voltage 5.0 V.
+
+VPP pin: yes — pin 21
+
+| Pin | Signal | Pin | Signal |
+|---:|---|---:|---|
+| 1 | A7 | 13 | D3 |
+| 2 | A6 | 14 | D4 |
+| 3 | A5 | 15 | D5 |
+| 4 | A4 | 16 | D6 |
+| 5 | A3 | 17 | D7 |
+| 6 | A2 | 18 | /CE |
+| 7 | A1 | 19 | A10 |
+| 8 | A0 | 20 | /OE |
+| 9 | D0 | 21 | VPP |
+| 10 | D1 | 22 | A9 |
+| 11 | D2 | 23 | A8 |
+| 12 | GND | 24 | tied high |
+
+### `DIP24_2732` — JEDEC 2732 (4KB)
+
+VPP pin: yes — pin 20
+
+| Pin | Signal | Pin | Signal |
+|---:|---|---:|---|
+| 1 | A7 | 13 | D3 |
+| 2 | A6 | 14 | D4 |
+| 3 | A5 | 15 | D5 |
+| 4 | A4 | 16 | D6 |
+| 5 | A3 | 17 | D7 |
+| 6 | A2 | 18 | /CE |
+| 7 | A1 | 19 | A10 |
+| 8 | A0 | 20 | /OE |
+| 9 | D0 | 21 | A11 |
+| 10 | D1 | 22 | A9 |
+| 11 | D2 | 23 | A8 |
+| 12 | GND | 24 | tied high |
+
+### `DIP24_2816` — JEDEC 24-pin 5V parallel EEPROM (AT28C16/AT28C04 family)
+
+VPP pin: none (5 V only)
+
+| Pin | Signal | Pin | Signal |
+|---:|---|---:|---|
+| 1 | A7 | 13 | D3 |
+| 2 | A6 | 14 | D4 |
+| 3 | A5 | 15 | D5 |
+| 4 | A4 | 16 | D6 |
+| 5 | A3 | 17 | D7 |
+| 6 | A2 | 18 | /CE |
+| 7 | A1 | 19 | A10 |
+| 8 | A0 | 20 | /OE |
+| 9 | D0 | 21 | /WE |
+| 10 | D1 | 22 | A9 |
+| 11 | D2 | 23 | A8 |
+| 12 | GND | 24 | VCC |
+
+### `DIP24_6116` — JEDEC 24-pin 5V SRAM (6116/6264-style)
+
+VPP pin: none (5 V only)
+
+| Pin | Signal | Pin | Signal |
+|---:|---|---:|---|
+| 1 | A7 | 13 | D3 |
+| 2 | A6 | 14 | D4 |
+| 3 | A5 | 15 | D5 |
+| 4 | A4 | 16 | D6 |
+| 5 | A3 | 17 | D7 |
+| 6 | A2 | 18 | /CE |
+| 7 | A1 | 19 | A10 |
+| 8 | A0 | 20 | /OE |
+| 9 | D0 | 21 | /WE |
+| 10 | D1 | 22 | A9 |
+| 11 | D2 | 23 | A8 |
+| 12 | GND | 24 | VCC |
+
+### `DIP28_27256` — JEDEC 27256
+
+VPP pin: yes — pin 1
+
+| Pin | Signal | Pin | Signal |
+|---:|---|---:|---|
+| 1 | VPP | 15 | D3 |
+| 2 | A12 | 16 | D4 |
+| 3 | A7 | 17 | D5 |
+| 4 | A6 | 18 | D6 |
+| 5 | A5 | 19 | D7 |
+| 6 | A4 | 20 | /CE |
+| 7 | A3 | 21 | A10 |
+| 8 | A2 | 22 | /OE |
+| 9 | A1 | 23 | A11 |
+| 10 | A0 | 24 | A9 |
+| 11 | D0 | 25 | A8 |
+| 12 | D1 | 26 | A13 |
+| 13 | D2 | 27 | A14 |
+| 14 | GND | 28 | VCC |
+
+### `DIP28_27512` — JEDEC 27512
+
+VPP pin: yes — pin 22
+
+| Pin | Signal | Pin | Signal |
+|---:|---|---:|---|
+| 1 | A15 | 15 | D3 |
+| 2 | A12 | 16 | D4 |
+| 3 | A7 | 17 | D5 |
+| 4 | A6 | 18 | D6 |
+| 5 | A5 | 19 | D7 |
+| 6 | A4 | 20 | /CE |
+| 7 | A3 | 21 | A10 |
+| 8 | A2 | 22 | /OE |
+| 9 | A1 | 23 | A11 |
+| 10 | A0 | 24 | A9 |
+| 11 | D0 | 25 | A8 |
+| 12 | D1 | 26 | A13 |
+| 13 | D2 | 27 | A14 |
+| 14 | GND | 28 | VCC |
+
+### `DIP28_2764` — JEDEC 2764/128
+
+VPP pin: yes — pin 1
+
+| Pin | Signal | Pin | Signal |
+|---:|---|---:|---|
+| 1 | VPP | 15 | D3 |
+| 2 | A12 | 16 | D4 |
+| 3 | A7 | 17 | D5 |
+| 4 | A6 | 18 | D6 |
+| 5 | A5 | 19 | D7 |
+| 6 | A4 | 20 | /CE |
+| 7 | A3 | 21 | A10 |
+| 8 | A2 | 22 | /OE |
+| 9 | A1 | 23 | A11 |
+| 10 | A0 | 24 | A9 |
+| 11 | D0 | 25 | A8 |
+| 12 | D1 | 26 | A13 |
+| 13 | D2 | 27 | /PGM |
+| 14 | GND | 28 | VCC |
+
+### `DIP28_28C256` — JEDEC 28-pin 5V parallel EEPROM (28C256 family)
+
+VPP pin: none (5 V only)
+
+| Pin | Signal | Pin | Signal |
+|---:|---|---:|---|
+| 1 | A14 | 15 | D3 |
+| 2 | A12 | 16 | D4 |
+| 3 | A7 | 17 | D5 |
+| 4 | A6 | 18 | D6 |
+| 5 | A5 | 19 | D7 |
+| 6 | A4 | 20 | /CE |
+| 7 | A3 | 21 | A10 |
+| 8 | A2 | 22 | /OE |
+| 9 | A1 | 23 | A11 |
+| 10 | A0 | 24 | A9 |
+| 11 | D0 | 25 | A8 |
+| 12 | D1 | 26 | A13 |
+| 13 | D2 | 27 | /WE |
+| 14 | GND | 28 | VCC |
+
+### `DIP28_28C64` — JEDEC 28-pin 5V parallel EEPROM 8K (28C64 family)
+
+VPP pin: none (5 V only)
+
+| Pin | Signal | Pin | Signal |
+|---:|---|---:|---|
+| 1 | NC | 15 | D3 |
+| 2 | A12 | 16 | D4 |
+| 3 | A7 | 17 | D5 |
+| 4 | A6 | 18 | D6 |
+| 5 | A5 | 19 | D7 |
+| 6 | A4 | 20 | /CE |
+| 7 | A3 | 21 | A10 |
+| 8 | A2 | 22 | /OE |
+| 9 | A1 | 23 | A11 |
+| 10 | A0 | 24 | A9 |
+| 11 | D0 | 25 | A8 |
+| 12 | D1 | 26 | NC |
+| 13 | D2 | 27 | /WE |
+| 14 | GND | 28 | VCC |
+
+### `DIP28_JEDEC_SRAM_8K` — JEDEC 28-pin SRAM/FRAM 8K (6264/FM1608 family)
+
+VPP pin: none (5 V only)
+
+| Pin | Signal | Pin | Signal |
+|---:|---|---:|---|
+| 1 | NC | 15 | D3 |
+| 2 | A12 | 16 | D4 |
+| 3 | A7 | 17 | D5 |
+| 4 | A6 | 18 | D6 |
+| 5 | A5 | 19 | D7 |
+| 6 | A4 | 20 | /CE |
+| 7 | A3 | 21 | A10 |
+| 8 | A2 | 22 | /OE |
+| 9 | A1 | 23 | A11 |
+| 10 | A0 | 24 | A9 |
+| 11 | D0 | 25 | A8 |
+| 12 | D1 | 26 | NC |
+| 13 | D2 | 27 | /WE |
+| 14 | GND | 28 | VCC |
+
+### `DIP32_27C020` — JEDEC 32-pin UV-EPROM ≤256K (27C010/27C020 family — PGM on pin 31)
+
+VPP pin: yes — pin 1
+
+| Pin | Signal | Pin | Signal |
+|---:|---|---:|---|
+| 1 | VPP | 17 | D3 |
+| 2 | A16 | 18 | D4 |
+| 3 | A15 | 19 | D5 |
+| 4 | A12 | 20 | D6 |
+| 5 | A7 | 21 | D7 |
+| 6 | A6 | 22 | /CE |
+| 7 | A5 | 23 | A10 |
+| 8 | A4 | 24 | /OE |
+| 9 | A3 | 25 | A11 |
+| 10 | A2 | 26 | A9 |
+| 11 | A1 | 27 | A8 |
+| 12 | A0 | 28 | A13 |
+| 13 | D0 | 29 | A14 |
+| 14 | D1 | 30 | A17 |
+| 15 | D2 | 31 | /WE |
+| 16 | GND | 32 | VCC |
+
+### `DIP32_28C512_EEPROM` — JEDEC 32-pin 5V parallel EEPROM 64K (28C512 family)
+
+VPP pin: none (5 V only)
+
+| Pin | Signal | Pin | Signal |
+|---:|---|---:|---|
+| 1 | — | 17 | D3 |
+| 2 | — | 18 | D4 |
+| 3 | A15 | 19 | D5 |
+| 4 | A12 | 20 | D6 |
+| 5 | A7 | 21 | D7 |
+| 6 | A6 | 22 | /CE |
+| 7 | A5 | 23 | A10 |
+| 8 | A4 | 24 | /OE |
+| 9 | A3 | 25 | A11 |
+| 10 | A2 | 26 | A9 |
+| 11 | A1 | 27 | A8 |
+| 12 | A0 | 28 | A13 |
+| 13 | D0 | 29 | A14 |
+| 14 | D1 | 30 | /WE |
+| 15 | D2 | 31 | — |
+| 16 | GND | 32 | VCC |
+
+### `DIP32_SST39SF040` — JEDEC 32-pin 5V Flash (SST39SF040/AM29F040 family)
+
+VPP pin: none (5 V only)
+
+| Pin | Signal | Pin | Signal |
+|---:|---|---:|---|
+| 1 | A18 | 17 | D3 |
+| 2 | A16 | 18 | D4 |
+| 3 | A15 | 19 | D5 |
+| 4 | A12 | 20 | D6 |
+| 5 | A7 | 21 | D7 |
+| 6 | A6 | 22 | /CE |
+| 7 | A5 | 23 | A10 |
+| 8 | A4 | 24 | /OE |
+| 9 | A3 | 25 | A11 |
+| 10 | A2 | 26 | A9 |
+| 11 | A1 | 27 | A8 |
+| 12 | A0 | 28 | A13 |
+| 13 | D0 | 29 | A14 |
+| 14 | D1 | 30 | A17 |
+| 15 | D2 | 31 | /WE |
+| 16 | GND | 32 | VCC |
+
+### `DIP32_STD` — JEDEC 32-Pin Standard
+
+VPP pin: yes — pin 1
+
+| Pin | Signal | Pin | Signal |
+|---:|---|---:|---|
+| 1 | VPP | 17 | D3 |
+| 2 | A16 | 18 | D4 |
+| 3 | A15 | 19 | D5 |
+| 4 | A12 | 20 | D6 |
+| 5 | A7 | 21 | D7 |
+| 6 | A6 | 22 | /CE |
+| 7 | A5 | 23 | A10 |
+| 8 | A4 | 24 | /OE |
+| 9 | A3 | 25 | A11 |
+| 10 | A2 | 26 | A9 |
+| 11 | A1 | 27 | A8 |
+| 12 | A0 | 28 | A13 |
+| 13 | D0 | 29 | A14 |
+| 14 | D1 | 30 | A17 |
+| 15 | D2 | 31 | A18 |
+| 16 | GND | 32 | VCC |
+
+---
+
+The shield's own wiring — which Arduino pin drives which RURP signal, and the
+control-register bits behind them — is in
 [PINOUTS.md](https://github.com/henols/firestarter/blob/main/PINOUTS.md)
 in the firmware repository.
 

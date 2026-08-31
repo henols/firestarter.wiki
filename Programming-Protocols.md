@@ -15,21 +15,21 @@ in the firmware repository.
 ## The protocols
 
 <!-- firestarter-claims-begin -->
-### `0x05` — 5 V page-write flash
+### 5 V page-write flash (`0x05`)
 
 Flash that erases a page automatically as part of writing it, so there is no
 separate erase step. 5 V only.
 
 27 chips, 28 and 32-pin. Atmel AT29BV010A and AT29BV020, Winbond W29C010 and W29C020, SST29EE010.
 
-### `0x06` — AMD-style unlock flash
+### AMD-style unlock flash (`0x06`)
 
 Parallel flash that needs a fixed unlock sequence written to it before it will
 accept a command. The most common kind of parallel flash by some margin.
 
 190 chips, 32-pin. The largest family by some way — AMD AM29F002B, Atmel AT49BV001, Macronix MX26LV040, SST29SF010, Winbond W39F010 and many compatibles.
 
-### `0x07` — 28-pin EPROM
+### 28-pin EPROM (`0x07`)
 
 The classic 28-pin UV-EPROM. Programmed with a high voltage on pin 1, one byte
 at a time, verifying each byte as it goes.
@@ -37,15 +37,15 @@ at a time, verifying each byte as it goes.
 170 chips, 28-pin. AM2764A, AM27C256, AM27512 and relatives.
 
 Seven electrically-erasable parts share this number. They are corrected to
-`0x0D` before programming so they never see the high voltage.
+the 5 V EEPROM protocol before programming, so they never see the high voltage.
 
-### `0x08` — 32-pin EPROM
+### 32-pin EPROM (`0x08`)
 
-The same idea as `0x07`, on the larger 32-pin package.
+The same idea as the 28-pin EPROM, on the larger 32-pin package.
 
 127 chips, 32-pin. AM27C010, AM27C020, AM27C040, AM27C080.
 
-### `0x0B` — 24-pin EPROM
+### 24-pin EPROM (`0x0B`)
 
 The oldest family — 2716 and 2732 era parts. **These take the highest
 programming voltage of anything supported, up to 25 V**, and the voltage varies
@@ -53,7 +53,7 @@ by part. Set the trimpot to the value for your exact chip before programming.
 
 32 chips, 24-pin. AM2716, AM2732, CAT27C16 and compatibles.
 
-### `0x0D` — 5 V EEPROM
+### 5 V EEPROM (`0x0D`)
 
 Parallel EEPROM that writes a page at a time and reports when it is done, so no
 timing guesswork is needed. **5 V only — these never see a programming
@@ -64,22 +64,22 @@ voltage.** Some have software write protection that is disabled before writing.
 The family also has a chip erase, advertised for all 84 chips — **proven in
 software and not yet validated on real silicon.**
 
-### `0x10` — Intel flash
+### Intel flash (`0x10`)
 
 Intel 28F parallel flash. Driven through a command register rather than an
 unlock sequence, and needs 12 V present to program or erase.
 
 39 chips, 32-pin. AM28F256, AM28F512, AM28F010, AM28F020.
 
-### `0x0E`, `0x27`, `0x28`, `0x29` — SRAM and NVRAM
+### SRAM and NVRAM (`0x0E`, `0x27`, `0x28`, `0x29`)
 
 Static RAM and battery-backed NVRAM. These simply read and write like memory —
 no programming voltage, no erase, no timing sequence.
 
-- `0x27` — 24-pin, 6116 family (2 chips)
-- `0x28` — 28-pin SRAM and FRAM (34 chips)
-- `0x0E` — 32-pin NVRAM (20 chips)
-- `0x29` — 32-pin larger NVRAM (20 chips)
+- 24-pin, 6116 family (`0x27`) — 2 chips
+- 28-pin SRAM and FRAM (`0x28`) — 34 chips
+- 32-pin NVRAM (`0x0E`) — 20 chips
+- 32-pin larger NVRAM (`0x29`) — 20 chips
 
 Mostly Dallas battery-backed NVRAM modules, plus the 6116 on the 24-pin bucket.
 <!-- firestarter-claims-end -->

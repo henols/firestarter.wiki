@@ -43,7 +43,7 @@ read and write chips.
 
 - [Programming-Protocols](Programming-Protocols) — how each protocol works and which chips it is for
 - [Chip-Database-Fields](Chip-Database-Fields) — what every field in the chip database means
-- [Pin-Maps](Pin-Maps) — which chips need an adapter, and how to wire one
+- [Pin-Maps](Pin-Maps) — pin maps for every chip family, and the DIP24 adapter
 - [Lockable-PROMs](Lockable-PROMs) — which flash families can report whether they are write-protected
 - [Shield-Revisions](Shield-Revisions) — telling the RURP shield revisions apart
 
