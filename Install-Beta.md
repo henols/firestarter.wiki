@@ -93,6 +93,5 @@ Open an issue and include:
 - your operating system and version
 - the output of `avrdude -v`
 
-App and install problems: https://github.com/henols/firestarter_app/issues
-
-Firmware problems: https://github.com/henols/firestarter/issues
+Report it at https://github.com/henols/firestarter_prom/issues — that is the
+tracker for all three repositories, whichever part the problem is in.
