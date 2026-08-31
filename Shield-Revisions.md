@@ -4,18 +4,35 @@
 
 # Shield Revisions
 
-Maximum VPP is 13 V on every revision.
+Maximum VPP is 13 V on every revision. All revisions carry 20 address lines.
 
-| Revision | Address lines | Protocols | Jumper | Detection |
-|---|---:|---|---|---|
-| Rev 0 | 20 | `0x05` `0x06` `0x07` `0x08` `0x0B` `0x0D` `0x0E` `0x10` `0x27` `0x28` `0x29` | — | No version resistor. A3 floats; A2 has no divider. |
-| Rev 1 | 20 | `0x05` `0x06` `0x07` `0x08` `0x0B` `0x0D` `0x0E` `0x10` `0x27` `0x28` `0x29` | — | No version resistor. A3 floats; A2 divider reads below 1000. |
-| Rev 2.0 | 20 | `0x05` `0x06` `0x07` `0x08` `0x0B` `0x0D` `0x0E` `0x10` `0x27` `0x28` `0x29` | JP4, 1×2 | R41 = 4.7 kΩ on A3. |
-| Rev 2.1 | 20 | `0x05` `0x06` `0x07` `0x08` `0x0B` `0x0D` `0x0E` `0x10` `0x27` `0x28` `0x29` | JP4, 1×2 | R41 = 4.7 kΩ on A3. |
-| Rev 2.2 | 20 | `0x05` `0x06` `0x07` `0x08` `0x0B` `0x0D` `0x0E` `0x10` `0x27` `0x28` `0x29` | JP4, 1×2 | R41 = 10 kΩ on A3. |
-| Rev 2.3 | 20 | `0x05` `0x06` `0x07` `0x08` `0x0B` `0x0D` `0x0E` `0x10` `0x27` `0x28` `0x29` | JP4, 2×2 | R41 = 10 kΩ on A3. |
+| Revision | Chip variants | Jumper | Detection |
+|---|---|---|---|
+| Rev 0 | 24 and 28-pin UV-EPROM, 5 V EEPROM, flash, SRAM and NVRAM. 32-pin parts needing the dropped VPP rail are affected — see below. No VPP readback. | — | No version resistor. A3 floats; A2 has no divider. |
+| Rev 1 | 24 and 28-pin UV-EPROM, 5 V EEPROM, flash, SRAM and NVRAM. 32-pin parts needing the dropped VPP rail are affected — see below. | — | No version resistor. A3 floats; A2 divider reads below 1000. |
+| Rev 2.0 | All supported chips. | JP4, 1×2 | R41 = 4.7 kΩ on A3. |
+| Rev 2.1 | All supported chips. | JP4, 1×2 | R41 = 4.7 kΩ on A3. |
+| Rev 2.2 | All supported chips, plus TI 2516 and 2532. | JP4, 1×3 | R41 = 10 kΩ on A3. |
+| Rev 2.3 | All supported chips, plus TI 2516 and 2532. | JP4, 1×3 | R41 = 10 kΩ on A3. |
 
-JP4 is the VPP bypass jumper.
+JP4 is the VPP bypass jumper. Its 1×3 form on Rev 2.2 and Rev 2.3 routes VPP
+to the pin the TI 2516 and 2532 use, which is not the JEDEC 2716/2732 position.
+Both parts are protocol `0x0B` and take **25 V**.
+
+## Rev 0 and Rev 1: 32-pin VPP limitation
+
+On Rev 0 and Rev 1 the VPP drop control and address line A16 are **the same
+physical bit** in the control register. Driving A16 would force the drop path
+on, so for parts of 32 pins the firmware strips the drop bit instead. A 32-pin
+part that needs the dropped ~13 V rail therefore cannot be given it on these
+revisions.
+
+This reaches 32-pin parts of 128 KB and larger, which are the parts that use
+A16 — 145 chips in the database. On Rev 2 boards the two are separate bits and
+do not interact.
+
+Rev 0 additionally cannot read VPP back at all: there is no divider on A2, so
+voltage readback returns an error and VPP verification is skipped.
 
 ## Detection bands
 
