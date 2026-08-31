@@ -4,31 +4,34 @@
 
 # Shield Revisions
 
-The RURP shield has gone through several revisions. **They all program the same
-chips**, at the same 13 V maximum VPP — the socket and bus have not changed.
-What differs is how the board identifies itself and where the VPP jumper sits.
+Maximum VPP is 13 V on every revision.
 
-If the firmware cannot identify your board it reports an unknown revision. You
-can set it by hand with `firestarter rev <N>`.
+| Revision | Address lines | Protocols | Jumper | Detection |
+|---|---:|---|---|---|
+| Rev 0 | 20 | `0x05` `0x06` `0x07` `0x08` `0x0B` `0x0D` `0x0E` `0x10` `0x27` `0x28` `0x29` | — | No version resistor. A3 floats; A2 has no divider. |
+| Rev 1 | 20 | `0x05` `0x06` `0x07` `0x08` `0x0B` `0x0D` `0x0E` `0x10` `0x27` `0x28` `0x29` | — | No version resistor. A3 floats; A2 divider reads below 1000. |
+| Rev 2.0 | 20 | `0x05` `0x06` `0x07` `0x08` `0x0B` `0x0D` `0x0E` `0x10` `0x27` `0x28` `0x29` | JP4, 1×2 | R41 = 4.7 kΩ on A3. |
+| Rev 2.1 | 20 | `0x05` `0x06` `0x07` `0x08` `0x0B` `0x0D` `0x0E` `0x10` `0x27` `0x28` `0x29` | JP4, 1×2 | R41 = 4.7 kΩ on A3. |
+| Rev 2.2 | 20 | `0x05` `0x06` `0x07` `0x08` `0x0B` `0x0D` `0x0E` `0x10` `0x27` `0x28` `0x29` | JP4, 1×2 | R41 = 10 kΩ on A3. |
+| Rev 2.3 | 20 | `0x05` `0x06` `0x07` `0x08` `0x0B` `0x0D` `0x0E` `0x10` `0x27` `0x28` `0x29` | JP4, 2×2 | R41 = 10 kΩ on A3. |
 
----
+JP4 is the VPP bypass jumper.
 
-## The revisions
+## Detection bands
 
-| Revision | Address lines | How to tell it apart |
-|---|---:|---|
-| Rev 0 | 20 | The first public RURP. No detect resistor fitted, so it is never identified automatically — set the revision by hand. |
-| Rev 1 | 20 | Divider on A2 rather than A3, for an unrelated purpose. Still no detect resistor at A3, so A3 floats and it is never identified automatically — set the revision by hand. |
-| Rev 2.0 | 20 | First board with the detect resistor R41 at A3, fitted at 4.7 kΩ. VPP jumper JP4 is a 1×2 header. |
-| Rev 2.1 | 20 | First formally released Rev 2 board. R41 = 4.7 kΩ, JP4 a 1×2 header. |
-| Rev 2.2 | 20 | R41 = 10 kΩ. Otherwise as Rev 2.1. |
-| Rev 2.3 | 20 | Current board. R41 = 10 kΩ, JP4 footprint widened to 2×2. |
+A3 is sampled at boot, 8-sample average:
 
-**Rev 2.1 and Rev 2.2 look identical.** The only difference is the value of
-R41, and that is what the board is identified by — so a board reporting the
-wrong revision is usually a detect-divider question, not a firmware one.
+| A3 reading | Result |
+|---|---|
+| below 200 | Rev 2.0 |
+| 200 – 219 | unknown |
+| 220 – 599 | Rev 2.3 |
+| 600 and above | A2 below 1000 → Rev 1, otherwise Rev 0 |
 
-The control-register bits differ between the Rev 1 and Rev 2 generations — see
-[Pin Maps](Pin-Maps) for which bit carries which signal on each.
+Rev 2.0, Rev 2.1 and Rev 2.2 share the low band and all report as Rev 2.0. Set
+the revision explicitly with `firestarter rev <N>` to distinguish them.
+
+Control-register bit assignments differ between the Rev 1 and Rev 2
+generations — see [Pin Maps](Pin-Maps).
 
 <!-- firestarter-claim-stamp: db-sha256-16=ccbc8d2c4866a5af verified=2026-08-31 -->
