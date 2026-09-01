@@ -7,3 +7,4 @@
 - [Lockable-PROMs](Lockable-PROMs)
 - [Shield-Revisions](Shield-Revisions)
 - [Breaking-Changes](Breaking-Changes)
+- [Shell-Completion](Shell-Completion)

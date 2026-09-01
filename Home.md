@@ -47,6 +47,7 @@ read and write chips.
 - [Lockable-PROMs](Lockable-PROMs) — which flash families can report whether they are write-protected
 - [Shield-Revisions](Shield-Revisions) — telling the RURP shield revisions apart
 - [Breaking-Changes](Breaking-Changes) — what changed between versions, and what to do about it
+- [Shell-Completion](Shell-Completion) — turning on tab completion for `firestarter` in your shell
 
 ---
 
