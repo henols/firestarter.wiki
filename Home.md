@@ -48,6 +48,7 @@ read and write chips.
 - [Shield-Revisions](Shield-Revisions) — telling the RURP shield revisions apart
 - [Breaking-Changes](Breaking-Changes) — what changed between versions, and what to do about it
 - [Shell-Completion](Shell-Completion) — turning on tab completion for `firestarter` in your shell
+- [Contributing](Contributing) — where to report a problem, where to open a pull request, and how cross-repository changes work
 
 ---
 
