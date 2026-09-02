@@ -101,3 +101,7 @@ https://github.com/henols/firestarter_prom/issues and include:
 
 If a chip fails, say so plainly and include the full output. A failing report
 that gets a chip corrected is worth more to the project than a passing one.
+
+---
+
+*Relocated from `firestarter_app/doc/community-validation.md` in `firestarter_app` at `d56424e1979edf7245cffb9ec3111c0469f5b23f`, then rewritten 2026-08-31 on the wiki; not re-verified against the code.*

@@ -124,3 +124,7 @@ PIC32 microcontrollers, and ITE embedded controllers. None of them is a
 parallel memory chip in a DIP package.
 
 <!-- firestarter-claim-stamp: db-sha256-16=ccbc8d2c4866a5af verified=2026-08-31 -->
+
+---
+
+*Relocated from `firestarter/doc/PROTOCOLS.md` in `firestarter` at `a218b4f5273d14f0abd796b21ac104792de01603`. Moved intact and not edited since; not re-verified against the code.*

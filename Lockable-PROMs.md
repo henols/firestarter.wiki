@@ -414,3 +414,7 @@ A part may have several simultaneously. For example, an S29GL device can have a 
 [8]: https://ww1.microchip.com/downloads/en/DeviceDoc/doc0006.pdf "AT28C256 - Microchip Technology"
 
 <!-- firestarter-claim-stamp: db-sha256-16=ccbc8d2c4866a5af verified=2026-08-31 -->
+
+---
+
+*Relocated from `firestarter_app/doc/lockable-proms.md` in `firestarter_app` at `d56424e1979edf7245cffb9ec3111c0469f5b23f`, then trimmed 2026-08-31 on the wiki; not re-verified against the code.*

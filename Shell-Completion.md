@@ -68,3 +68,7 @@ pipx list
 Older Firestarter versions used a different completion library, activated via `eval "$(register-python-argcomplete firestarter)"`. That line no longer works — replace it with the matching `_FIRESTARTER_COMPLETE=<shell>_source firestarter` line for your shell from the sections above.
 
 For more details on Click's completion implementation, see the [Click shell completion documentation](https://click.palletsprojects.com/en/stable/shell-completion/).
+
+---
+
+*Relocated from `firestarter_app/autocomplete.md` in `firestarter_app` at `d56424e1979edf7245cffb9ec3111c0469f5b23f`. Moved intact and not edited since; not re-verified against the code.*

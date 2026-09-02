@@ -95,3 +95,7 @@ Open an issue and include:
 
 Report it at https://github.com/henols/firestarter_prom/issues — that is the
 tracker for all three repositories, whichever part the problem is in.
+
+---
+
+*Relocated from `firestarter_app/doc/beta-testing-install.md` in `firestarter_app` at `d56424e1979edf7245cffb9ec3111c0469f5b23f`, then rewritten 2026-08-31 on the wiki; not re-verified against the code.*

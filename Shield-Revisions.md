@@ -41,3 +41,7 @@ Control-register bit assignments differ between the Rev 1 and Rev 2
 generations — see [Pin Maps](Pin-Maps).
 
 <!-- firestarter-claim-stamp: db-sha256-16=ccbc8d2c4866a5af verified=2026-08-31 -->
+
+---
+
+*Relocated from `firestarter/doc/SHIELD-REVISIONS.md` in `firestarter` at `a218b4f5273d14f0abd796b21ac104792de01603`, then trimmed 2026-08-31 on the wiki; not re-verified against the code.*
