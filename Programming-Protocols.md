@@ -11,7 +11,7 @@ it yourself; the database picks it from the part number you give.
 This page says what each protocol does and which chips it is for. The firmware
 implementation — write algorithms, pulse widths, voltage routing, datasheet
 citations — is in
-[PROTOCOLS.md](https://github.com/henols/firestarter/blob/beta/PROTOCOLS.md)
+[PROTOCOLS.md](https://github.com/henols/firestarter_fw/blob/beta/PROTOCOLS.md)
 in the firmware repository.
 
 ---

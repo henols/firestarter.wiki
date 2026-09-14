@@ -381,7 +381,7 @@ not write.
 
 The shield's own wiring — which Arduino pin drives which RURP signal, and the
 control-register bits behind them — is in
-[PINOUTS.md](https://github.com/henols/firestarter/blob/beta/PINOUTS.md)
+[PINOUTS.md](https://github.com/henols/firestarter_fw/blob/beta/PINOUTS.md)
 in the firmware repository.
 
 <!-- firestarter-claim-stamp: db-sha256-16=ccbc8d2c4866a5af verified=2026-08-31 -->
