@@ -90,7 +90,7 @@ firestarter dev test <chip> --submit
 ```
 
 If you would rather do it by hand, or the submit step fails, open an issue at
-https://github.com/henols/firestarter_prom/issues and include:
+https://github.com/henols/firestarter/issues and include:
 
 - the chip's exact part number, and the manufacturer marking on the package
 - everything the test printed, from the command down

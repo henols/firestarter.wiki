@@ -93,7 +93,7 @@ Open an issue and include:
 - your operating system and version
 - the output of `avrdude -v`
 
-Report it at https://github.com/henols/firestarter_prom/issues — that is the
+Report it at https://github.com/henols/firestarter/issues — that is the
 tracker for all three repositories, whichever part the problem is in.
 
 ---
