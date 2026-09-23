@@ -1,6 +1,7 @@
 - [Home](Home)
 - [Install Beta](Install-Beta)
 - [Testing Chips](Testing-Chips)
+- [Writing and Verifying](Writing-and-Verifying)
 - [Programming-Protocols](Programming-Protocols)
 - [Chip-Database-Fields](Chip-Database-Fields)
 - [Pin-Maps](Pin-Maps)

@@ -25,7 +25,9 @@ ordinary read and compare on your computer. The firmware's own verify command
 (command 6) and blank-check command (command 4) are removed, and those two
 numbers will never be reused for another command. The CLI now also runs the
 check that a chip is blank before a write, which the firmware used to run;
-`write -b` still means "skip that check", and the erase still runs.
+`write -b` still means "skip that check", and the erase still runs. See
+[Writing-and-Verifying](Writing-and-Verifying) for the full description of
+`write -b`, `--verify`, `--full`, `verify`, `blank` and `erase -b`.
 
 ### An older CLI on 3.1.0b1 firmware
 

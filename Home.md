@@ -41,6 +41,7 @@ read and write chips.
 
 ## Reference
 
+- [Writing-and-Verifying](Writing-and-Verifying) — writing a chip, checking it afterwards, and what each exit code means
 - [Programming-Protocols](Programming-Protocols) — how each protocol works and which chips it is for
 - [Chip-Database-Fields](Chip-Database-Fields) — what every field in the chip database means
 - [Pin-Maps](Pin-Maps) — pin maps for every chip family, and the DIP24 adapter
