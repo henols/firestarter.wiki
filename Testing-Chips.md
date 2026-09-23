@@ -36,28 +36,28 @@ Every other kind of chip is written **in full**, so anything on it is gone.
 The test runs a chip through the operations it claims to support — writing,
 reading back, erasing, blank-checking — and reports what each one did.
 
-It runs the write-and-verify part **twice**. This is not extra coverage of the
-firmware, which is deterministic and cannot disagree with itself. It is there to
-catch something *physical* changing between the two runs: a sagging supply
+It runs the write-and-verify part **three times**. This is not extra coverage
+of the firmware, which is deterministic and cannot disagree with itself. It is
+there to catch something *physical* changing between runs: a sagging supply
 rail, marginal timing, a poor contact in the socket. A flaky setup invents
-failures that look like chip failures, and running it twice is what separates
-the two.
+failures that look like chip failures, and running it three times is what
+separates the two.
 
 How the chip gets written depends on what kind it is:
 
 - **UV-erasable EPROMs** — one small slot per run, as described above. The bits
-  each run would have used are simply split between the two passes, so the chip
-  ends up in the same state and lasts just as long.
-- **EEPROMs and page-write chips** — written in full, twice. These erase
-  themselves as part of writing, so the second pass has real work to do.
-- **SRAM and FRAM** — written with a pattern, then its exact opposite. These
-  rewrite freely, so it costs nothing and it exercises every data line both
-  ways.
+  each run would have used are simply split between the three passes, so the
+  chip ends up in the same state and lasts just as long.
+- **EEPROMs and page-write chips** — written in full, three times. These erase
+  themselves as part of writing, so each later pass has real work to do.
+- **SRAM and FRAM** — written with a pattern, then its exact opposite, then the
+  pattern again. These rewrite freely, so it costs nothing and it exercises
+  every data line both ways.
 - **Larger flash chips** — written in full, except for boot blocks that are
   permanently locked in hardware. Those are named in the report so you can see
   they were skipped rather than silently missed.
 
-`dev test --fast` runs the write-and-verify once instead of twice. It is a
+`dev test --fast` runs the write-and-verify once instead of three times. It is a
 deliberately weaker check — with only one pass there is nothing to compare, so
 an intermittent fault cannot show up at all. **Fast runs are also left out of
 the two-report agreement described below**, so two fast runs can never get a
