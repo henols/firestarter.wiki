@@ -99,6 +99,11 @@ https://github.com/henols/firestarter/issues and include:
 - anything unusual about the chip — pulled from a scrapped board, unknown
   history, bent pins, a socket adapter
 
+From 3.1.0b1 a report is only valid when the CLI and the firmware are on the
+same side of 3.1.0b1 — both 3.1.0b1 or later, or both older — because a mixed
+pair fails steps for reasons that are not the chip's; `firestarter --version`
+shows the CLI and `firestarter fw` shows the firmware.
+
 If a chip fails, say so plainly and include the full output. A failing report
 that gets a chip corrected is worth more to the project than a passing one.
 

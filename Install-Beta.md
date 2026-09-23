@@ -44,7 +44,7 @@ pip install --pre firestarter
 firestarter --version
 ```
 
-`--version` must print a beta version such as `3.0.0b34`. If it prints a plain
+`--version` must print a beta version such as `3.1.0b1`. If it prints a plain
 `2.x.y`, you got the stable release instead — re-run with
 `pip install --pre firestarter --force-reinstall`.
 
@@ -60,6 +60,10 @@ firestarter fw -i -b uno          # or -b leonardo / -b uno328pb
 
 Because you installed the beta, this fetches beta firmware automatically. It
 downloads the image for your board and flashes it.
+
+From 3.1.0b1, install or upgrade the CLI before flashing, because an older
+CLI on 3.1.0b1 firmware cannot run `verify` or `blank` and does not stop a
+write to a non-blank UV EPROM — see [Breaking-Changes](Breaking-Changes).
 
 ---
 
