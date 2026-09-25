@@ -23,6 +23,8 @@ onto the Arduino. On Debian/Ubuntu `sudo apt install avrdude`, on macOS
 pip install firestarter
 ```
 
+Full instructions, including upgrading from 2.0.x, are on [Install](Install).
+
 **2. Plug the board in over USB and flash the firmware**
 
 ```bash
@@ -41,7 +43,9 @@ read and write chips.
 
 ## Reference
 
+- [Install](Install) — installing the stable release, and upgrading from 2.0.x
 - [Writing-and-Verifying](Writing-and-Verifying) — writing a chip, checking it afterwards, and what each exit code means
+- [Known-Issues](Known-Issues) — chips and commands with an open problem on the current release
 - [Programming-Protocols](Programming-Protocols) — how each protocol works and which chips it is for
 - [Chip-Database-Fields](Chip-Database-Fields) — what every field in the chip database means
 - [Pin-Maps](Pin-Maps) — pin maps for every chip family, and the DIP24 adapter

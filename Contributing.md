@@ -11,6 +11,10 @@ Issues are disabled on both `firestarter_fw` and `firestarter_app`. Every bug re
 feature request goes to https://github.com/henols/firestarter/issues, whichever
 part of the system it concerns.
 
+Check [Known Issues](Known-Issues) before you file. If your problem is already
+there, adding what you saw to the existing issue is more useful than a new
+one.
+
 ## Where to open a pull request
 
 Submit pull requests to the repository containing the code you are changing.

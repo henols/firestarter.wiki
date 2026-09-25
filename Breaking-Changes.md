@@ -7,14 +7,48 @@
 Changes that require action when upgrading. Newest first.
 
 **Each entry says which mixed CLI and firmware pairings work.** When in doubt,
-upgrade the CLI first, then the firmware:
+upgrade the CLI first, then the firmware.
+
+Every entry below is on the 3.x pre-release line. The stable channel is still
+`firestarter` 2.0.9 with firmware 2.0.6, and `pip install firestarter` without
+`--pre` keeps you there. To follow these entries you need the pre-release
+channel:
 
 ```bash
 pip install --pre --upgrade firestarter && firestarter fw -i --pre
 ```
 
-All of these are beta-only. Nothing is promoted to stable without operator
-authorization.
+Nothing on this page has reached the stable channel yet. Chips with a known
+problem on the current release are on [Known Issues](Known-Issues).
+
+---
+
+## Unreleased — the CLI refuses firmware newer than itself
+
+`firestarter fw` now checks the firmware release against its own version before
+it installs anything. If the release's first two version numbers are higher
+than the CLI's, the install is refused and the message tells you to upgrade the
+CLI first.
+
+This is not a new restriction on which pairings work — it is the existing rule
+in the entry below, enforced instead of described. Nothing that used to work
+stops working.
+
+| You run | What happens |
+|---|---|
+| A 3.1 CLI, 3.1 firmware offered | Installs. Patch numbers and the `bN` suffix are ignored, so 3.1.0b2 and 3.1.0b5 are the same version here. |
+| A 3.1 CLI, 3.2 firmware offered | Refused before anything is downloaded. Upgrade the CLI, then run it again. |
+| A 3.2 CLI, 3.1 firmware offered | Installs. This direction is not checked. |
+| Either version unreadable | Refused. |
+
+`firestarter fw --list` still shows every release, including the ones too new
+to install, so you can always find a version to pin with `--firmware-version`.
+`--allow-newer-firmware` installs a newer release anyway; that pairing is not
+tested. `--force` does **not** waive this — it still means "reinstall the same
+version".
+
+**A CLI older than 3.1 does not have this check.** It will still offer to
+install firmware it cannot drive. Upgrade the CLI first.
 
 ---
 

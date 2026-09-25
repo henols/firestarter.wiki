@@ -10,6 +10,8 @@ against real hardware. It moves faster than the stable release and can break.
 You need an Arduino Uno, Arduino Leonardo, or a 328PB-Uno, an RURP shield, and
 avrdude installed — see [Home](Home) for how to get avrdude.
 
+For the stable release instead, see [Install](Install).
+
 ---
 
 ## 1. Which board do you have?
@@ -83,7 +85,8 @@ each other.
 ## Next: help check a chip
 
 If your board answers both commands, you can start checking chips against real
-hardware — see [Testing Chips](Testing-Chips).
+hardware — see [Testing Chips](Testing-Chips). Check
+[Known Issues](Known-Issues) first: your chip may already have an open report.
 
 ---
 
