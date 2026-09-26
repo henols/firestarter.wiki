@@ -89,13 +89,29 @@ firestarter fw -i -b uno              # or -b leonardo / -b uno328pb
 ```
 
 A 2.0.x CLI asks GitHub for the newest stable firmware and offers to install
-it. It cannot tell that the firmware it is offering is newer than itself. If
-you flash 3.x firmware while the 2.0.x CLI is still installed, the pair does
-not work: `verify` and `blank` stop with an unknown-command error, and a write
-gets no blank check from the CLI or from the firmware.
+it. It cannot tell that the firmware it is offering is newer than itself, so it
+says:
 
-Nothing is damaged, and upgrading the CLI repairs it. But the error you see
-first will not say "upgrade the CLI", so do it in this order.
+```
+New firmware 3.1.0 available for leonardo (current: 2.0.6). Update now? [y/n]
+```
+
+**Do not answer yes while a 2.0.x CLI is installed.** If you do, the board
+takes the new firmware and your CLI can no longer talk to it at all. Every
+command then fails the same way, including `firestarter fw`:
+
+```
+Timeout waiting for a response from /dev/ttyACM0.
+Failed to read firmware version: No compatible programmer found on any port.
+```
+
+The failure is total, not partial. A 2.0.x CLI does not get as far as running a
+command on the chip, because the two versions no longer agree on how the board
+answers a connection.
+
+Nothing is damaged and no chip is touched. Run `pip install --upgrade
+firestarter` and the pair works again. But the error above does not say
+"upgrade the CLI", which is why the order matters.
 
 ---
 
@@ -103,9 +119,9 @@ first will not say "upgrade the CLI", so do it in this order.
 
 - Write and read a chip: [Writing and Verifying](Writing-and-Verifying)
 - Chips with a known problem: [Known Issues](Known-Issues)
-- Newer chip support lands in the beta first, together with the `dev test`
-  command for checking chips against real hardware:
-  [Install Beta](Install-Beta)
+- Help check a chip against real hardware with `dev test`:
+  [Testing Chips](Testing-Chips)
+- Newer chip support lands in the beta first: [Install Beta](Install-Beta)
 
 ---
 

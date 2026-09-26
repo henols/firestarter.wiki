@@ -8,8 +8,11 @@ The project supports a lot of chips, but only a fraction of them have ever been
 tried on real hardware. `dev test` is how you check one and tell us what
 happened.
 
-You need the beta — see [Install Beta](Install-Beta). Check
-[Known Issues](Known-Issues) first: your chip may already have an open
+`dev test` is in the stable release — see [Install](Install). The beta has
+newer chip support and more `dev` commands, so if your chip is not in the
+stable database yet, see [Install Beta](Install-Beta).
+
+Check [Known Issues](Known-Issues) first: your chip may already have an open
 report, and adding to it helps more than a new one.
 
 ```bash
