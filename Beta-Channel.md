@@ -6,6 +6,9 @@ The beta channel gets new features and fixes before the stable release. A beta b
 bugs, and a beta feature can change or go away without notice. Use the stable release for work
 that matters. Refer to [Install](Install).
 
+A beta version has a `b` and a number at the end, for example `3.1.0b5`. `firestarter --version`
+shows the CLI version. `firestarter fw` shows the firmware version.
+
 ## Install the beta
 
 1. Make a separate virtual environment. This keeps your stable install as it is.
@@ -31,11 +34,6 @@ that matters. Refer to [Install](Install).
 A beta CLI selects beta firmware automatically. You do not have to add `--pre`. To install a
 stable firmware from a beta CLI, add `--stable` or `--firmware-version X.Y.Z`.
 
-## Recognize a beta version
-
-A beta version has a `b` and a number at the end, for example `3.1.0b5`. `firestarter --version`
-shows the CLI version. `firestarter fw` shows the firmware version.
-
 ## What the beta has today
 
 These features are in 3.1.0b5 and not in 3.1.0:
@@ -50,8 +48,7 @@ These features are in 3.1.0b5 and not in 3.1.0:
   `fault-inject`, `lock-status` and `validate-family`. The stable release has only `dev read`
   and `dev test`.
 
-The [CHANGELOG](https://github.com/henols/firestarter/blob/main/CHANGELOG.md) gives the full
-list for each beta.
+The [CHANGELOG](https://github.com/henols/firestarter/blob/main/CHANGELOG.md) lists the changes.
 
 ## Go back to stable
 
