@@ -1,108 +1,70 @@
-<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter_app/refs/heads/main/images/firestarter_logo.png" alt="Firestarter EPROM Programmer" width="200"></p>
+<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter/main/images/branding/firestarter_logo_horizontal.png" alt="Firestarter EPROM Programmer" width="400"></p>
 
----
+# Beta Channel
 
-# Install Beta
+The beta channel gets new features and fixes before the stable release. A beta build can have
+bugs, and a beta feature can change or go away without notice. Use the stable release for work
+that matters. Refer to [Install](Install).
 
-The beta has newer chip support and the `dev test` command used to check chips
-against real hardware. It moves faster than the stable release and can break.
+## Install the beta
 
-You need an Arduino Uno, Arduino Leonardo, or a 328PB-Uno, an RURP shield, and
-avrdude installed — see [Home](Home) for how to get avrdude.
+1. Make a separate virtual environment. This keeps your stable install as it is.
 
-For the stable release instead, see [Install](Install).
+   ```bash
+   python3 -m venv firestarter-beta
+   source firestarter-beta/bin/activate   # Windows: firestarter-beta\Scripts\activate
+   ```
 
----
+2. Install the newest pre-release of the CLI.
 
-## 1. Which board do you have?
+   ```bash
+   pip install --pre firestarter
+   ```
 
-Firestarter builds one firmware image per board, so it needs to know which one
-you have. Look at the board itself:
+3. Install the firmware. Replace `<board>` with `uno`, `leonardo` or `uno328pb`. Refer to
+   [Install](Install).
 
-| Your board | Board flag | How to tell |
-|---|---|---|
-| Arduino Uno | `-b uno` | Says "UNO" on the board. The large chip is marked `ATMEGA328P`. |
-| Arduino Leonardo | `-b leonardo` | Says "Leonardo" on the board. The MCU is a flat square chip marked `ATMEGA32U4`, soldered down rather than socketed. |
-| 328PB-Uno | `-b uno328pb` | An Uno-shaped board whose chip is marked `ATMEGA328PB` — note the trailing **B**. |
+   ```bash
+   firestarter fw -i -b <board>
+   ```
 
-A 328PB-Uno looks exactly like a plain Uno from the outside; the chip marking
-is the only reliable difference. If you cannot read it, try `-b uno328pb`
-first — if the flash is rejected, you have a plain Uno, so use `-b uno`. Don't
-force it past a rejection: that check is what stops you flashing the wrong
-image.
+A beta CLI selects beta firmware automatically. You do not have to add `--pre`. To install a
+stable firmware from a beta CLI, add `--stable` or `--firmware-version X.Y.Z`.
 
----
+## Recognize a beta version
 
-## 2. Install the beta
+A beta version has a `b` and a number at the end, for example `3.1.0b5`. `firestarter --version`
+shows the CLI version. `firestarter fw` shows the firmware version.
 
-Use a fresh virtual environment so this does not mix into an existing Python
-setup:
+## What the beta has today
 
-```bash
-python3 -m venv firestarter-beta-venv
-source firestarter-beta-venv/bin/activate      # Windows: firestarter-beta-venv\Scripts\activate
+These features are in 3.1.0b5 and not in 3.1.0:
 
-pip install --pre firestarter
-firestarter --version
-```
+- `firestarter cal --vcc <volts>` calibrates the voltage readings of one board against a
+  multimeter reading of the 5 V pin. `cal` shows the stored value. `cal --reset` sets the nominal
+  value again. It needs firmware 3.1.0b4 or later.
+- A new VPP acceptance window: the high limit is the target plus 3 % or plus 500 mV, whichever is
+  larger. In the database, only chips with a VPP of 18 V or more get a different limit.
+- The firmware warns once for each command when the measured VCC is not plausible.
+- More `dev` tools for bench work: `reg`, `addr`, `adc`, `consistency-check`, `write-cycle`,
+  `fault-inject`, `lock-status` and `validate-family`. The stable release has only `dev read`
+  and `dev test`.
 
-`--version` must print a beta version such as `3.1.0b1`. If it prints a plain
-`2.x.y`, you got the stable release instead — re-run with
-`pip install --pre firestarter --force-reinstall`.
+The [CHANGELOG](https://github.com/henols/firestarter/blob/main/CHANGELOG.md) gives the full
+list for each beta.
 
----
+## Go back to stable
 
-## 3. Flash the firmware
+1. Deactivate the beta environment, or remove it.
+2. In your stable environment, run `pip install firestarter`.
+3. Install the stable firmware. `-f` installs it also when the beta firmware has a higher
+   version number.
 
-Plug the board in over USB and run, with your flag from step 1:
+   ```bash
+   firestarter fw -i -f -b <board>
+   ```
 
-```bash
-firestarter fw -i -b uno          # or -b leonardo / -b uno328pb
-```
+## Report what you find
 
-Because you installed the beta, this fetches beta firmware automatically. It
-downloads the image for your board and flashes it.
-
-From 3.1.0b1, install or upgrade the CLI before flashing, because an older
-CLI on 3.1.0b1 firmware cannot run `verify` or `blank` and does not stop a
-write to a non-blank UV EPROM — see [Breaking-Changes](Breaking-Changes).
-
----
-
-## 4. Check that it worked
-
-```bash
-firestarter fw     # the firmware version, and which board answered
-firestarter hw     # the shield's hardware revision
-```
-
-`fw` should report the beta version you just flashed. Neither command touches a
-chip in the socket — they only prove the app and the firmware are talking to
-each other.
-
----
-
-## Next: help check a chip
-
-If your board answers both commands, you can start checking chips against real
-hardware — see [Testing Chips](Testing-Chips). Check
-[Known Issues](Known-Issues) first: your chip may already have an open report.
-
----
-
-## If something went wrong
-
-Open an issue and include:
-
-- the output of `firestarter --version`
-- your board: `uno`, `leonardo`, or `uno328pb`
-- the exact command that failed, and everything it printed
-- your operating system and version
-- the output of `avrdude -v`
-
-Report it at https://github.com/henols/firestarter/issues — that is the
-tracker for all three repositories, whichever part the problem is in.
-
----
-
-*Relocated from `firestarter_app/doc/beta-testing-install.md` in `firestarter_app` at `d56424e1979edf7245cffb9ec3111c0469f5b23f`, then rewritten 2026-08-31 on the wiki; not re-verified against the code.*
+Run `firestarter dev test <chip>` on a chip and send the report. Refer to
+[Testing Chips](Testing-Chips). For other problems, refer to [Contributing](Contributing).
