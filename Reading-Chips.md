@@ -125,9 +125,5 @@ This example makes a copy of an AM27C256 and checks the copy:
 
 ## Global options
 
-These options go before the command, for example `firestarter -p /dev/ttyACM0 read AM27C256`:
+The global options, such as `-p` for the serial port, are on the [Commands](Commands) page.
 
-| Option | What it does |
-|---|---|
-| `-p`, `--port` | Use this serial port for this command. |
-| `-v`, `--verbose` | Show more output. |

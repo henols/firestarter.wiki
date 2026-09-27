@@ -24,7 +24,7 @@ If your chip does not work and it is not on this page, report it. Refer to
 | MBM27128, MBM27C1000, MBM27C4001 | The test fails. The database entries got corrections. | [#71](https://github.com/henols/firestarter/issues/71), [#70](https://github.com/henols/firestarter/issues/70), [#66](https://github.com/henols/firestarter/issues/66) |
 | M27C512, M27C1001, W27E257 | The test fails, or the result is not clear. | [#28](https://github.com/henols/firestarter/issues/28), [#31](https://github.com/henols/firestarter/issues/31), [#23](https://github.com/henols/firestarter/issues/23) |
 | TMM27128AD | The chip is not in the database. | [#73](https://github.com/henols/firestarter/issues/73) |
-| 24-pin 5 V EEPROMs on `DIP24_2816` (X2816A, CAT28C16A, AM28C16A, 2804, 2816 and others) | The write fails verification. `erase` reports success but does not erase the chip, and it stores bytes in it. | Fixed for the next pre-release |
+| 24-pin 5 V EEPROMs on `DIP24_2816` (X2816A, CAT28C16A, AM28C16A, 2804, 2816 and others) | The write fails verification. `erase` reports success but does not erase the chip, and it stores bytes in it. | Fixed in 3.1.0b6 |
 
 ## AT28C EEPROMs
 
@@ -40,7 +40,7 @@ In 3.1.0 and 3.1.0b5, the ten supported chips on the `DIP24_2816` pin map do not
 - **Do not use `erase` on these chips.** They have no erase command. The erase stores bytes in the
   chip as data and then reports success.
 
-To clear such a chip, write a file of `0xFF` bytes to it. The next pre-release writes these chips
+To clear such a chip, write a file of `0xFF` bytes to it. Pre-release 3.1.0b6 writes these chips
 one byte at a time and refuses `erase` for them. It also makes AT28C04, AT28C16, 28C04A, 28C16A
 and UPD28C04 supported. Refer to the
 [CHANGELOG](https://github.com/henols/firestarter/blob/main/CHANGELOG.md).

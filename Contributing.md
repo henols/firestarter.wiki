@@ -41,9 +41,10 @@ in each pull request.
 
 ## Set up a development install
 
-- CLI: refer to the
-  [firestarter_app README](https://github.com/henols/firestarter_app#readme).
-- Firmware: refer to the
-  [firestarter_fw README](https://github.com/henols/firestarter_fw#readme). The developer
-  documents are [PROTOCOLS.md](https://github.com/henols/firestarter_fw/blob/main/PROTOCOLS.md)
-  and [PINOUTS.md](https://github.com/henols/firestarter_fw/blob/main/PINOUTS.md).
+- CLI: refer to
+  [DEVELOPMENT.md](https://github.com/henols/firestarter_app/blob/main/DEVELOPMENT.md) in
+  firestarter_app.
+- Firmware: refer to
+  [DEVELOPMENT.md](https://github.com/henols/firestarter_fw/blob/main/DEVELOPMENT.md) in
+  firestarter_fw. The other technical documents are listed in the
+  [firestarter_fw README](https://github.com/henols/firestarter_fw#readme).

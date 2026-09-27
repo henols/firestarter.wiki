@@ -77,6 +77,13 @@ a signature error, you used the wrong board flag.
 
 When both commands answer, you can read a chip. Refer to [Reading Chips](Reading-Chips).
 
+## Install a firmware file by hand
+
+The CLI installs the firmware for you. To install a file by hand, download
+`firestarter_<board>.hex` from the
+[firmware releases](https://github.com/henols/firestarter_fw/releases) and write it to the
+Arduino with avrdude. Use a release with the same first two version numbers as your CLI.
+
 ## Keep the versions together
 
 The CLI and the firmware must have the same first two version numbers. A 3.1 CLI operates 3.1

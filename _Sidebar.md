@@ -6,6 +6,7 @@
 
 **Using Firestarter**
 
+- [Commands](Commands)
 - [Reading Chips](Reading-Chips)
 - [Writing and Verifying](Writing-and-Verifying)
 - [Testing Chips](Testing-Chips)

@@ -6,7 +6,8 @@ The beta channel gets new features and fixes before the stable release. A beta b
 bugs, and a beta feature can change or go away without notice. Use the stable release for work
 that matters. Refer to [Install](Install).
 
-A beta version has a `b` and a number at the end, for example `3.1.0b5`. `firestarter --version`
+A beta version has a `b` and a number at the end, for example `3.1.0b6`. On GitHub, a beta release
+has the label "Pre-release", never "Latest". `firestarter --version`
 shows the CLI version. `firestarter fw` shows the firmware version.
 
 ## Install the beta
@@ -36,7 +37,7 @@ stable firmware from a beta CLI, add `--stable` or `--firmware-version X.Y.Z`.
 
 ## What the beta has today
 
-These features are in 3.1.0b5 and not in 3.1.0:
+These features are in 3.1.0b6 and not in 3.1.0:
 
 - `firestarter cal --vcc <volts>` calibrates the voltage readings of one board against a
   multimeter reading of the 5 V pin. `cal` shows the stored value. `cal --reset` sets the nominal
@@ -44,6 +45,11 @@ These features are in 3.1.0b5 and not in 3.1.0:
 - A new VPP acceptance window: the high limit is the target plus 3 % or plus 500 mV, whichever is
   larger. In the database, only chips with a VPP of 18 V or more get a different limit.
 - The firmware warns once for each command when the measured VCC is not plausible.
+- The 24-pin 5 V EEPROMs on the `DIP24_2816` pin map (AT28C16, X2816A and others) write one byte
+  at a time, and `erase` refuses them. AT28C04, AT28C16, 28C04A, 28C16A and UPD28C04 are
+  supported. No chip of this family is validated on real hardware yet.
+- `config --rev` accepts only the revision codes -1 to 5. `info -c` prints the real database entry
+  of the chip. `list -v` is removed.
 - More `dev` tools for bench work: `reg`, `addr`, `adc`, `consistency-check`, `write-cycle`,
   `fault-inject`, `lock-status` and `validate-family`. The stable release has only `dev read`
   and `dev test`.

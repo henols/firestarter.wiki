@@ -23,6 +23,7 @@ The [Install](Install) page gives each step in full.
 
 **Using Firestarter**
 
+- [Commands](Commands): all commands, the global options and the files of the CLI.
 - [Reading Chips](Reading-Chips): find a chip, put it in the socket, and read it to a file.
 - [Writing and Verifying](Writing-and-Verifying): write, verify, blank check and erase a chip.
 - [Testing Chips](Testing-Chips): test a chip on your hardware with `dev test`, and report it.
@@ -46,6 +47,14 @@ The [Install](Install) page gives each step in full.
   release.
 - [Validated EPROMs](https://github.com/henols/firestarter/blob/main/VALIDATED-EPROMS.md): the
   chips that passed a test on real hardware.
+
+## Hardware, videos and community
+
+- The shield: [Relatively-Universal-ROM-Programmer](https://github.com/AndersBNielsen/Relatively-Universal-ROM-Programmer)
+  (RURP) by Anders S Nielsen. [Get one here](https://www.imania.dk/samlesaet-hobbyelektronik-og-ic-er-relatively-universal-rom-programmer.htm).
+- Firestarter in action: [watch the video](https://youtu.be/JDHOKbyNnrE?si=0_iXKPZZwyyNGUTZ).
+- Anders S Nielsen talks about Firestarter: [watch the video](https://youtu.be/SZQ50XZlk5o?si=IKOqQUeG4Rms1cUs).
+- Support and discussion: [Discord](https://discord.com/invite/kmhbxAjQc3).
 
 ## Support
 
