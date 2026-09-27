@@ -31,6 +31,13 @@ If your chip does not work and it is not on this page, report it. Refer to
 The 28C EEPROMs use protocol `0x0D`. No chip on this protocol is in the validated list. Each write unlocks the software data protection automatically.
 `write --skip-sdp-unlock` stops that unlock. No command turns the protection on or off by itself.
 
+## Pre-release 3.1.0b6: overrides with `name`
+
+In 3.1.0b6, an entry in `~/.firestarter/database.json` that names a shipped chip in `name` does
+not replace the shipped entry. The CLI adds it as a second entry and uses the shipped entry. To
+work around it, put the shipped part number in `part_number` in your entry. `info -c` prints
+entries in that form. 3.1.0 is not affected. The next pre-release has the fix.
+
 ## 24-pin 5 V EEPROMs
 
 In 3.1.0 and 3.1.0b5, the ten supported chips on the `DIP24_2816` pin map do not work:
