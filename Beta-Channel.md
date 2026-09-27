@@ -6,7 +6,7 @@ The beta channel gets new features and fixes before the stable release. A beta b
 bugs, and a beta feature can change or go away without notice. Use the stable release for work
 that matters. Refer to [Install](Install).
 
-A beta version has a `b` and a number at the end, for example `3.1.0b6`. On GitHub, a beta release
+A beta version has a `b` and a number at the end, for example `3.1.0b7`. On GitHub, a beta release
 has the label "Pre-release", never "Latest". `firestarter --version`
 shows the CLI version. `firestarter fw` shows the firmware version.
 
@@ -37,7 +37,7 @@ stable firmware from a beta CLI, add `--stable` or `--firmware-version X.Y.Z`.
 
 ## What the beta has today
 
-These features are in 3.1.0b6 and not in 3.1.0:
+These features are in 3.1.0b7 and not in 3.1.0:
 
 - `firestarter cal --vcc <volts>` calibrates the voltage readings of one board against a
   multimeter reading of the 5 V pin. `cal` shows the stored value. `cal --reset` sets the nominal

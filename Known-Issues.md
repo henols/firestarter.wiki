@@ -36,7 +36,7 @@ The 28C EEPROMs use protocol `0x0D`. No chip on this protocol is in the validate
 In 3.1.0b6, an entry in `~/.firestarter/database.json` that names a shipped chip in `name` does
 not replace the shipped entry. The CLI adds it as a second entry and uses the shipped entry. To
 work around it, put the shipped part number in `part_number` in your entry. `info -c` prints
-entries in that form. 3.1.0 is not affected. The next pre-release has the fix.
+entries in that form. 3.1.0 is not affected. 3.1.0b7 has the fix.
 
 ## 24-pin 5 V EEPROMs
 
