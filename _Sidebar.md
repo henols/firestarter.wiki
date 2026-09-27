@@ -1,5 +1,3 @@
-<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter/main/images/branding/firestarter_logo_horizontal.png" alt="Firestarter EPROM Programmer" width="400"></p>
-
 **Getting started**
 
 - [Home](Home)
