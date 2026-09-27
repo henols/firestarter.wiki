@@ -1,74 +1,80 @@
-<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter_app/refs/heads/main/images/firestarter_logo.png" alt="Firestarter EPROM Programmer" width="200"></p>
-
----
+<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter/main/images/branding/firestarter_logo_horizontal.png" alt="Firestarter EPROM Programmer" width="400"></p>
 
 # Shell Completion
 
-Firestarter ships shell completion via [Click](https://click.palletsprojects.com/en/stable/shell-completion/)'s built-in `_FIRESTARTER_COMPLETE=<shell>_source firestarter` mechanism. No external dependency is needed — Click is already a Firestarter runtime dependency, so completion is available the moment Firestarter is installed.
+The `firestarter` CLI uses [Click](https://click.palletsprojects.com/en/stable/shell-completion/),
+and Click supplies the tab completion. Tab completion completes the commands, the options and the
+chip names. You do not have to install more software. You must turn on the completion one time
+for your shell.
 
-Completion is opt-in: each shell needs the activation line added to its rc / profile file. Pick the section for your shell below.
-
-### Bash
-
-Add the following line to your `~/.bashrc`:
-
-```bash
-eval "$(_FIRESTARTER_COMPLETE=bash_source firestarter)"
-```
-
-Then reload your shell, or `source ~/.bashrc`.
-
-### Zsh
-
-Add the following line to your `~/.zshrc`:
-
-```zsh
-eval "$(_FIRESTARTER_COMPLETE=zsh_source firestarter)"
-```
-
-Then restart your terminal session.
-
-### Fish
-
-Save Click's completion script to fish's per-command completions directory:
-
-```fish
-_FIRESTARTER_COMPLETE=fish_source firestarter | source
-```
-
-For persistence across shell sessions, write the script to
-`~/.config/fish/completions/firestarter.fish`:
-
-```fish
-mkdir -p ~/.config/fish/completions
-_FIRESTARTER_COMPLETE=fish_source firestarter > ~/.config/fish/completions/firestarter.fish
-```
-
-### PowerShell
-
-Add the following line to your PowerShell `$PROFILE`
-(typically `~\Documents\PowerShell\Microsoft.PowerShell_profile.ps1`):
-
-```powershell
-_FIRESTARTER_COMPLETE=powershell_source firestarter | Out-String | Invoke-Expression
-```
-
-Restart PowerShell.
-
-### pipx Installations
-
-The procedure above is the same whether you install Firestarter via `pip` or `pipx`. The pipx-installed executable is isolated in its own environment, so make sure the command name (`firestarter`) matches what you reference in your shell configuration. Verify the installation with:
+Each shell gets its completion script from this command, with the name of the shell:
 
 ```bash
-pipx list
+_FIRESTARTER_COMPLETE=<shell>_source firestarter
 ```
 
-### Migrating from a previous Firestarter
+## Bash
 
-Older Firestarter versions used a different completion library, activated via `eval "$(register-python-argcomplete firestarter)"`. That line no longer works — replace it with the matching `_FIRESTARTER_COMPLETE=<shell>_source firestarter` line for your shell from the sections above.
+Click needs Bash 4.4 or later.
 
-For more details on Click's completion implementation, see the [Click shell completion documentation](https://click.palletsprojects.com/en/stable/shell-completion/).
+1. Add this line to `~/.bashrc`:
 
----
+   ```bash
+   eval "$(_FIRESTARTER_COMPLETE=bash_source firestarter)"
+   ```
 
-*Relocated from `firestarter_app/autocomplete.md` in `firestarter_app` at `d56424e1979edf7245cffb9ec3111c0469f5b23f`. Moved intact and not edited since; not re-verified against the code.*
+2. Open a new terminal, or run `source ~/.bashrc`.
+
+## Zsh
+
+1. Add this line to `~/.zshrc`:
+
+   ```zsh
+   eval "$(_FIRESTARTER_COMPLETE=zsh_source firestarter)"
+   ```
+
+2. Open a new terminal.
+
+## Fish
+
+1. Save the completion script in the completions directory of fish:
+
+   ```fish
+   mkdir -p ~/.config/fish/completions
+   _FIRESTARTER_COMPLETE=fish_source firestarter > ~/.config/fish/completions/firestarter.fish
+   ```
+
+2. Open a new terminal. Fish loads the file automatically.
+
+To try the completion in the current terminal only, run
+`_FIRESTARTER_COMPLETE=fish_source firestarter | source`.
+
+## PowerShell
+
+PowerShell completion needs Click 8.5 or later. `pip show click` shows the version of Click. To
+upgrade it in the Python environment of the CLI, run `pip install --upgrade click`.
+
+1. Add these lines to your PowerShell profile. The `$PROFILE` variable gives the path of the
+   profile.
+
+   ```powershell
+   $env:_FIRESTARTER_COMPLETE = "powershell_source"
+   firestarter | Out-String | Invoke-Expression
+   Remove-Item Env:\_FIRESTARTER_COMPLETE
+   ```
+
+2. Open a new PowerShell window.
+
+The third line is necessary. While `_FIRESTARTER_COMPLETE` is set, `firestarter` prints the
+completion script and does not do the command.
+
+## pipx
+
+The steps are the same for an install with pipx. The command name in the lines above must be the
+name of the command on your `PATH`, which is `firestarter`.
+
+## Coming from 2.0.x
+
+Firestarter 2.0.x used argcomplete, with the line
+`eval "$(register-python-argcomplete firestarter)"`. That line does not work with 3.x. Remove it,
+and add the line for your shell from this page.

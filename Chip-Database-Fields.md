@@ -1,94 +1,145 @@
-<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter_app/refs/heads/main/images/firestarter_logo.png" alt="Firestarter EPROM Programmer" width="200"></p>
-
----
+<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter/main/images/branding/firestarter_logo_horizontal.png" alt="Firestarter EPROM Programmer" width="400"></p>
 
 # Chip Database Fields
 
-Firestarter ships a chip database describing every part it knows how to drive —
-746 chips across 59 manufacturers. This is what each field in an entry means.
-
-You can override any of it locally: put your own entries in
-`~/.firestarter/database.json` and they take precedence over the shipped data.
-
----
+The CLI includes a chip database with 746 entries from 59 manufacturers. This page tells you what
+each field of an entry means, and how to add or change an entry in your own override file.
 
 ## An entry
 
-Each chip is filed under its manufacturer and has four parts: its part number,
-its pinout, what it is electrically, and how to program it.
+The database groups the entries by manufacturer. Each entry has this shape:
 
+```json
+{
+  "part_number": "W27C512,W27E512",
+  "pinout": "DIP28_27512",
+  "support_status": "supported",
+  "electrical": {
+    "pin_count": 28,
+    "size_bytes": 65536,
+    "type": "EEPROM",
+    "vcc_mv": 5000,
+    "vdd_mv": 5000,
+    "vpp_mv": 12000
+  },
+  "programming": {
+    "algorithm": 7,
+    "chip_id_check": true,
+    "chip_id_value": "0x0000da08",
+    "pulse_duration_us": 100,
+    "protect_off_before": false,
+    "protect_on_after": false,
+    "infoic_page_size_raw": 0
+  }
+}
 ```
-part_number      M27C512
-pinout           DIP28_27512
-support_status   supported
-electrical       ...
-programming      ...
-```
 
-### `part_number`
-
-The part number as printed on the package. This is the name you pass on the
-command line.
-
-### `pinout`
-
-Which physical layout the chip uses — which pin carries which signal. Every
-layout is listed in [Pin Maps](Pin-Maps).
-
-### `support_status`
-
-What the project actually claims about this chip. Three values occur:
-
-| Value | Meaning |
-|---|---|
-| `supported` | Firestarter drives this part |
-| `adapter-required` | The chip needs a physical adapter before it fits the socket — see [Pin Maps](Pin-Maps) |
-| `protocol-not-implemented` | The chip is in the database but its programming algorithm is not implemented |
-
-A chip listed as `supported` means the project believes it works. It does not
-mean anyone has run one — see [Testing Chips](Testing-Chips).
-
----
-
-## `electrical`
+## Top-level fields
 
 | Field | Meaning |
 |---|---|
-| `pin_count` | 24, 28 or 32 |
-| `size_bytes` | Capacity in bytes |
-| `type` | The broad family — EPROM, EEPROM, Flash, SRAM |
-| `vcc_mv` | Supply voltage, in millivolts |
-| `vdd_mv` | Logic supply voltage, in millivolts |
-| `vpp_mv` | Programming voltage, in millivolts. Zero for parts that program at 5 V |
+| `part_number` | The part number. A comma separates alternative part numbers of the same chip. You can give each of them on the command line. |
+| `pinout` | The pin map of the chip. Refer to [Pin Maps](Pin-Maps). |
+| `support_status` | `supported` (736 entries), `adapter-required` (9) or `protocol-not-implemented` (1). |
+| `unsupported_reason` | A text that tells why the entry is not `supported`. |
 
-`vpp_mv` is the value the VPP regulator is asked for. **Set the trimpot on the
-shield to this voltage before programming a part that needs one** — the board
-cannot set it for you, and it cannot tell you afterwards what it actually
-delivered to the socket.
+The CLI refuses every chip command for an entry that is not `supported`. `info` and `search`
+still show it.
 
----
+`supported` means that the project expects the chip to work. It does not mean that somebody
+tested it. Refer to [Testing Chips](Testing-Chips).
 
-## `programming`
+## electrical
 
 | Field | Meaning |
 |---|---|
-| `algorithm` | The protocol ID — how the chip is driven. See [Programming Protocols](Programming-Protocols) |
-| `pulse_duration_us` | Programming pulse width, in microseconds |
-| `chip_id_check` | Whether the chip can report a manufacturer and device ID |
-| `chip_id_value` | The ID it should report, when it can |
-| `page_size` | Write page size, where the part writes a page at a time. Present on 20 chips |
+| `pin_count` | 24, 28 or 32. |
+| `size_bytes` | The size of the chip, in bytes. |
+| `type` | `UV-EPROM`, `EEPROM`, `Flash/EEPROM` or `SRAM`. `EEPROM` and `Flash/EEPROM` are electrically erasable. |
+| `vcc_mv` | The operating supply voltage, in millivolts. `info` shows it as `VCC`. |
+| `vdd_mv` | The supply voltage for programming, in millivolts. The shield supplies 5 V only. `info` shows a warning when this value is higher. |
+| `vpp_mv` | The programming voltage, in millivolts. |
 
-`chip_id_check` is worth understanding: when it is true, Firestarter can read
-the chip's own identification and tell you whether the part in the socket is
-the part you named. When it is false, no such check is possible — the chip has
-nothing to report — so a wrong part in the socket will simply be driven as
-whatever you asked for.
+`info` shows `vpp_mv` only for the protocols that use a programming voltage: `0x07`, `0x08`,
+`0x0B` and `0x10`. On the 5 V protocols, the database value is the voltage of the write-protect
+pin of the chip. The firmware does not use it as VPP.
 
-### Decoded but unused
+Adjust the shield voltage to `vpp_mv` before you write a chip that needs it. Refer to
+[Shield Revisions](Shield-Revisions).
 
-`protect_off_before`, `protect_on_after` and `infoic_page_size_raw` are carried
-through from the upstream chip data and stored, but nothing in Firestarter
-reads them. They are recorded here so nobody re-derives them later assuming
-they take effect.
+## programming
 
-<!-- firestarter-claim-stamp: db-sha256-16=ccbc8d2c4866a5af verified=2026-08-31 -->
+| Field | Meaning |
+|---|---|
+| `algorithm` | The protocol number. The CLI refuses an entry with no `algorithm` or with 0. Refer to [Programming Protocols](Programming-Protocols). |
+| `pulse_duration_us` | The program pulse, in microseconds. `write --pulse-us` changes it for one write. |
+| `chip_id_check` | `true` when the chip can give a manufacturer and device ID. |
+| `chip_id_value` | The ID that the chip must give. |
+| `page_size` | The size of a write page, in bytes. |
+
+`page_size` is on 45 entries: all 27 entries on protocol `0x05` and 18 entries on protocol `0x0D`.
+A protocol `0x05` write needs it. The CLI refuses the write when it is not there. On protocol
+`0x0D`, the firmware uses 64 bytes when the entry has no page size.
+
+When `chip_id_check` is `true`, the firmware reads the ID of the chip before a write, and compares
+it with `chip_id_value`. When the ID is different, the write stops. `-f` changes this stop to a
+warning. When `chip_id_check` is `false`, no such check is possible.
+
+The CLI stores `protect_off_before`, `protect_on_after` and `infoic_page_size_raw`, but it does
+not use them.
+
+## The Flags line of info
+
+`firestarter info` shows a `Flags:` line. The CLI calculates it from two fields:
+
+| Bit | Mask | Meaning | Source |
+|---:|---|---|---|
+| 4 | `0x00000010` | Electrically erasable | `type` is `EEPROM` or `Flash/EEPROM` |
+| 5 | `0x00000020` | Gives a readable manufacturer and device ID | `chip_id_check` is `true` |
+
+The CLI sets no other bits.
+
+## Your override file
+
+You can add entries, or change the shipped entries, in your own file:
+
+```
+~/.firestarter/database.json
+```
+
+If you set the environment variable `FIRESTARTER_CONFIG_DIR`, the CLI uses that directory in
+place of `~/.firestarter`.
+
+The file has the same shape as the shipped database: a manufacturer name, then a list of entries.
+
+- **To add a chip**, give a full entry with all the fields above, under a new or an existing
+  manufacturer.
+- **To change a shipped chip**, give an entry under the same manufacturer, with a `name` field
+  that is the same as the shipped `part_number`. Each top-level field in your entry replaces the
+  shipped field. A field such as `electrical` replaces the full group, so give all of its fields.
+
+This example sets a VPP of 13 V for the W27C512:
+
+```json
+{
+  "WINBOND": [
+    {
+      "name": "W27C512,W27E512",
+      "electrical": {
+        "pin_count": 28,
+        "size_bytes": 65536,
+        "type": "EEPROM",
+        "vcc_mv": 5000,
+        "vdd_mv": 5000,
+        "vpp_mv": 13000
+      }
+    }
+  ]
+}
+```
+
+Run `firestarter info <chip>` to make sure that the CLI uses your values.
+
+An override file from 2.0.x does not load. The old fields `vcc`, `vdd`, `vpp` and
+`pulse_duration` changed to `vcc_mv`, `vdd_mv`, `vpp_mv` and `pulse_duration_us`, with numbers
+and no units. A missing field stops the CLI with an error.
