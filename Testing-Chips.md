@@ -1,117 +1,80 @@
-<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter_app/refs/heads/main/images/firestarter_logo.png" alt="Firestarter EPROM Programmer" width="200"></p>
-
----
+<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter/main/images/branding/firestarter_logo_horizontal.png" alt="Firestarter EPROM Programmer" width="400"></p>
 
 # Testing Chips
 
-The project supports a lot of chips, but only a fraction of them have ever been
-tried on real hardware. `dev test` is how you check one and tell us what
-happened.
+The database has 746 chips, but only a small number of them passed a test on real hardware.
+`firestarter dev test` tests one chip on your programmer and makes a report. Your report tells the
+project if the database entry for that chip works.
 
-`dev test` is in the stable release — see [Install](Install). The beta has
-newer chip support and more `dev` commands, so if your chip is not in the
-stable database yet, see [Install Beta](Install-Beta).
-
-Check [Known Issues](Known-Issues) first: your chip may already have an open
-report, and adding to it helps more than a new one.
+The chips that passed are in
+[VALIDATED-EPROMS.md](https://github.com/henols/firestarter/blob/main/VALIDATED-EPROMS.md). Before
+you test, look at [Known Issues](Known-Issues). Your chip can already have an open report. A
+comment on that report helps more than a new report.
 
 ```bash
 firestarter dev test <chip>
 ```
 
----
+`dev test` is in the stable release. It is in the `dev` group, but it is a normal user command.
 
-## Read this first: it writes to the chip
+## WARNING: the test writes to the chip
 
-**`dev test` writes to the chip.** There is no prompt, no confirmation, and no
-read-only mode. Use a blank chip, or one holding data you are willing to lose.
+**`dev test` writes to the chip each time that it runs. It does not ask you first, and it has no
+read-only mode. Use a blank chip, or a chip with data that you do not need.**
 
-The one exception is a UV-erasable EPROM. Those cannot be erased without a UV
-lamp, so the test only ever writes a small 256-byte slot near the top of the
-chip, and each run moves down to the next unused slot. A 64 KiB part is good
-for roughly 250 runs, and the test tells you how many slots are left. A UV chip
-that has already been used is still fine to test with.
+- A **UV-EPROM** gets one 256-byte slot for each run. The slots start at the top of the chip and
+  go down. The rest of the chip does not change. A 64 KiB chip has 256 slots. The report shows the
+  number of slots that are left. You can test a UV-EPROM that has data, if it has free slots.
+- **All other chips** get a full write. All data on the chip is lost.
 
-Every other kind of chip is written **in full**, so anything on it is gone.
+Before the test, set the jumpers and the voltage for the chip. Refer to
+[Shield Revisions](Shield-Revisions).
 
----
+## What the test does
 
-## What it actually does
+The test runs each operation that the chip supports: write, read back, compare, erase and blank
+check. It gives a result for each step.
 
-The test runs a chip through the operations it claims to support — writing,
-reading back, erasing, blank-checking — and reports what each one did.
+It does the write and compare three times, and it reads the chip three times. Then it compares the
+runs. A difference between runs can show a problem in the setup, for example a low supply voltage or
+a bad socket contact. Such a problem is not a fault of the chip.
 
-It runs the write-and-verify part **three times**. This is not extra coverage
-of the firmware, which is deterministic and cannot disagree with itself. It is
-there to catch something *physical* changing between runs: a sagging supply
-rail, marginal timing, a poor contact in the socket. A flaky setup invents
-failures that look like chip failures, and running it three times is what
-separates the two.
+`--fast` does one write and compare only. It is a weaker test: with one run, there is nothing to
+compare. The project does not use a `--fast` report as evidence that a chip works. Use `--fast` only to
+try something quickly.
 
-How the chip gets written depends on what kind it is:
+The exit code is 0 when all steps pass, 2 for a marginal result, and 1 for a failure. A chip ID
+that does not agree with the database is a failure.
 
-- **UV-erasable EPROMs** — one small slot per run, as described above. The bits
-  each run would have used are simply split between the three passes, so the
-  chip ends up in the same state and lasts just as long.
-- **EEPROMs and page-write chips** — written in full, three times. These erase
-  themselves as part of writing, so each later pass has real work to do.
-- **SRAM and FRAM** — written with a pattern, then its exact opposite, then the
-  pattern again. These rewrite freely, so it costs nothing and it exercises
-  every data line both ways.
-- **Larger flash chips** — written in full, except for boot blocks that are
-  permanently locked in hardware. Those are named in the report so you can see
-  they were skipped rather than silently missed.
+## The report
 
-`dev test --fast` runs the write-and-verify once instead of three times. It is a
-deliberately weaker check — with only one pass there is nothing to compare, so
-an intermittent fault cannot show up at all. **Fast runs are also left out of
-the two-report agreement described below**, so two fast runs can never get a
-chip promoted on their own. Use it while experimenting; use the normal command
-when the result is meant to stand as evidence.
+The test writes the report to `~/.firestarter/reports/`, as `dev-test-<chip>.json` and
+`dev-test-<chip>.md`.
 
----
+At the end, the test asks you if it can file the report as a GitHub issue:
 
-## Why to report the result
+- If the `gh` CLI is installed and logged in, it files the issue for you. If an issue for the same
+  result exists, it adds a comment to that issue.
+- If `gh` is not available, it prints a link that opens a filled-in issue form.
 
-A chip being listed does not mean anyone has run it. Most entries were derived
-from chip data, not from a bench. Your report is the only way the project finds
-out whether a listed chip actually works — and a failure is just as useful as a
-success, because it stops the next person trusting an entry that does not work.
+`--submit` files the report with no question. This makes a public issue.
 
-Reports do not change what the project claims to support. Nothing you submit
-automatically marks a chip as supported; that stays a deliberate decision a
-maintainer makes after seeing **at least two independent reports that agree**.
-One report is a data point, not a verdict — including your own.
+## Report by hand
 
----
+If the submit step fails, open an issue at
+[henols/firestarter](https://github.com/henols/firestarter/issues). Include:
 
-## How to report it
+- The part number and the manufacturer marking on the chip.
+- All output of the test.
+- Your board, and the shield revision from `firestarter hw`.
+- The output of `firestarter --version` and `firestarter fw`.
+- Special conditions, for example a chip from a used board, bent pins, or a socket adapter.
 
-When the test finishes it offers to file the result as a GitHub issue for you.
-Say yes and it fills in everything needed:
+Use a CLI and firmware with the same first two version numbers. A mixed pair can fail steps for a
+reason that is not the chip.
 
-```bash
-firestarter dev test <chip> --submit
-```
+## What happens to a report
 
-If you would rather do it by hand, or the submit step fails, open an issue at
-https://github.com/henols/firestarter/issues and include:
-
-- the chip's exact part number, and the manufacturer marking on the package
-- everything the test printed, from the command down
-- which board you used, and your shield revision from `firestarter hw`
-- the output of `firestarter --version`
-- anything unusual about the chip — pulled from a scrapped board, unknown
-  history, bent pins, a socket adapter
-
-From 3.1.0b1 a report is only valid when the CLI and the firmware are on the
-same side of 3.1.0b1 — both 3.1.0b1 or later, or both older — because a mixed
-pair fails steps for reasons that are not the chip's; `firestarter --version`
-shows the CLI and `firestarter fw` shows the firmware.
-
-If a chip fails, say so plainly and include the full output. A failing report
-that gets a chip corrected is worth more to the project than a passing one.
-
----
-
-*Relocated from `firestarter_app/doc/community-validation.md` in `firestarter_app` at `d56424e1979edf7245cffb9ec3111c0469f5b23f`, then rewritten 2026-08-31 on the wiki; not re-verified against the code.*
+A report does not change the database automatically. A maintainer compares each report with the
+datasheet of the chip. A chip that passes goes into the validated list. A failure report is as
+useful as a pass, because it can get a database entry corrected.
