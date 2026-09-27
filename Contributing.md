@@ -1,36 +1,49 @@
-<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter_app/refs/heads/main/images/firestarter_logo.png" alt="Firestarter EPROM Programmer" width="200"></p>
-
----
+<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter/main/images/branding/firestarter_logo_horizontal.png" alt="Firestarter EPROM Programmer" width="400"></p>
 
 # Contributing
 
-## Where to report a problem
+## Report a problem
 
-`firestarter` is the only repository where GitHub Issues are maintained. GitHub
-Issues are disabled on both `firestarter_fw` and `firestarter_app`. Every bug report and
-feature request goes to https://github.com/henols/firestarter/issues, whichever
-part of the system it concerns.
+Report each problem and each feature request in the issue tracker of
+[henols/firestarter](https://github.com/henols/firestarter/issues). This tracker is for all parts
+of Firestarter. The `firestarter_app` and `firestarter_fw` repositories do not accept issues.
 
-Check [Known Issues](Known-Issues) before you file. If your problem is already
-there, adding what you saw to the existing issue is more useful than a new
-one.
+Before you report, look at [Known Issues](Known-Issues). If your problem has an open issue, add
+a comment to that issue.
 
-## Where to open a pull request
+Include this data in the report:
 
-Submit pull requests to the repository containing the code you are changing.
+- The output of `firestarter --version` and `firestarter fw`.
+- Your board: `uno`, `leonardo` or `uno328pb`, and the shield revision from `firestarter hw`.
+- The command that failed, and all its output. Run the command with `-v` for more output.
+- Your operating system and its version.
+- For a firmware install problem, the output of `avrdude -v`.
 
-1. Application changes → `firestarter_app`
-2. Firmware changes → `firestarter_fw`
-3. Project documentation or planning → `firestarter`
+Firestarter has no private channel for security reports. Report them in the same tracker.
 
-## Changes that span repositories
+## Report a chip test
 
-1. Create a single issue in `firestarter`.
-2. Reference that issue from each implementation PR.
-3. Keep design discussion in the issue.
-4. Keep implementation discussion in the relevant PRs.
+To test a chip and send the result, use `firestarter dev test`. Refer to
+[Testing Chips](Testing-Chips).
 
-## Security reports
+## Send a pull request
 
-Firestarter has no private disclosure channel, so a security report goes on the
-public tracker with everything else.
+Send a pull request to the repository that has the code that you change:
+
+| Change | Repository |
+|---|---|
+| The CLI and the chip database | [firestarter_app](https://github.com/henols/firestarter_app) |
+| The firmware | [firestarter_fw](https://github.com/henols/firestarter_fw) |
+| The change log, the validated-chip list and the project page | [firestarter](https://github.com/henols/firestarter) |
+
+For a change in more than one repository, open one issue in `firestarter`. Refer to that issue
+in each pull request.
+
+## Set up a development install
+
+- CLI: refer to the
+  [firestarter_app README](https://github.com/henols/firestarter_app#readme).
+- Firmware: refer to the
+  [firestarter_fw README](https://github.com/henols/firestarter_fw#readme). The developer
+  documents are [PROTOCOLS.md](https://github.com/henols/firestarter_fw/blob/main/PROTOCOLS.md)
+  and [PINOUTS.md](https://github.com/henols/firestarter_fw/blob/main/PINOUTS.md).
