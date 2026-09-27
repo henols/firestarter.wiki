@@ -1,61 +1,54 @@
-<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter_app/refs/heads/main/images/firestarter_logo.png" alt="Firestarter EPROM Programmer" width="200"></p>
-
----
+<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter/main/images/branding/firestarter_logo_horizontal.png" alt="Firestarter EPROM Programmer" width="400"></p>
 
 # Firestarter
 
-Firestarter is an **EPROM programmer**. It reads, writes, erases and verifies
-EPROM, EEPROM, Flash and SRAM chips using an Arduino board and an RURP shield.
+Firestarter is an EPROM programmer made from an Arduino and the RURP shield. It reads, writes,
+erases and verifies 24, 28 and 32-pin EPROM, EEPROM, Flash and SRAM chips. You control it with
+the `firestarter` command on your computer, and the firmware on the Arduino operates the chip.
 
-It has two halves: firmware that runs on the Arduino, and a `firestarter`
-command you run on your own computer.
+## Quick start
 
-## Getting started
+1. Install the CLI: `pip install firestarter`.
+2. Connect the Arduino with the shield, and install the firmware: `firestarter fw -i -b <board>`.
+3. Find your chip and read it: `firestarter search 27C256`, then `firestarter read <chip>`.
 
-You need an Arduino (Uno, Leonardo, or a 328PB-Uno), an RURP shield, and
-[avrdude](https://github.com/avrdudes/avrdude) — the tool that writes firmware
-onto the Arduino. On Debian/Ubuntu `sudo apt install avrdude`, on macOS
-`brew install avrdude`; it also ships inside the Arduino IDE and PlatformIO.
+The [Install](Install) page gives each step in full.
 
-**1. Install the command**
+## Pages
 
-```bash
-pip install firestarter
-```
+**Getting started**
 
-Full instructions, including upgrading from 2.0.x, are on [Install](Install).
+- [Install](Install): install the stable release, and upgrade from 2.0.x.
+- [Beta Channel](Beta-Channel): install a pre-release, and go back to stable.
 
-**2. Plug the board in over USB and flash the firmware**
+**Using Firestarter**
 
-```bash
-firestarter fw -i
-```
+- [Reading Chips](Reading-Chips): find a chip, put it in the socket, and read it to a file.
+- [Writing and Verifying](Writing-and-Verifying): write, verify, blank check and erase a chip.
+- [Testing Chips](Testing-Chips): test a chip on your hardware with `dev test`, and report it.
+- [Known Issues](Known-Issues): chips and commands with an open problem.
 
-**3. Check that it worked**
+**Reference**
 
-```bash
-firestarter fw     # the firmware version, and which board answered
-firestarter hw     # the shield's hardware revision
-```
+- [Shield Revisions](Shield-Revisions): the RURP revisions, the jumpers, and the VPP adjustment.
+- [Pin Maps](Pin-Maps): the socket pin maps, and the DIP24 adapter.
+- [Programming Protocols](Programming-Protocols): the chip families and how Firestarter
+  programs them.
+- [Chip Database Fields](Chip-Database-Fields): the fields of the chip database, and your own
+  override file.
+- [Shell Completion](Shell-Completion): tab completion for `firestarter` in your shell.
 
-Neither of those touches a chip in the socket. If both answer, you are ready to
-read and write chips.
+**Project**
 
-## Reference
+- [Contributing](Contributing): where to report a problem and where to send a pull request.
+- [Project page](https://github.com/henols/firestarter#readme): the hub of the three repositories.
+- [CHANGELOG](https://github.com/henols/firestarter/blob/main/CHANGELOG.md): the changes in each
+  release.
+- [Validated EPROMs](https://github.com/henols/firestarter/blob/main/VALIDATED-EPROMS.md): the
+  chips that passed a test on real hardware.
 
-- [Install](Install) — installing the stable release, and upgrading from 2.0.x
-- [Writing-and-Verifying](Writing-and-Verifying) — writing a chip, checking it afterwards, and what each exit code means
-- [Known-Issues](Known-Issues) — chips and commands with an open problem on the current release
-- [Programming-Protocols](Programming-Protocols) — how each protocol works and which chips it is for
-- [Chip-Database-Fields](Chip-Database-Fields) — what every field in the chip database means
-- [Pin-Maps](Pin-Maps) — pin maps for every chip family, and the DIP24 adapter
-- [Lockable-PROMs](Lockable-PROMs) — which flash families can report whether they are write-protected
-- [Shield-Revisions](Shield-Revisions) — telling the RURP shield revisions apart
-- [Breaking-Changes](Breaking-Changes) — what changed between versions, and what to do about it
-- [Shell-Completion](Shell-Completion) — turning on tab completion for `firestarter` in your shell
-- [Contributing](Contributing) — where to report a problem, where to open a pull request, and how cross-repository changes work
+## Support
 
----
+Firestarter is free. If it helps you, you can buy me a coffee.
 
-Newer chip support lands in the beta first. If you want to run it — and help
-check chips against real hardware — see [Install Beta](Install-Beta).
+[![Buy me a coffee](https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/E1E21I2WWW)

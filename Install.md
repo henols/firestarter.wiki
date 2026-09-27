@@ -1,139 +1,133 @@
-<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter_app/refs/heads/main/images/firestarter_logo.png" alt="Firestarter EPROM Programmer" width="200"></p>
-
----
+<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter/main/images/branding/firestarter_logo_horizontal.png" alt="Firestarter EPROM Programmer" width="400"></p>
 
 # Install
 
-This is the stable release. It changes slowly and is the one to use unless you
-need a chip or a command that only the beta has.
+This page installs the stable release, **3.1.0**, of the `firestarter` CLI and its firmware. For
+pre-release versions, refer to [Beta Channel](Beta-Channel).
 
-You need an Arduino Uno, Arduino Leonardo, or a 328PB-Uno, an RURP shield, and
-avrdude installed — see [Home](Home) for how to get avrdude.
+## What you need
 
----
+- An Arduino Uno, an Arduino Leonardo, or an Uno-shaped board with an ATmega328PB.
+- An RURP shield. Refer to [Shield Revisions](Shield-Revisions).
+- Python 3.11 or later.
+- avrdude. The CLI uses avrdude to write the firmware to the Arduino.
 
-## 1. Which board do you have?
+## Get avrdude
 
-Firestarter builds one firmware image per board, so it needs to know which one
-you have. Look at the board itself:
+Install avrdude with the package manager of your system:
 
-| Your board | Board flag | How to tell |
+```bash
+sudo apt install avrdude    # Debian and Ubuntu
+brew install avrdude        # macOS
+```
+
+The Arduino IDE and PlatformIO also include avrdude. The CLI looks for `avrdude` on your `PATH`.
+If avrdude is in a different directory, give it with `--avrdude-path`. With an avrdude older than
+7.0, the CLI also needs `avrdude.conf`. By default it looks in the avrdude directory. Give a
+different location with `-c` (`--avrdude-config-path`).
+
+## Find your board flag
+
+The CLI installs one firmware image for each type of board. Look at the main chip of your board:
+
+| Your board | Board flag | Chip marking |
 |---|---|---|
-| Arduino Uno | `-b uno` | Says "UNO" on the board. The large chip is marked `ATMEGA328P`. |
-| Arduino Leonardo | `-b leonardo` | Says "Leonardo" on the board. The MCU is a flat square chip marked `ATMEGA32U4`, soldered down rather than socketed. |
-| 328PB-Uno | `-b uno328pb` | An Uno-shaped board whose chip is marked `ATMEGA328PB` — note the trailing **B**. |
+| Arduino Uno | `-b uno` | `ATMEGA328P` |
+| Arduino Leonardo | `-b leonardo` | `ATMEGA32U4` |
+| Uno-shaped board with a 328PB | `-b uno328pb` | `ATMEGA328PB`, with a **B** at the end |
 
-A 328PB-Uno looks exactly like a plain Uno from the outside; the chip marking
-is the only reliable difference. If you cannot read it, try `-b uno328pb`
-first — if the flash is rejected, you have a plain Uno, so use `-b uno`. Don't
-force it past a rejection: that check is what stops you flashing the wrong
-image.
+A 328PB board looks the same as an Uno. Only the chip marking is different. If avrdude stops with
+a signature error, you used the wrong board flag.
 
----
+## Install the CLI and the firmware
 
-## 2. Install the command
+1. Install the CLI:
 
-```bash
-pip install firestarter
-firestarter --version
-```
+   ```bash
+   pip install firestarter
+   ```
 
-`--version` must print a plain version such as `3.1.1`. If it prints one ending
-in `b` and a number, such as `3.1.0b2`, you are on the pre-release channel —
-see [Install Beta](Install-Beta).
+   `pipx install firestarter` also works. It puts the CLI in its own environment.
 
-A virtual environment keeps this out of your system Python, and `pipx install
-firestarter` does the same thing in one step.
+2. Make sure that the CLI version is correct:
 
----
+   ```bash
+   firestarter --version
+   ```
 
-## 3. Flash the firmware
+   The output must show `3.1.0` or a later stable version.
 
-Plug the board in over USB and run, with your flag from step 1:
+3. Connect the Arduino to the computer with a USB cable.
 
-```bash
-firestarter fw -i -b uno          # or -b leonardo / -b uno328pb
-```
+4. Install the firmware. Use your board flag:
 
-There is no `--pre` here, so this fetches the stable firmware for your board
-and flashes it.
+   ```bash
+   firestarter fw -i -b uno
+   ```
 
-**The CLI and the firmware must match on their first two version numbers.** A
-3.1 CLI drives 3.1 firmware. It does not drive 3.2 firmware, and the CLI
-refuses that install rather than leaving you with a board it cannot talk to.
-[Breaking Changes](Breaking-Changes) lists which mixed pairings work.
+5. Make sure that the board answers:
 
----
+   ```bash
+   firestarter fw
+   firestarter hw
+   ```
 
-## 4. Check that it worked
+   `fw` shows the firmware version, the board and the port. `hw` shows the shield revision. These commands
+   do not operate the chip socket.
 
-```bash
-firestarter fw     # the firmware version, and which board answered
-firestarter hw     # the shield's hardware revision
-```
+When both commands answer, you can read a chip. Refer to [Reading Chips](Reading-Chips).
 
-`fw` should report the version you just flashed. Neither command touches a chip
-in the socket — they only prove the app and the firmware are talking to each
-other.
+## Keep the versions together
 
----
+The CLI and the firmware must have the same first two version numbers. A 3.1 CLI operates 3.1
+firmware. The third number and a `bN` suffix do not have to match.
 
-## 5. Upgrading from 2.0.x
+The CLI refuses to install firmware with higher first two numbers than its own. Upgrade the CLI
+first. `--allow-newer-firmware` installs the firmware anyway, but that pair is not tested.
 
-**Upgrade the CLI first. Then the firmware.** In that order.
+`firestarter fw` without `-i` compares the firmware on the board with the newest release. When a
+newer release is available, it asks you before it installs it.
 
-```bash
-pip install --upgrade firestarter
-firestarter --version                 # must print 3.x.y before you continue
-firestarter fw -i -b uno              # or -b leonardo / -b uno328pb
-```
+## Upgrading from 2.0.x
 
-A 2.0.x CLI asks GitHub for the newest stable firmware and offers to install
-it. It cannot tell that the firmware it is offering is newer than itself, so it
-says:
+**Upgrade the CLI first. Then upgrade the firmware.**
 
-```
-New firmware 3.1.0 available for leonardo (current: 2.0.6). Update now? [y/n]
-```
+1. Upgrade the CLI:
 
-**Do not answer yes while a 2.0.x CLI is installed.** If you do, the board
-takes the new firmware and your CLI can no longer talk to it at all. Every
-command then fails the same way, including `firestarter fw`:
+   ```bash
+   pip install --upgrade firestarter
+   ```
+
+2. Make sure that `firestarter --version` shows `3.1.0` or later. Do not continue before it does.
+
+3. Install the firmware:
+
+   ```bash
+   firestarter fw -i -b uno
+   ```
+
+**WARNING: Do not let a 2.0.x CLI install 3.x firmware.** A 2.0.x CLI offers the new firmware,
+for example `New firmware 3.1.0 available for leonardo (current: 2.0.6). Update now? [y/n]`. Answer
+`n`. After the install, a 2.0.x CLI cannot connect to the board. Each command then stops with this
+error:
 
 ```
-Timeout waiting for a response from /dev/ttyACM0.
 Failed to read firmware version: No compatible programmer found on any port.
 ```
 
-The failure is total, not partial. A 2.0.x CLI does not get as far as running a
-command on the chip, because the two versions no longer agree on how the board
-answers a connection.
+This error does not damage the board or a chip. To repair the pair, upgrade the CLI.
 
-Nothing is damaged and no chip is touched. Run `pip install --upgrade
-firestarter` and the pair works again. But the error above does not say
-"upgrade the CLI", which is why the order matters.
+If you have a chip database override in `~/.firestarter/database.json`, write it again with the
+3.x field names. Refer to [Chip Database Fields](Chip-Database-Fields).
 
----
+## If something goes wrong
 
-## Next
+Do these checks first:
 
-- Write and read a chip: [Writing and Verifying](Writing-and-Verifying)
-- Chips with a known problem: [Known Issues](Known-Issues)
-- Help check a chip against real hardware with `dev test`:
-  [Testing Chips](Testing-Chips)
-- Newer chip support lands in the beta first: [Install Beta](Install-Beta)
+1. Make sure that `firestarter --version` and `firestarter fw` show the same first two numbers.
+2. Connect only one programmer to the computer. Or give the port with `-p`, for example
+   `firestarter -p /dev/ttyACM0 fw`.
+3. If the firmware install fails, make sure that you used the correct board flag.
+4. Run the failed command again with `-v` for more output, for example `firestarter -v fw -i -b uno`.
 
----
-
-## If something went wrong
-
-Open an issue and include:
-
-- the output of `firestarter --version`
-- your board: `uno`, `leonardo`, or `uno328pb`
-- the exact command that failed, and everything it printed
-- your operating system and version
-- the output of `avrdude -v`
-
-Report it at https://github.com/henols/firestarter/issues — that is the
-tracker for all three repositories, whichever part the problem is in.
+If the problem continues, open an issue. Refer to [Contributing](Contributing) for what to include.
