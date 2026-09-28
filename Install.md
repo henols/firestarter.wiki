@@ -84,7 +84,7 @@ The CLI installs the firmware for you. To install a file by hand, download
 [firmware releases](https://github.com/henols/firestarter_fw/releases) and write it to the
 Arduino with avrdude. Use a release with the same first two version numbers as your CLI.
 
----
+
 If you have a chip database override in `~/.firestarter/database.json`, write it again with the
 3.x field names. Refer to [Chip Database Fields](Chip-Database-Fields).
 
