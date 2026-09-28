@@ -84,46 +84,7 @@ The CLI installs the firmware for you. To install a file by hand, download
 [firmware releases](https://github.com/henols/firestarter_fw/releases) and write it to the
 Arduino with avrdude. Use a release with the same first two version numbers as your CLI.
 
-## Keep the versions together
-
-The CLI and the firmware must have the same first two version numbers. A 3.1 CLI operates 3.1
-firmware. The third number and a `bN` suffix do not have to match.
-
-The CLI refuses to install firmware with higher first two numbers than its own. Upgrade the CLI
-first. `--allow-newer-firmware` installs the firmware anyway, but that pair is not tested.
-
-`firestarter fw` without `-i` compares the firmware on the board with the newest release. When a
-newer release is available, it asks you before it installs it.
-
-## Upgrading from 2.0.x
-
-**Upgrade the CLI first. Then upgrade the firmware.**
-
-1. Upgrade the CLI:
-
-   ```bash
-   pip install --upgrade firestarter
-   ```
-
-2. Make sure that `firestarter --version` shows `3.1.0` or later. Do not continue before it does.
-
-3. Install the firmware:
-
-   ```bash
-   firestarter fw -i -b uno
-   ```
-
-**WARNING: Do not let a 2.0.x CLI install 3.x firmware.** A 2.0.x CLI offers the new firmware,
-for example `New firmware 3.1.0 available for leonardo (current: 2.0.6). Update now? [y/n]`. Answer
-`n`. After the install, a 2.0.x CLI cannot connect to the board. Each command then stops with this
-error:
-
-```
-Failed to read firmware version: No compatible programmer found on any port.
-```
-
-This error does not damage the board or a chip. To repair the pair, upgrade the CLI.
-
+---
 If you have a chip database override in `~/.firestarter/database.json`, write it again with the
 3.x field names. Refer to [Chip Database Fields](Chip-Database-Fields).
 
