@@ -50,33 +50,4 @@ chip. On a 5 V protocol, the firmware never switches on the programming voltage.
 - **SRAM, FRAM and NVRAM**: these chips read and write like memory. They have no programming
   voltage, no erase and no blank state.
 
-## Which protocols have a validated chip
-
-A validated chip passed a `dev test` run on real hardware. The list is in
-[VALIDATED-EPROMS.md](https://github.com/henols/firestarter/blob/main/VALIDATED-EPROMS.md).
-
-| Protocol | Validated chips |
-|---|---|
-| `0x05` | AE29F2008, W29C020, W29C040 |
-| `0x06` | SST39SF020 |
-| `0x07` | SST27SF512, W27C512, TMS27C512 |
-| `0x08` | W27E020, W27C040, MX27C4000 |
-| `0x28` | FM1608 |
-| `0x0B`, `0x0D`, `0x10`, `0x27`, `0x0E`, `0x29` | None |
-
-A validated chip is evidence for that chip, its pin map and its programming method. Other chips
-on the same protocol can work, but nobody has shown it. To test a chip, refer to
-[Testing Chips](Testing-Chips).
-
-## Unsupported devices
-
-The database holds only parallel memory chips in DIP packages. These device types are not in it:
-
-- Firmware hub flash, which uses a 4-wire serial bus at 3.3 V.
-- GAL logic devices.
-- PIC32 microcontrollers and ITE embedded controllers.
-
-One chip in the database has a protocol that the firmware does not have: the Xicor X88C64. It
-has the status `protocol-not-implemented`.
-
 The capability flags of each chip are in [Chip Database Fields](Chip-Database-Fields).
