@@ -35,7 +35,7 @@ Put these options before the command, for example `firestarter -p /dev/ttyACM0 r
 
 ## Naming a chip
 
-This section applies to the CLI releases after 3.2.1b1.
+This section applies to CLI release 3.2.2 and later.
 
 The chip commands find a chip by its name in the database. Case is not important. You can give:
 
