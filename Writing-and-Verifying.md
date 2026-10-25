@@ -17,7 +17,9 @@ the chip.
 
 ## Before you write
 
-1. Run `firestarter info <chip>`, and set the jumpers for your shield revision.
+1. Run `firestarter info <chip>`, and set the jumpers for your shield revision. If `info` gives
+   other names for the chip, use the name of your manufacturer. Refer to
+   [Naming a chip](Commands#naming-a-chip).
 2. If `info` shows a VPP line, adjust the voltage for the chip. Refer to
    [Shield Revisions](Shield-Revisions).
 3. Put the chip in the socket.

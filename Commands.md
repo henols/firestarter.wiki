@@ -33,6 +33,37 @@ Put these options before the command, for example `firestarter -p /dev/ttyACM0 r
 | `verify` | Compares a chip with a file. | [Writing and Verifying](Writing-and-Verifying) |
 | `erase` | Erases a chip, if the chip family has an erase command. | [Writing and Verifying](Writing-and-Verifying) |
 
+## Naming a chip
+
+This section applies to the CLI releases after 3.2.1b1.
+
+The chip commands find a chip by its name in the database. Case is not important. You can give:
+
+- The full database name, for example `W27C512,W27E512`.
+- One of its part numbers, for example `W27C512`.
+- A part number without its mode in brackets, for example `DS1220` for `DS1220(RW)`.
+
+Some part numbers are in the database for more than one manufacturer, for example `M2732A` (INTEL,
+SGS-THOMSON and ST). These rows can use different VPP, timing or chip ID. To select one
+manufacturer, add `@` and the manufacturer to the part number:
+
+```bash
+firestarter read M2732A@ST
+```
+
+The manufacturer is not case sensitive. You can give the start of the manufacturer name if no other
+manufacturer starts the same way, for example `27C128@MICROCHIP` for `MICROCHIP memory`.
+
+If a name selects chips that program differently, `read`, `write`, `verify`, `blank`, `erase`, `id`
+and `dev test` stop before they use the programmer. The error message gives the name for each chip:
+
+```
+Error: 'M2732A' names chips that program differently. Name one: 'M2732A@INTEL', 'M2732A@SGS-THOMSON', 'M2732A@ST'.
+```
+
+`info` shows the first chip and gives the names of the other chips. In the tables of `list`, `search`
+and `id`, a `*` after a name shows that the name needs `@MANUFACTURER`.
+
 ## Board commands
 
 | Command | What it does | Page |

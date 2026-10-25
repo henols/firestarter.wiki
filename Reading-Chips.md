@@ -19,6 +19,10 @@ each chip. `firestarter list` shows all chips in the database.
 Use the name from the table in the other commands. A database name can hold alternative part
 numbers, for example `W27C512,W27E512`. You can give one of them, for example `W27C512`.
 
+A `*` after a name shows that more than one manufacturer uses that name for chips that program
+differently. Add `@` and the manufacturer, for example `27C256@PHILIPS`. Refer to
+[Naming a chip](Commands#naming-a-chip).
+
 ## Look at the chip data
 
 `info` shows the database data for one chip. It does not use the programmer.

@@ -7,6 +7,9 @@ and Click supplies the tab completion. Tab completion completes the commands, th
 chip names. You do not have to install more software. You must turn on the completion one time
 for your shell.
 
+For a part number that more than one manufacturer uses, completion gives the name with `@` and the
+manufacturer, for example `M2732A@ST`. Refer to [Naming a chip](Commands#naming-a-chip).
+
 Each shell gets its completion script from this command, with the name of the shell:
 
 ```bash
