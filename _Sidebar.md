@@ -27,3 +27,6 @@
 - [Validated EPROMs](https://github.com/henols/firestarter/blob/main/VALIDATED-EPROMS.md)
 
 [![Buy me a coffee](https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/E1E21I2WWW)
+
+* [MicroPetal Uno (experimental)](MicroPetal-Uno)
+  * [Board bring-up checklist](MicroPetal-Bring-up)
