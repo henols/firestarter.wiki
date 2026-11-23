@@ -19,9 +19,8 @@ The default `RURP_BOARD=py32f071` retains the original placeholder target.
 CI builds both targets and attaches HEX/BIN files to each run. This change does
 not publish releases or add a CLI auto-installer/board choice.
 
-The ARM transfer buffer is **4096 bytes**, the host's current advertised-buffer
-limit. The USB RX ring holds a complete worst-case COBS block including CRC and
-framing overhead. AVR buffer sizes are unchanged.
+The buffer budget, receive backpressure and safety flag are specified in the
+[bring-up design](https://github.com/AndersBNielsen/firestarter/blob/micropetal-uno-f071/platform/py32f071/DESIGN.md#bring-up-safety-and-buffers).
 
 Use the chip's factory bootloader for now; a custom CDC self-flash bootloader is
 deferred. The application still starts at `0x08000000` (no flash-map migration).
@@ -46,7 +45,7 @@ mapping. Confirm the assembled F071 board has U4 DNP and VCCA follows VCC; verif
 the shield divider voltage against VCCA. Then measure startup/reset states, every data value,
 bus direction changes, latch/CE/OE sequencing, ADC calibration, USB transport and
 PROM timing on an empty socket. Only after this evidence should a separate change
-remove the provisional and GPIO-output blocks. Recheck every shield revision's
+clear the single provisional flag that controls both command refusal and socket outputs. Recheck every shield revision's
 physical high-voltage routes; a successful compile is not a hardware test.
 
 Use the staged [board-arrival checklist](MicroPetal-Bring-up) to record evidence.

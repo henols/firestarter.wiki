@@ -7,7 +7,7 @@ socket GPIO writes. Do not remove either guard just to try a read.
 ## 1. Identify and retain the exact build
 
 Download the `firestarter_micropetal_uno` artifact from the green PY32F071 CI run
-for the current PR head. Keep `BUILD_COMMIT.txt`, `BUILD_BOARD.txt`, `SHA256SUMS`,
+for the current PR head. Keep `BUILD_COMMIT.txt`, `SHA256SUMS`,
 BIN, HEX, ELF and MAP together. Check hashes before flashing:
 
 ```sh
@@ -23,9 +23,7 @@ To reproduce locally, follow [MicroPetal installation](MicroPetal-Uno), adding
 
 ```sh
 FIRESTARTER_PY32_COMPILE_COMMANDS="$PWD/build/micropetal_uno/compile_commands.json" \
-FIRESTARTER_PY32_BOARD=micropetal_uno \
-python3 -m pytest tests/test_py32_command_gate.py tests/test_micropetal_gpio.py \
-  tests/test_py32_usb_rx.py tests/test_py32_usb_transport.py -v
+python3 -m pytest tests/test_py32_*.py tests/test_micropetal_*.py -v
 ```
 
 Use a complete GNU Arm toolchain including newlib (the Homebrew compiler-only
@@ -51,7 +49,8 @@ package may lack standard headers). CI uses Ubuntu's gcc-arm-none-eabi package.
   firestarter --port /dev/ACTUAL_PORT hw
   ```
 
-  Identity must be `micropetal_uno`, buffer 4096. An ADC-derived revision with
+  Identity must be `micropetal_uno`, with the buffer size specified in the current
+  [design record](https://github.com/AndersBNielsen/firestarter/blob/micropetal-uno-f071/platform/py32f071/DESIGN.md#bring-up-safety-and-buffers). An ADC-derived revision with
   **no shield attached is meaningless**, not a passed detection test.
 - Repeat connect/disconnect, reset and USB reconfiguration. Check configuration
   survives a power cycle. Check button input with a debugger/diagnostic harness;
@@ -74,7 +73,7 @@ The normal image's output blocks remain until this stage has passed.
 | Physical routes | Compare logical register, mapped byte, and actual socket pins per revision. Rev 2 A18 aliases pin-1 VPP; do not assume it is a harmless address line. |
 | Supply/ADC | Meter VCC/VCCA and divider input; validate ADC scaling/reference and compare passive rail readings. Generic host `cal` assumes AVR's nominal bandgap; do not treat it as verified ARM calibration. |
 | Reset/interruptions | Power-on, reset, host disconnect and interrupted operations: no unintended VPP/VPE enable. ARM watchdog is still unimplemented. |
-| Transport | Real 4096-byte COBS/CRC round trips, sustained transfers, delayed/stopped IN reads, DTR close/reopen after latched TX failure, reset/reconfigure mid-frame. No truncated frame accepted. |
+| Transport | Production-sized COBS/CRC round trips (larger blocks only in a separately budgeted validation build), sustained transfers, delayed/stopped IN reads, DTR close/reopen after latched TX failure, reset/reconfigure mid-frame. No truncated frame accepted. |
 | RAM/timing | Measure peak stack/RAM headroom and USB ISR interaction; static linker headroom is not a peak measurement. |
 
 Record meter readings at socket pin 1, A9 and relevant VPP/VPE contacts, jumper
