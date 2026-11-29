@@ -6,7 +6,8 @@
 
 Report each problem and each feature request in the issue tracker of
 [henols/firestarter](https://github.com/henols/firestarter/issues). This tracker is for all parts
-of Firestarter. The `firestarter_app` and `firestarter_fw` repositories do not accept issues.
+of Firestarter. The `firestarter_app`, `firestarter_fw` and `firestarter_ui` repositories do not
+accept issues.
 
 Before you report, look at [Known Issues](Known-Issues). If your problem has an open issue, add
 a comment to that issue.
@@ -34,6 +35,7 @@ Send a pull request to the repository that has the code that you change:
 |---|---|
 | The CLI and the chip database | [firestarter_app](https://github.com/henols/firestarter_app) |
 | The firmware | [firestarter_fw](https://github.com/henols/firestarter_fw) |
+| The desktop UI | [firestarter_ui](https://github.com/henols/firestarter_ui) |
 | The change log, the validated-chip list and the project page | [firestarter](https://github.com/henols/firestarter) |
 
 For a change in more than one repository, open one issue in `firestarter`. Refer to that issue
@@ -48,3 +50,6 @@ in each pull request.
   [DEVELOPMENT.md](https://github.com/henols/firestarter_fw/blob/main/DEVELOPMENT.md) in
   firestarter_fw. The other technical documents are listed in the
   [firestarter_fw README](https://github.com/henols/firestarter_fw#readme).
+- Desktop UI: refer to the
+  [firestarter_ui README](https://github.com/henols/firestarter_ui#readme). The UI runs the
+  `firestarter` CLI for each operation.

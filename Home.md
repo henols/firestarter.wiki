@@ -42,7 +42,7 @@ The [Install](Install) page gives each step in full.
 **Project**
 
 - [Contributing](Contributing): where to report a problem and where to send a pull request.
-- [Project page](https://github.com/henols/firestarter#readme): the hub of the three repositories.
+- [Project page](https://github.com/henols/firestarter#readme): the hub of the four repositories.
 - [CHANGELOG](https://github.com/henols/firestarter/blob/main/CHANGELOG.md): the changes in each
   release.
 - [Validated EPROMs](https://github.com/henols/firestarter/blob/main/VALIDATED-EPROMS.md): the
