@@ -26,13 +26,14 @@ shows the CLI version. `firestarter fw` shows the firmware version.
    ```
 
 3. Install the firmware. Replace `<board>` with `uno`, `leonardo` or `uno328pb`. Refer to
-   [Install](Install).
+   [Install](Install). The MicroPetal Uno (`micropetal`) is beta only, and installs from BOOT0
+   mode. Refer to [MicroPetal Uno](MicroPetal-Uno).
 
    ```bash
    firestarter fw -i -b <board>
    ```
 
-A beta CLI selects beta firmware automatically. You do not have to add `--pre`. To install a
+A beta CLI selects beta firmware automatically. `fw` has no `--pre` option. To install a
 stable firmware from a beta CLI, add `--stable` or `--firmware-version X.Y.Z`.
 
 ## What the beta has today

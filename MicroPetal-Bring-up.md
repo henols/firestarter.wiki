@@ -1,28 +1,22 @@
 # MicroPetal board-arrival checklist
 
-Status: **software-tested only; no board flashed or measured**. The default
-`micropetal_uno` image intentionally refuses all socket operations and suppresses
-socket GPIO writes. Do not remove either guard just to try a read.
+Status: **software-tested only; no board flashed or measured**. The released
+`micropetal` image enables the socket commands, but nobody has checked them on real
+hardware. The firmware does not stop a socket operation for you. Do sections 1 to 3
+before you put a chip in the socket.
 
 ## 1. Identify and retain the exact build
 
-Download the `firestarter_micropetal_uno` artifact from the green PY32F071 CI run
-for the current PR head. Keep `BUILD_COMMIT.txt`, `SHA256SUMS`,
-BIN, HEX, ELF and MAP together. Check hashes before flashing:
+Record the firmware release that you install (for example `3.3.2b4`). The CLI installs
+`firestarter_micropetal.hex` from that GitHub pre-release. For SWD inspection and
+RAM/stack investigation, build the same tag from source to get the ELF and MAP. Refer
+to [MicroPetal installation](MicroPetal-Uno#build-from-source).
+
+To run the host tests against a local build, add `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`
+to the configure step, then run:
 
 ```sh
-sha256sum -c SHA256SUMS
-```
-
-On macOS without `sha256sum`, use `shasum -a 256 -c SHA256SUMS`.
-Do not use the generic `firestarter_py32f071` image. The ELF/MAP are for SWD
-inspection and RAM/stack investigation, not different firmware variants.
-
-To reproduce locally, follow [MicroPetal installation](MicroPetal-Uno), adding
-`-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` to configure, then run:
-
-```sh
-FIRESTARTER_PY32_COMPILE_COMMANDS="$PWD/build/micropetal_uno/compile_commands.json" \
+FIRESTARTER_PY32_COMPILE_COMMANDS="$PWD/build/micropetal/compile_commands.json" \
 python3 -m pytest tests/test_py32_*.py tests/test_micropetal_*.py -v
 ```
 
@@ -34,13 +28,13 @@ package may lack standard headers). CI uses Ubuntu's gcc-arm-none-eabi package.
 - Confirm PY32F071C1BU6, U4 CAN transceiver DNP, JP4/JP5 open, JP3 1–2 and
   JP7 1–2 as described in the pin-map document. Record assembly/photos.
 - Inspect for shorts. Measure VCC and VCCA and verify they match.
-- With the shield disconnected and socket empty, follow the factory USB-HID ISP
-  sequence in the MicroPetal installation page. J3 **3–4** is BOOT; **5–6 shorts the supply**.
+- With the shield disconnected and socket empty, install the firmware with
+  `firestarter fw -i -b micropetal`, as the MicroPetal installation page tells you. J3 **3–4** is BOOT; **5–6 shorts the supply**.
   Remove BOOT with power off before application boot. Keep a known-good image
   and factory-ISP/SWD recovery available.
 - Record USB enumeration, OS/device path, firmware build and board identity.
-  Use a current protocol-compatible Firestarter host, not an older installed
-  host just because it finds a serial port. No CLI auto-installer is provided.
+  Use a pre-release CLI, 3.3.1b7 or later. An older CLI does not know the
+  `micropetal` board.
 - On the selected serial port, run the read-only commands:
 
   ```sh
@@ -49,8 +43,8 @@ package may lack standard headers). CI uses Ubuntu's gcc-arm-none-eabi package.
   firestarter --port /dev/ACTUAL_PORT hw
   ```
 
-  Identity must be `micropetal_uno`, with the buffer size specified in the current
-  [design record](https://github.com/AndersBNielsen/firestarter/blob/micropetal-uno-f071/platform/py32f071/DESIGN.md#bring-up-safety-and-buffers). An ADC-derived revision with
+  Identity must be `micropetal`, with the buffer size specified in the current
+  [design record](https://github.com/henols/firestarter_fw/blob/main/platform/py32f071/DESIGN.md). An ADC-derived revision with
   **no shield attached is meaningless**, not a passed detection test.
 - Repeat connect/disconnect, reset and USB reconfiguration. Check configuration
   survives a power cycle. Check button input with a debugger/diagnostic harness;
@@ -59,12 +53,11 @@ package may lack standard headers). CI uses Ubuntu's gcc-arm-none-eabi package.
   control outputs must remain high impedance; PB13's LED must not be mistaken
   for an independently controllable status LED (it shares /CE).
 
-## 3. Empty-socket instrumentation — separate validation build required
+## 3. Empty-socket instrumentation
 
-Do not attach a powered shield to the present high-impedance bring-up image:
-shield latches can retain an old state. Prepare a reviewed, bounded test build
-that establishes CE/OE inactive and clears latches before energizing routes.
-The normal image's output blocks remain until this stage has passed.
+Keep the socket empty for all of this section. Shield latches can keep an old state,
+so confirm that CE/OE are inactive and the latches are clear after reset, before
+you run a command that switches on a voltage route.
 
 | Check | Required evidence (all currently not run) |
 |---|---|
@@ -83,8 +76,7 @@ flash or route probe; no chip may be present for this stage.
 
 ## 4. First chip — only after empty-socket acceptance
 
-Make a separate reviewed change removing the guards only after measured route,
-voltage and timing evidence is recorded for the intended shield revision.
-Start with a known expendable read-only part, confirm its read-supply conditions,
+Put a chip in the socket only after you record the measured route, voltage and
+timing evidence for the shield revision that you use. Start with a known expendable read-only part, confirm its read-supply conditions,
 and compare two complete dumps by exact length and SHA-256 against a known image.
 Validate programming/erase separately; a repeatable read proves neither.
