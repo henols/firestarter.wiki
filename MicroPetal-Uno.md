@@ -60,10 +60,23 @@ Older images report the board name `micropetal_uno`. The CLI does not know that 
 From the firmware repository root:
 
 ```sh
+pio run -e micropetal
+PLATFORMIO_BUILD_FLAGS="-D DEV_TOOLS=1" pio run -e micropetal   # with the development commands, as in a pre-release image
+```
+
+The build writes `firestarter_micropetal.hex`, `.bin`, `.elf` and `.map` to
+`.pio/build/micropetal/`. It needs cmake, ninja and a complete GNU Arm toolchain with newlib on
+`PATH`. The `micropetal` env runs the CMake project in `platform/py32f071`, so CI, the releases and
+a local build make the image the same way. A plain `pio run` builds only the AVR boards.
+
+`pio run -e micropetal -t upload` does not work. To install, use a release image with
+`firestarter fw -i -b micropetal`. A locally built image needs SWD or a vendor tool.
+
+Without PlatformIO, run CMake directly:
+
+```sh
 cmake -S platform/py32f071 -B build/micropetal -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build/micropetal
 ```
 
-`micropetal` is the default `RURP_BOARD`. Add `-DRURP_DEV_TOOLS=ON` to include the development
-commands, as in a pre-release image. The build writes `firestarter_micropetal.elf`, `.bin`,
-`.hex` and `.map` to `build/micropetal/`. Use a complete GNU Arm toolchain with newlib.
+Add `-DRURP_DEV_TOOLS=ON` to include the development commands.

@@ -12,11 +12,11 @@ Record the firmware release that you install (for example `3.3.2b4`). The CLI in
 RAM/stack investigation, build the same tag from source to get the ELF and MAP. Refer
 to [MicroPetal installation](MicroPetal-Uno#build-from-source).
 
-To run the host tests against a local build, add `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`
-to the configure step, then run:
+To run the host tests against a local build, build with `pio run -e micropetal`
+(it writes the compile database), then run:
 
 ```sh
-FIRESTARTER_PY32_COMPILE_COMMANDS="$PWD/build/micropetal/compile_commands.json" \
+FIRESTARTER_PY32_COMPILE_COMMANDS="$PWD/.pio/build/micropetal/compile_commands.json" \
 python3 -m pytest tests/test_py32_*.py tests/test_micropetal_*.py -v
 ```
 
