@@ -3,7 +3,6 @@
 - [Home](Home)
 - [Install](Install)
 - [Beta Channel](Beta-Channel)
-- [MicroPetal Uno (beta)](MicroPetal-Uno)
 
 **Using Firestarter**
 

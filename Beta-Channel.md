@@ -25,9 +25,8 @@ shows the CLI version. `firestarter fw` shows the firmware version.
    pip install --pre firestarter
    ```
 
-3. Install the firmware. Replace `<board>` with your
-   [board flag](Install#find-your-board-flag). The MicroPetal Uno installs in a different way.
-   Refer to [MicroPetal Uno](MicroPetal-Uno).
+3. Install the firmware. Replace `<board>` with your board flag. For the MicroPetal Uno, follow
+   [Install the firmware](Install#2-install-the-firmware) in place of this step.
 
    ```bash
    firestarter fw -i -b <board>
