@@ -24,17 +24,17 @@ reason.
 ## Programming protocols
 
 Each entry has a protocol number. The protocol tells the firmware how to write, erase and identify
-the chip. `info` shows it, for example `Protocol: EPROM - 28-pin UV/EE, 13V VPP (ID: 0x07)`.
+the chip. `info` shows it on the `Protocol:` line.
 
 | Protocol | Chip family | Examples | Programming voltage |
 |---|---|---|---|
 | `0x05` | Page-write flash | AT29C010A, W29C020, SST29EE010 | None |
 | `0x06` | NOR flash with an unlock sequence | AM29F040, SST39SF040, W49F002 | None |
-| `0x07` | 28-pin EPROM | 2764, 27C256, 27C512, W27C512 | VPP, 12 V to 21 V |
-| `0x08` | 32-pin EPROM | 27C010, 27C020, 27C040, 27C080 | VPP, 12 V to 13 V |
-| `0x0B` | 24-pin EPROM | 2716, 2732, 27C16 | VPE, 12 V to 25 V |
+| `0x07` | 28-pin EPROM | 2764, 27C256, 27C512, W27C512 | VPP |
+| `0x08` | 32-pin EPROM | 27C010, 27C020, 27C040, 27C080 | VPP |
+| `0x0B` | 24-pin EPROM | 2716, 2732, 27C16 | VPE |
 | `0x0D` | Parallel EEPROM | AT28C16, AT28C64, AT28C256, AT28C010 | None |
-| `0x10` | Intel flash | 28F256, 28F512, 28F010, 28F020 | VPE, 12 V |
+| `0x10` | Intel flash | 28F256, 28F512, 28F010, 28F020 | VPE |
 | `0x27`, `0x28`, `0x29`, `0x0E` | SRAM, FRAM and NVRAM | 6116, 6264, 62256, FM1608, DS1225, DS1245 | None |
 
 On a protocol with no programming voltage, the firmware never switches on the high voltage.
@@ -48,7 +48,7 @@ On a protocol with no programming voltage, the firmware never switches on the hi
 - **`0x0B`**: the chip gets VPE directly. A 2716-type chip needs a Rev 2.2 or later shield.
 - **`0x0D`**: the chip writes a page at a time. The write unlocks the software data protection
   first. `erase` sends the software chip-erase sequence.
-- **`0x10`**: the chip gets VPE on pin 1 for a write or an erase. Adjust VPE to 12 V.
+- **`0x10`**: the chip gets VPE on pin 1 for a write or an erase.
 - **SRAM, FRAM and NVRAM**: these chips read and write like memory. They have no erase and no
   blank state.
 

@@ -57,7 +57,7 @@ The erase and the blank check depend on the chip:
 | `--skip-erase` | Skip the erase too. |
 | `-f`, `--force` | Write also when the VPP or the chip ID does not agree with the database. |
 | `--vpe-as-vpp` | Put the VPE rail on the VPP pin, and not the dropped VPP. |
-| `--pulse-us N` | Use a program pulse of N microseconds for this write, 1 to 65535. |
+| `--pulse-us N` | Use a program pulse of N microseconds for this write. |
 | `--skip-sdp-unlock` | Do not unlock the software data protection of a 28C EEPROM. |
 | `--verify` | Read the region again after the write, and compare it with the file. |
 | `--full` | With `--verify`, show each range that is different. |
@@ -69,8 +69,8 @@ write cannot change.**
 software data protection at the start of each write. If the protection is on and you give this
 option, the write fails.
 
-`--pulse-us` always shows the database pulse and your value. On protocol `0x0B`, the firmware
-refuses a value above 50000 before it switches on the high voltage.
+`--pulse-us` always shows the database pulse and your value. The firmware refuses a pulse that is
+too long for the chip before it switches on the high voltage.
 
 ### Page-write flash
 
@@ -127,7 +127,7 @@ chip.
 The CLI refuses a region that goes past the end of the chip before it opens the port. `verify`
 also refuses a `--size` that is larger than the file.
 
-With `--full`, the output shows up to 64 ranges, then a line `… and N more ranges, M bytes`. A
+With `--full`, the output shows a number of ranges, then a line `… and N more ranges, M bytes`. A
 last line gives one of these results: `blank/contact`, `address-line`, `match` or
 `indeterminate`. `blank/contact` means that almost all bytes read as `0xFF`. Then the chip is
 blank, or it does not touch the socket contacts.

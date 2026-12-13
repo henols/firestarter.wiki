@@ -12,11 +12,10 @@ do sections 1 to 3 of the
 
 ## What you need
 
-- A pre-release CLI, 3.3.1b8 or later. It knows the `micropetal` board, installs `hidapi` and
-  sends the ROM touch (see [Update the firmware](#update-the-firmware)). CLI 3.3.1b7 knows the
-  board, but it always needs the BOOT shunt.
-- A pre-release firmware, 3.3.2b6 or later. It has the `firestarter_micropetal.hex` image and the
-  ROM touch. A stable CLI does not show the `micropetal` board.
+- The newest pre-release of the CLI. It knows the `micropetal` board, installs `hidapi` and
+  sends the ROM touch (see [Update the firmware](#update-the-firmware)). A stable CLI does not
+  show the `micropetal` board.
+- The newest pre-release of the firmware. The CLI installs it.
 
 Install the pre-release CLI:
 
@@ -33,8 +32,8 @@ pipx install --force --pip-args=--pre firestarter
 
 ## Install the firmware for the first time
 
-Use these steps when the board has no Firestarter firmware, or firmware 3.3.2b5 or earlier. That
-firmware cannot start the ROM loader, so you must set the BOOT shunt one time.
+Use these steps when the board has no Firestarter firmware, or an early pre-release without the
+ROM touch. That firmware cannot start the ROM loader, so you must set the BOOT shunt one time.
 
 1. Disconnect the shield and remove the chip from the socket.
 2. With the power off, put a shunt on J3 pins **3–4** (PF8/BOOT0 to VCC). Then connect USB or
@@ -56,8 +55,8 @@ again.
 
 ## Update the firmware
 
-Firmware 3.3.2b6 and later can restart the board in its ROM loader when the CLI asks. This is the
-ROM touch: the CLI opens the serial port at 1200 baud and drops DTR. You do not need the BOOT
+Firestarter firmware with the ROM touch can restart the board in its ROM loader when the CLI
+asks. This is the ROM touch: the CLI opens the serial port at 1200 baud and drops DTR. You do not need the BOOT
 shunt.
 
 1. Disconnect the shield and remove the chip from the socket. Keep USB connected.
@@ -73,7 +72,7 @@ shunt.
 3. The CLI shows one of these messages at the end:
    - `The programmer restarted with the new firmware.` The board is ready.
    - `Disconnect and reconnect USB to start the new firmware.` The new firmware has no ROM touch
-     (3.3.2b5 or earlier). Disconnect and connect USB. The next update needs the BOOT shunt.
+     (an early pre-release). Disconnect and connect USB. The next update needs the BOOT shunt.
 
 The CLI sends the ROM touch only to a port where the firmware identified itself as `micropetal`.
 The same touch resets an Arduino Leonardo into its bootloader, so `--port` alone never starts it.

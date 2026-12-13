@@ -99,14 +99,14 @@ your shell:
 
 | Shell | What to do |
 |---|---|
-| Bash 4.4 or later | Add `eval "$(_FIRESTARTER_COMPLETE=bash_source firestarter)"` to `~/.bashrc`. |
+| Bash | Add `eval "$(_FIRESTARTER_COMPLETE=bash_source firestarter)"` to `~/.bashrc`. |
 | Zsh | Add `eval "$(_FIRESTARTER_COMPLETE=zsh_source firestarter)"` to `~/.zshrc`. |
 | Fish | Run `mkdir -p ~/.config/fish/completions`, then `_FIRESTARTER_COMPLETE=fish_source firestarter > ~/.config/fish/completions/firestarter.fish`. |
 
 Then open a new terminal. The steps are the same for an install with pipx. For a part number that more than one
 manufacturer uses, completion gives the name with `@`, for example `M2732A@ST`.
 
-For PowerShell (Click 8.5 or later), add these three lines to your profile (`$PROFILE`). The third
+For PowerShell, add these three lines to your profile (`$PROFILE`). The third
 line is necessary: while the variable is set, `firestarter` prints the script and does not run.
 
 ```powershell
@@ -114,3 +114,5 @@ $env:_FIRESTARTER_COMPLETE = "powershell_source"
 firestarter | Out-String | Invoke-Expression
 Remove-Item Env:\_FIRESTARTER_COMPLETE
 ```
+
+If PowerShell completion does not work, upgrade Click: `pip install --upgrade click`.

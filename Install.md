@@ -9,7 +9,7 @@ pre-release, refer to [Beta Channel](Beta-Channel).
 
 - An Arduino Uno, an Arduino Leonardo, or an Uno-shaped board with an ATmega328PB.
 - An RURP shield, any revision.
-- Python 3.11 or later.
+- Python 3. `pip` tells you if your Python is too old for the CLI.
 - avrdude. The CLI uses avrdude to write the firmware to the Arduino.
 
 ## Get avrdude
@@ -22,8 +22,8 @@ brew install avrdude        # macOS
 ```
 
 The Arduino IDE and PlatformIO also include avrdude. The CLI looks for `avrdude` on your `PATH`.
-If avrdude is in a different directory, give it with `--avrdude-path`. With an avrdude older than
-7.0, the CLI also needs `avrdude.conf`. By default it looks in the avrdude directory. Give a
+If avrdude is in a different directory, give it with `--avrdude-path`. With an old avrdude, the
+CLI also needs `avrdude.conf`. By default it looks in the avrdude directory. Give a
 different location with `-c` (`--avrdude-config-path`).
 
 ## Find your board flag

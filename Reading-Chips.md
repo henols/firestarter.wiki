@@ -51,7 +51,10 @@ Do these steps for each new chip type, before you read, write or test it.
       | Chip | Command |
       |---|---|
       | 28-pin or 32-pin UV-EPROM | `firestarter vpp` |
-      | 24-pin EPROM, Intel flash (28F), or a VPP above 17.38 V | `firestarter vpe` |
+      | 24-pin EPROM, or Intel flash (28F) | `firestarter vpe` |
+
+      If `vpp` cannot reach the `VPP` line of `info`, the chip gets VPE directly: use
+      `firestarter vpe` in its place.
 
    2. Run the command. It shows the voltage again and again.
    3. Turn the potentiometer on the shield until the voltage agrees with the `VPP` line of `info`.

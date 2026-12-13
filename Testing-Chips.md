@@ -24,9 +24,8 @@ firestarter dev test <chip>
 **`dev test` writes to the chip each time that it runs. It does not ask you first, and it has no
 read-only mode. Use a blank chip, or a chip with data that you do not need.**
 
-- A **UV-EPROM** gets one 256-byte slot for each run. The slots start at the top of the chip and
-  go down. The rest of the chip does not change. A 64 KiB chip has 256 slots. The report shows the
-  number of slots that are left. You can test a UV-EPROM that has data, if it has free slots.
+- A **UV-EPROM** gets one small slot for each run. The slots start at the top of the chip and go
+  down. The rest of the chip does not change. The report shows the number of slots that are left. You can test a UV-EPROM that has data, if it has free slots.
 - **All other chips** get a full write. All data on the chip is lost.
 
 Before the test, do the steps in

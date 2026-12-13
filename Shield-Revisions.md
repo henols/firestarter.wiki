@@ -81,20 +81,21 @@ resistor, at about 13 V. You adjust both with the same potentiometer.
 |---|---|---|
 | 28-pin and 32-pin UV-EPROMs (protocols `0x07` and `0x08`) | VPP | `firestarter vpp` |
 | 24-pin UV-EPROMs (protocol `0x0B`) and Intel flash (protocol `0x10`) | VPE | `firestarter vpe` |
-| A chip with a VPP above 17.38 V | VPE | `firestarter vpe` |
 
 The steps to adjust the voltage are in
 [Prepare the programmer](Reading-Chips#prepare-the-programmer). The `vpp` and `vpe` commands do
 not connect the rail to the socket.
 
-Before a write, the firmware measures the voltage. If it is more than 3 % or 500 mV (the larger
-of the two) above the chip value, the write stops. `-f` changes this stop to a warning. If it is
-less than 95 % of the chip value, the firmware shows a warning and continues.
+A chip with a VPP higher than the dropped VPP can reach also gets VPE directly.
+
+Before a write, the firmware measures the voltage. If it is too high for the chip, the write
+stops. `-f` changes this stop to a warning. If it is too low, the firmware shows a warning and
+continues.
 
 ### Voltage limits
 
 - The dropped VPP is about 13 V. It is for the 28-pin and 32-pin UV-EPROMs.
-- The database has VPP values up to 25 V, for some 24-pin UV-EPROMs. These chips get VPE directly.
+- Some 24-pin UV-EPROMs need a much higher VPP. These chips get VPE directly.
   If your shield cannot reach the value, the firmware shows a low-voltage warning.
 - A Rev 0 shield cannot measure the rails. The firmware skips the VPP check and shows a warning.
 
@@ -108,13 +109,13 @@ firestarter config --r16 <ohms> --r14r15 <ohms>
 ## Calibrate the voltage readings
 
 The board measures the rails against a reference inside its microcontroller. That reference
-differs from chip to chip, so a reading can be up to 10 % wrong. A board that reads high can
+differs from chip to chip, so a reading can be some percent wrong. A board that reads high can
 refuse a rail that is set correctly.
 
 To calibrate, measure the 5 V pin on the Arduino header with a multimeter, and give the reading:
 
 ```bash
-firestarter cal --vcc 5.09
+firestarter cal --vcc <volts>    # the voltage that the meter shows
 ```
 
 `cal` with no option shows the calibration. `cal --reset` removes it. The chip can stay in the

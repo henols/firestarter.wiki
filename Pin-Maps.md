@@ -33,7 +33,7 @@ A 24-pin chip starts at socket pin 5, so chip pin N is at socket pin N + 4:
 **WARNING: Adjust the programming voltage and set the jumpers before you write a chip. Refer to
 [Prepare the programmer](Reading-Chips#prepare-the-programmer).**
 
-- Some 24-pin UV-EPROMs use a VPP of up to 25 V. The VPP value comes from the chip in the
+- Some 24-pin UV-EPROMs use a very high VPP. The VPP value comes from the chip in the
   database, not from the pin map. `firestarter info <chip>` shows it.
 - A pin map with no VPP pin never gets a programming voltage on the chip.
 - Pin 21 of a 24-pin chip is not the same signal on each family. On the 2716 and 2532 layouts it

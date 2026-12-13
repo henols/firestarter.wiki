@@ -6,7 +6,7 @@ The beta channel gets new features and fixes before the stable release. A beta b
 bugs, and a beta feature can change or go away without notice. Use the stable release for work
 that matters. Refer to [Install](Install).
 
-A beta version has a `b` and a number at the end, for example `3.4.0b1`. On GitHub, a beta release
+A beta version has a `b` and a number at the end, in the form `X.Y.ZbN`. On GitHub, a beta release
 has the label "Pre-release", never "Latest". `firestarter --version`
 shows the CLI version. `firestarter fw` shows the firmware version.
 
