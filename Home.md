@@ -10,43 +10,21 @@ the `firestarter` command on your computer, and the firmware on the Arduino oper
 
 1. Install the CLI: `pip install firestarter`.
 2. Connect the Arduino with the shield, and install the firmware: `firestarter fw -i -b <board>`.
-3. Find your chip and read it: `firestarter search 27C256`, then `firestarter read <chip>`.
+3. Find your chip: `firestarter search 27C256`.
+4. Prepare the programmer for the chip, then read it: `firestarter read <chip>`.
 
-The [Install](Install) page gives each step in full.
+The [Install](Install) and [Reading Chips](Reading-Chips) pages give each step in full.
 
-## Pages
+## How to use this wiki
 
-**Getting started**
+Read the pages in the order of the sidebar. For a first chip:
 
-- [Install](Install): install the stable release, and upgrade from 2.0.x.
-- [Beta Channel](Beta-Channel): install a pre-release, and go back to stable.
+1. [Install](Install) the CLI and the firmware.
+2. [Reading Chips](Reading-Chips): prepare the programmer for the chip, and read it.
+3. [Writing and Verifying](Writing-and-Verifying): write a file to a chip, and check it.
 
-**Using Firestarter**
-
-- [Commands](Commands): all commands, the global options and the files of the CLI.
-- [Reading Chips](Reading-Chips): find a chip, put it in the socket, and read it to a file.
-- [Writing and Verifying](Writing-and-Verifying): write, verify, blank check and erase a chip.
-- [Testing Chips](Testing-Chips): test a chip on your hardware with `dev test`, and report it.
-- [Known Issues](Known-Issues): chips and commands with an open problem.
-
-**Reference**
-
-- [Shield Revisions](Shield-Revisions): the RURP revisions, the jumpers, and the VPP adjustment.
-- [Pin Maps](Pin-Maps): the socket pin maps, and the DIP24 adapter.
-- [Programming Protocols](Programming-Protocols): the chip families and how Firestarter
-  programs them.
-- [Chip Database Fields](Chip-Database-Fields): the fields of the chip database, and your own
-  override file.
-- [Shell Completion](Shell-Completion): tab completion for `firestarter` in your shell.
-
-**Project**
-
-- [Contributing](Contributing): where to report a problem and where to send a pull request.
-- [Project page](https://github.com/henols/firestarter#readme): the hub of the four repositories.
-- [CHANGELOG](https://github.com/henols/firestarter/blob/main/CHANGELOG.md): the changes in each
-  release.
-- [Validated EPROMs](https://github.com/henols/firestarter/blob/main/VALIDATED-EPROMS.md): the
-  chips that passed a test on real hardware.
+The **Reference** pages give the details of the shield, the pin maps and the chip database. To
+work on the code, refer to [DEVELOPMENT.md](https://github.com/henols/firestarter/blob/main/DEVELOPMENT.md).
 
 ## Hardware, videos and community
 

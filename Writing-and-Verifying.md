@@ -17,12 +17,9 @@ the chip.
 
 ## Before you write
 
-1. Run `firestarter info <chip>`, and set the jumpers for your shield revision. If `info` gives
-   other names for the chip, use the name of your manufacturer. Refer to
-   [Naming a chip](Commands#naming-a-chip).
-2. If `info` shows a VPP line, adjust the voltage for the chip. Refer to
-   [Shield Revisions](Shield-Revisions).
-3. Put the chip in the socket.
+Do the steps in [Prepare the programmer](Reading-Chips#prepare-the-programmer): set the jumpers,
+adjust the voltage and put the chip in the socket. If `info` gives other names for the chip, use
+the name of your manufacturer. Refer to [Naming a chip](Commands#naming-a-chip).
 
 **WARNING: A chip that gets the wrong VPP or the wrong jumper setting can be damaged. Do these
 steps for each new chip type.**
@@ -33,12 +30,8 @@ steps for each new chip type.**
 firestarter write <chip> <file>
 ```
 
-`write` does these steps:
-
-1. It erases an electrically erasable chip on the EPROM and flash protocols (`0x06`, `0x07`,
-   `0x08`, `0x0B` and `0x10`).
-2. It reads the target region and makes sure that each byte is blank.
-3. It writes the file.
+`write` erases the chip, makes sure that the target region is blank, and then writes the file.
+The table below shows which of these steps apply to your chip.
 
 If a byte is not blank, the CLI stops before the write with a line like this:
 
@@ -46,14 +39,14 @@ If a byte is not blank, the CLI stops before the write with a line like this:
 Refusing write to <chip>: not blank at 0x000123, v: 0x4F.
 ```
 
-The blank check applies to these chips:
+The erase and the blank check depend on the chip:
 
-- **UV-EPROMs**: always.
-- **Electrically erasable chips on the EPROM and flash protocols**: only when the erase did not
-  occur, for example with `--skip-erase`. A NOR flash chip (protocol `0x06`) also gets the check
-  when the write starts at an address that is not 0, because the chip then erases one sector only.
-- **Never**: 28C EEPROMs (protocol `0x0D`) and page-write flash (protocol `0x05`), which erase
-  each page when they write it, and SRAM and FRAM, which have no blank state.
+| Chip | Erase before the write | Blank check before the write |
+|---|---|---|
+| UV-EPROM | No. Erase it with UV light first. | Yes |
+| Electrically erasable EPROM and flash (protocols `0x06`, `0x07`, `0x08`, `0x0B`, `0x10`) | Yes | Only with `--skip-erase`, or for a NOR flash (`0x06`) write that does not start at address 0 |
+| 28C EEPROM (`0x0D`) and page-write flash (`0x05`) | No. The chip erases each page when it writes it. | No |
+| SRAM, FRAM and NVRAM | No | No. These chips have no blank state. |
 
 ### Write options
 
@@ -87,26 +80,22 @@ refuses the write.
 
 ### A19 on socket pin 1
 
-On some 8 Mbit UV-EPROMs, pin 1 is address line A19. Solder jumper JP5 on a Rev 2.x shield
-connects socket pin 1 to the programming rail. `write` and `erase` show a warning and ask you to
-confirm that JP5 is cut. Answer yes only when JP5 is cut. Without a terminal, the CLI refuses the
-operation. Refer to [Shield Revisions](Shield-Revisions).
+On some 8 Mbit UV-EPROMs, for example the 27C080, pin 1 is address line A19. On a Rev 2.x shield,
+solder jumper JP5 must be cut for these chips. `write` and `erase` ask you to confirm that JP5 is
+cut. Answer yes only when it is cut. Without a terminal, the CLI refuses the operation. Refer to
+[JP5 on Rev 2.x](Shield-Revisions#jp5-on-rev-2x).
 
 ## Check the write with --verify
 
 `write --verify` reads the written region again and compares it with the file. At the end, it
-prints one line. These are the usual lines:
+prints one line, for example:
 
-| Line | Exit code |
-|---|---|
-| `Write to <chip>: verified -- the read-back matches.` | 0 |
-| `Write to <chip>: landed, but the read-back did not verify.` | 1 |
-| `Write to <chip>: landed, but could not be verified -- the read-back failed.` | 2 |
-| `Write to <chip>: did not complete -- nothing was verified.` | 1 or 2 |
+```
+Write to <chip>: verified -- the read-back matches.
+Write to <chip>: landed, but the read-back did not verify.
+```
 
-With `--verify`, exit code 1 means that the CLI or the firmware stopped the command, for example
-because of a blank check or a compare that did not agree. Exit code 2 means that the connection
-or the hardware failed.
+[Exit codes](#exit-codes) gives the meaning of each exit code.
 
 ## verify
 

@@ -83,18 +83,13 @@ resistor, at about 13 V. You adjust both with the same potentiometer.
 | 24-pin UV-EPROMs (protocol `0x0B`) and Intel flash (protocol `0x10`) | VPE | `firestarter vpe` |
 | A chip with a VPP above 17.38 V | VPE | `firestarter vpe` |
 
-To adjust the voltage:
+The steps to adjust the voltage are in
+[Prepare the programmer](Reading-Chips#prepare-the-programmer). The `vpp` and `vpe` commands do
+not connect the rail to the socket.
 
-1. Run `firestarter info <chip>`. Find the `VPP` line.
-2. Run the command from the table. It shows the voltage again and again.
-3. Turn the potentiometer until the voltage agrees with the `VPP` line.
-4. Push Ctrl+C to stop the command.
-
-The `vpp` and `vpe` commands do not connect the rail to the socket.
-
-Before a write, the firmware measures the voltage. If it is more than 500 mV above the chip value,
-the write stops. `-f` changes this stop to a warning. If it is less than 95 % of the chip value,
-the firmware shows a warning and continues.
+Before a write, the firmware measures the voltage. If it is more than 3 % or 500 mV (the larger
+of the two) above the chip value, the write stops. `-f` changes this stop to a warning. If it is
+less than 95 % of the chip value, the firmware shows a warning and continues.
 
 ### Voltage limits
 
@@ -110,20 +105,28 @@ to calculate the voltage:
 firestarter config --r16 <ohms> --r14r15 <ohms>
 ```
 
+## Calibrate the voltage readings
+
+The board measures the rails against a reference inside its microcontroller. That reference
+differs from chip to chip, so a reading can be up to 10 % wrong. A board that reads high can
+refuse a rail that is set correctly.
+
+To calibrate, measure the 5 V pin on the Arduino header with a multimeter, and give the reading:
+
+```bash
+firestarter cal --vcc 5.09
+```
+
+`cal` with no option shows the calibration. `cal --reset` removes it. The chip can stay in the
+socket, and no high voltage is used.
+
 ## Revision detection
 
-At start-up, the firmware reads the voltage on pin A3 of the Arduino eight times, and uses the
-average:
-
-| A3 reading | `hw` shows |
-|---|---|
-| Below 200 | `Rev 2.0-class` |
-| 200 to 219 | `rev_unknown` |
-| 220 to 599 | `Rev 2.3` |
-| 600 and above | `Rev 1` or `Rev 0`, from a second check on pin A2 |
-
-With `rev_unknown`, the firmware does not switch on a programming voltage. Set the revision with an
-override.
+At start-up, the firmware reads the revision from a resistor on the shield. A stock Rev 2.0, 2.1,
+2.2 or 2.3 shows `Rev 2.0-class`. If `hw` shows `rev_unknown`, the firmware does not switch on a
+programming voltage: set the revision with an override. The detection bands are in
+[PINOUTS.md](https://github.com/henols/firestarter_fw/blob/main/PINOUTS.md#revision-detection) in
+the firmware repository.
 
 ## Override the revision
 
@@ -158,6 +161,6 @@ wrong signals to the chip.
 
 On Rev 0 and Rev 1, address line A16 and the VPP drop use the same control bit. The firmware
 cannot keep the drop on while it sets the address of a 32-pin chip. So a 32-pin UV-EPROM
-(protocol `0x08`) can get the higher VPE on pin 1 in place of the dropped VPP. 126 of the 127
-chips on protocol `0x08` are larger than 64 KB, so they also use A16. On Rev 2.x, A16 and the drop
+(protocol `0x08`) can get the higher VPE on pin 1 in place of the dropped VPP. Almost all chips on
+protocol `0x08` are larger than 64 KB, so they use A16. On Rev 2.x, A16 and the drop
 are different bits. Refer to [#4](https://github.com/henols/firestarter/issues/4).

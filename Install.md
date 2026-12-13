@@ -2,13 +2,13 @@
 
 # Install
 
-This page installs the stable release, **3.1.0**, of the `firestarter` CLI and its firmware. For
-pre-release versions, refer to [Beta Channel](Beta-Channel).
+This page installs the stable release of the `firestarter` CLI and its firmware. For a
+pre-release, refer to [Beta Channel](Beta-Channel).
 
 ## What you need
 
 - An Arduino Uno, an Arduino Leonardo, or an Uno-shaped board with an ATmega328PB.
-- An RURP shield. Refer to [Shield Revisions](Shield-Revisions).
+- An RURP shield, any revision.
 - Python 3.11 or later.
 - avrdude. The CLI uses avrdude to write the firmware to the Arduino.
 
@@ -35,6 +35,7 @@ The CLI installs one firmware image for each type of board. Look at the main chi
 | Arduino Uno | `-b uno` | `ATMEGA328P` |
 | Arduino Leonardo | `-b leonardo` | `ATMEGA32U4` |
 | Uno-shaped board with a 328PB | `-b uno328pb` | `ATMEGA328PB`, with a **B** at the end |
+| MicroPetal Uno | `-b micropetal` | `PY32F071`. Beta only. Refer to [MicroPetal Uno](MicroPetal-Uno). |
 
 A 328PB board looks the same as an Uno. Only the chip marking is different. If avrdude stops with
 a signature error, you used the wrong board flag.
@@ -55,7 +56,7 @@ a signature error, you used the wrong board flag.
    firestarter --version
    ```
 
-   The output must show `3.1.0` or a later stable version.
+   A stable version has no `b` and no `rc` in it.
 
 3. Connect the Arduino to the computer with a USB cable.
 
@@ -72,10 +73,31 @@ a signature error, you used the wrong board flag.
    firestarter hw
    ```
 
-   `fw` shows the firmware version, the board and the port. `hw` shows the shield revision. These commands
-   do not operate the chip socket.
+   `fw` shows the firmware version, the board and the port. `hw` shows the shield revision.
+   These commands do not operate the chip socket.
+
+   A Rev 2.0, 2.1, 2.2 or 2.3 shield shows `Rev 2.0-class`. This is correct.
 
 When both commands answer, you can read a chip. Refer to [Reading Chips](Reading-Chips).
+
+## Upgrade
+
+Upgrade the CLI first, then the firmware. The CLI installs the firmware that agrees with it.
+
+```bash
+pip install --upgrade firestarter
+firestarter fw -i -b <board>
+```
+
+`firestarter --version` and `firestarter fw` must show the same first two version numbers.
+
+### From 2.0.x
+
+- A chip database override from 2.0.x does not load. Write it again with the 3.x field names.
+  Refer to [Your override file](Chip-Database#your-override-file).
+- Shell completion changed from argcomplete to Click. Remove the line
+  `eval "$(register-python-argcomplete firestarter)"`, and add the line from
+  [Shell completion](Commands#shell-completion).
 
 ## Install a firmware file by hand
 
@@ -83,10 +105,6 @@ The CLI installs the firmware for you. To install a file by hand, download
 `firestarter_<board>.hex` from the
 [firmware releases](https://github.com/henols/firestarter_fw/releases) and write it to the
 Arduino with avrdude. Use a release with the same first two version numbers as your CLI.
-
-
-If you have a chip database override in `~/.firestarter/database.json`, write it again with the
-3.x field names. Refer to [Chip Database Fields](Chip-Database-Fields).
 
 ## If something goes wrong
 

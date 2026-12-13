@@ -2,8 +2,8 @@
 
 # Reading Chips
 
-This page tells you how to find your chip in the database, put it in the socket, and read it to a
-file. To install Firestarter first, refer to [Install](Install).
+This page tells you how to find your chip, prepare the programmer for it, and read it to a file.
+To install Firestarter first, refer to [Install](Install).
 
 ## Find your chip
 
@@ -23,50 +23,68 @@ A `*` after a name shows that more than one manufacturer uses that name for chip
 differently. Add `@` and the manufacturer, for example `27C256@PHILIPS`. Refer to
 [Naming a chip](Commands#naming-a-chip).
 
-## Look at the chip data
+## Prepare the programmer
 
-`info` shows the database data for one chip. It does not use the programmer.
+Do these steps for each new chip type, before you read, write or test it.
 
-```bash
-firestarter info AM27C256
-```
+**WARNING: A chip that gets the wrong voltage or the wrong jumper setting can be damaged.**
 
-`info` shows:
+1. Show the data of the chip. `info` does not use the programmer.
 
-- The size, the type, the VCC and the VPP of the chip.
-- The pin layout of the chip package.
-- The jumper settings for each shield revision. Refer to [Shield Revisions](Shield-Revisions).
-- The programming protocol. Refer to [Programming Protocols](Programming-Protocols).
+   ```bash
+   firestarter info <chip>
+   ```
 
-`info -a` also shows a table of the chip pins and their signals.
+   `info` shows the size, the type and the VPP of the chip, a drawing of the package, the jumper
+   settings and the programming protocol. `info -a` also shows a table of the chip pins.
 
-## Put the chip in the socket
+2. Set the jumpers. `info` shows the jumpers for each group of shield revisions. Use the group
+   that has the revision printed on your shield. `firestarter hw` cannot tell Rev 2.0 to Rev 2.3
+   apart, so read the board. [Shield Revisions](Shield-Revisions#jumper-settings) tells what each
+   jumper does.
 
-1. Set the jumpers that `info` shows for your shield revision.
-2. Find pin 1 of the chip. A notch or a dot on the package marks the pin 1 end.
-3. Point pin 1 of the chip to the same end as pin 1 of the 32-pin socket.
-4. Put a 32-pin chip in all 32 socket positions.
-5. Put a 28-pin chip in the end of the socket that is away from socket pin 1. Socket pins 1, 2, 31
-   and 32 stay empty.
-6. Put a 24-pin chip in the end of the socket that is away from socket pin 1. Socket pins 1 to 4
-   and 29 to 32 stay empty.
-7. Close the lever of the socket.
+3. Adjust the voltage. Do this step only if `info` shows a `VPP` line. A 5 V chip has no `VPP`
+   line.
 
-[Pin Maps](Pin-Maps) shows the pin layout of each chip family.
+   1. Select the command for the chip:
+
+      | Chip | Command |
+      |---|---|
+      | 28-pin or 32-pin UV-EPROM | `firestarter vpp` |
+      | 24-pin EPROM, Intel flash (28F), or a VPP above 17.38 V | `firestarter vpe` |
+
+   2. Run the command. It shows the voltage again and again.
+   3. Turn the potentiometer on the shield until the voltage agrees with the `VPP` line of `info`.
+   4. Push Ctrl+C to stop the command.
+
+   The `vpp` and `vpe` commands do not connect the voltage to the socket.
+
+4. Put the chip in the socket:
+
+   1. Find pin 1 of the chip. A notch or a dot on the package marks the pin 1 end.
+   2. Point pin 1 of the chip to the same end as pin 1 of the 32-pin socket.
+   3. Put the chip in the end of the socket that is away from socket pin 1:
+
+      | Chip | Chip pin 1 is at | Empty socket pins |
+      |---|---|---|
+      | 32-pin | Socket pin 1 | None |
+      | 28-pin | Socket pin 3 | 1, 2, 31, 32 |
+      | 24-pin | Socket pin 5 | 1 to 4, 29 to 32 |
+
+   4. Close the lever of the socket.
 
 ## Check the chip ID
 
 `id` reads the manufacturer and device ID of the chip. It compares the ID with the database.
 
 ```bash
-firestarter id AM27C256
+firestarter id <chip>
 ```
 
 When the ID is different, `id` shows the database chips that have the ID that it found.
 
 **CAUTION: On the UV-EPROM protocols and the 28C EEPROM protocol, `id` puts the VPE rail on pin
-A9 of the chip. Adjust the voltage for your chip before you use `id`.** Refer to
-[Shield Revisions](Shield-Revisions).
+A9 of the chip. Adjust the voltage for your chip before you use `id`.**
 
 ## Read the chip
 
@@ -91,27 +109,18 @@ file. The bytes before it are zero.
 To show the data on the screen and not in a file, use `firestarter dev read <chip>`. It has the
 same `-a`, `-s` and `-f` options.
 
-## Check if the chip is blank
-
-```bash
-firestarter blank <chip>
-```
-
-`blank` reads the chip and tells you if all bytes are blank. Refer to
-[Writing and Verifying](Writing-and-Verifying) for its options and exit codes.
-
 ## Example
 
 This example makes a copy of an AM27C256 and checks the copy:
 
-1. Find the chip, and look at its data and jumpers:
+1. Find the chip, and show its data:
 
    ```bash
    firestarter search 27C256
    firestarter info AM27C256
    ```
 
-2. Set the jumpers, and put the chip in the socket.
+2. Set the jumpers, adjust VPP with `firestarter vpp`, and put the chip in the socket.
 
 3. Read the chip to a file:
 
@@ -126,8 +135,3 @@ This example makes a copy of an AM27C256 and checks the copy:
    ```
 
    Exit code 0 tells you that the file and the chip are the same.
-
-## Global options
-
-The global options, such as `-p` for the serial port, are on the [Commands](Commands) page.
-

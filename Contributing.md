@@ -9,13 +9,14 @@ Report each problem and each feature request in the issue tracker of
 of Firestarter. The `firestarter_app`, `firestarter_fw` and `firestarter_ui` repositories do not
 accept issues.
 
-Before you report, look at [Known Issues](Known-Issues). If your problem has an open issue, add
-a comment to that issue.
+Before you report, look at the [open issues](https://github.com/henols/firestarter/issues) and the
+[open chip test reports](https://github.com/henols/firestarter/issues?q=is%3Aissue+is%3Aopen+label%3Adev-test).
+If your problem has an open issue, add a comment to that issue.
 
 Include this data in the report:
 
 - The output of `firestarter --version` and `firestarter fw`.
-- Your board: `uno`, `leonardo` or `uno328pb`, and the shield revision from `firestarter hw`.
+- Your board flag, for example `uno`, and the revision printed on your shield.
 - The command that failed, and all its output. Run the command with `-v` for more output.
 - Your operating system and its version.
 - For a firmware install problem, the output of `avrdude -v`.
@@ -43,13 +44,13 @@ in each pull request.
 
 ## Set up a development install
 
-- CLI: refer to
-  [DEVELOPMENT.md](https://github.com/henols/firestarter_app/blob/main/DEVELOPMENT.md) in
-  firestarter_app.
-- Firmware: refer to
-  [DEVELOPMENT.md](https://github.com/henols/firestarter_fw/blob/main/DEVELOPMENT.md) in
-  firestarter_fw. The other technical documents are listed in the
-  [firestarter_fw README](https://github.com/henols/firestarter_fw#readme).
-- Desktop UI: refer to the
-  [firestarter_ui README](https://github.com/henols/firestarter_ui#readme). The UI runs the
-  `firestarter` CLI for each operation.
+Each repository has a `DEVELOPMENT.md` with its build and test steps:
+
+- [firestarter](https://github.com/henols/firestarter/blob/main/DEVELOPMENT.md): how the
+  repositories fit together, and the code generators for the messages and the command frame.
+- [firestarter_app](https://github.com/henols/firestarter_app/blob/main/DEVELOPMENT.md): the CLI
+  and the chip database generator.
+- [firestarter_fw](https://github.com/henols/firestarter_fw/blob/main/DEVELOPMENT.md): the
+  firmware for each board.
+- [firestarter_ui](https://github.com/henols/firestarter_ui/blob/main/DEVELOPMENT.md): the desktop
+  UI.

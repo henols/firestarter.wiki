@@ -1,11 +1,14 @@
-# MicroPetal Uno — experimental installation
+<p align="left"><img src="https://raw.githubusercontent.com/henols/firestarter/main/images/branding/firestarter_logo_horizontal.png" alt="Firestarter EPROM Programmer" width="400"></p>
 
-**Beta only. The socket commands are enabled in the released image, but nobody has checked them
-on real hardware.** Read, write, erase, chip ID, the SDP commands and lock status all drive the
-socket. Do the [board-arrival checklist](MicroPetal-Bring-up) before you put a chip in the socket.
+# MicroPetal Uno (beta)
 
-The board name is `micropetal`. The pin map, the assembly assumptions and the design decisions are
-in the [firmware design record](https://github.com/henols/firestarter_fw/blob/main/platform/py32f071/DESIGN.md).
+The MicroPetal Uno is an Uno-shaped board with a PY32F071 microcontroller. Its board flag is
+`micropetal`. Only a pre-release supports it.
+
+**WARNING: Nobody has checked the socket commands of the MicroPetal on real hardware.** Read,
+write, erase, chip ID and lock status all drive the socket. Before you put a chip in the socket,
+do sections 1 to 3 of the
+[board-arrival checklist](https://github.com/henols/firestarter_fw/blob/main/platform/py32f071/BRING-UP.md).
 
 ## What you need
 
@@ -35,15 +38,18 @@ firmware cannot start the ROM loader, so you must set the BOOT shunt one time.
 
 1. Disconnect the shield and remove the chip from the socket.
 2. With the power off, put a shunt on J3 pins **3–4** (PF8/BOOT0 to VCC). Then connect USB or
-   reset the board. BTN is not BOOT. **Never put a shunt on J3 5–6: it connects +5 V to GND.**
+   reset the board. BTN is not BOOT.
+
+   **WARNING: Never put a shunt on J3 pins 5–6. It connects +5 V to GND.**
+
 3. The PY32F071 ROM loader starts as a USB HID device (`ffff:0448`). Run:
 
    ```sh
    firestarter fw -i -b micropetal
    ```
 
-   A pre-release CLI installs pre-release firmware by default.
 4. Remove the power, remove the BOOT shunt, then connect the board again.
+5. Make sure that the board answers: `firestarter fw` shows the board `micropetal`.
 
 After this install, the board has firmware with the ROM touch. You do not need the BOOT shunt
 again.
@@ -83,13 +89,25 @@ board first.
 
 The CLI talks to the ROM loader itself. You do not need a vendor tool. The CLI keeps the
 configuration region and the option bytes. It saves the whole flash to
-`~/.firestarter/backups/` before the mass erase.
+`~/.firestarter/backups/` before it erases the flash.
 
-On Linux, your user must have access to the HID device. If the CLI cannot open `ffff:0448`, add a
-udev rule for that USB ID.
+### Linux: access to the ROM loader
 
-SWD is available on J1: 1 GND, 2 PA14/SWCLK, 3 PA13/SWDIO, 4 VCC/reference. Use a
-PY32F071-aware tool. Do not supply debugger power to a board that has USB power.
+If the CLI cannot open `ffff:0448`, give your user access to the device. Put these lines in
+`/etc/udev/rules.d/70-micropetal.rules`:
+
+```
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="ffff", ATTRS{idProduct}=="0448", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="ffff", ATTRS{idProduct}=="0448", TAG+="uaccess"
+```
+
+Then run `sudo udevadm control --reload-rules && sudo udevadm trigger`, and connect the board
+again.
+
+### SWD
+
+SWD is on J1: 1 GND, 2 PA14/SWCLK, 3 PA13/SWDIO, 4 VCC/reference. Use a PY32F071-aware tool. Do
+not supply debugger power to a board that has USB power.
 
 ## A board with an older image
 
@@ -97,46 +115,8 @@ Older images report the board name `micropetal_uno`. The CLI does not know that 
 `firestarter fw` cannot update the board. Install the firmware again with the BOOT shunt, as in
 [Install the firmware for the first time](#install-the-firmware-for-the-first-time).
 
-## Build from source
+## Build the firmware yourself
 
-From the firmware repository root:
-
-```sh
-pio run -e micropetal
-PLATFORMIO_BUILD_FLAGS="-D DEV_TOOLS=1" pio run -e micropetal   # with the development commands, as in a pre-release image
-```
-
-The build writes `firestarter_micropetal.hex`, `.bin`, `.elf` and `.map` to
-`.pio/build/micropetal/`. It needs cmake, ninja and a complete GNU Arm toolchain with newlib on
-`PATH`. The `micropetal` env runs the CMake project in `platform/py32f071`, so CI, the releases and
-a local build make the image the same way. A plain `pio run` builds only the AVR boards.
-
-The `micropetal` env builds the image with the ROM touch. Its USB identity is set in
-`[micropetal_base]` of `platformio.ini`:
-
-| Key | Default | Value |
-|---|---|---|
-| `custom_usb_vid` | `0x1209` | USB vendor ID, hexadecimal, at most 4 digits |
-| `custom_usb_pid` | `0x0001` | USB product ID, hexadecimal, at most 4 digits |
-| `custom_usb_manufacturer` | `Firestarter` | Manufacturer string, printable ASCII, 1 to 126 characters |
-| `custom_usb_product` | `Firestarter PY32F071` | Product string, printable ASCII, 1 to 126 characters |
-
-The CLI finds the board by the manufacturer string `Firestarter`. If you change
-`custom_usb_manufacturer`, give the port with `--port`. After a ROM-touch install, the CLI then
-cannot see that the board restarted, and it tells you to disconnect and connect USB.
-
-`pio run -e micropetal -t upload` does not work. To install, use a release image with
-`firestarter fw -i -b micropetal`. A locally built image needs SWD or a vendor tool.
-
-Without PlatformIO, run CMake directly:
-
-```sh
-cmake -S platform/py32f071 -B build/micropetal -G Ninja -DCMAKE_BUILD_TYPE=Release \
-      -DRURP_MICROPETAL_ROM_TOUCH=ON
-cmake --build build/micropetal
-```
-
-Without `-DRURP_MICROPETAL_ROM_TOUCH=ON`, the image has no ROM touch, and each install needs the
-BOOT shunt. Add `-DRURP_DEV_TOOLS=ON` to include the development commands. The CMake variables
-`RURP_USB_VID`, `RURP_USB_PID`, `RURP_USB_MANUFACTURER` and `RURP_USB_PRODUCT` set the USB
-identity.
+The build steps are in
+[platform/py32f071/README.md](https://github.com/henols/firestarter_fw/blob/main/platform/py32f071/README.md)
+in the firmware repository.

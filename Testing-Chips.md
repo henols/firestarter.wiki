@@ -2,14 +2,16 @@
 
 # Testing Chips
 
-The database has 746 chips, but only a small number of them passed a test on real hardware.
+The database has hundreds of chips, but only a small number of them passed a test on real
+hardware.
 `firestarter dev test` tests one chip on your programmer and makes a report. Your report tells the
 project if the database entry for that chip works.
 
 The chips that passed are in
 [VALIDATED-EPROMS.md](https://github.com/henols/firestarter/blob/main/VALIDATED-EPROMS.md). Before
-you test, look at [Known Issues](Known-Issues). Your chip can already have an open report. A
-comment on that report helps more than a new report.
+you test, look at the
+[open chip test reports](https://github.com/henols/firestarter/issues?q=is%3Aissue+is%3Aopen+label%3Adev-test).
+Your chip can already have an open report. A comment on that report helps more than a new report.
 
 ```bash
 firestarter dev test <chip>
@@ -27,8 +29,8 @@ read-only mode. Use a blank chip, or a chip with data that you do not need.**
   number of slots that are left. You can test a UV-EPROM that has data, if it has free slots.
 - **All other chips** get a full write. All data on the chip is lost.
 
-Before the test, set the jumpers and the voltage for the chip. Refer to
-[Shield Revisions](Shield-Revisions).
+Before the test, do the steps in
+[Prepare the programmer](Reading-Chips#prepare-the-programmer).
 
 ## What the test does
 
@@ -62,16 +64,12 @@ At the end, the test asks you if it can file the report as a GitHub issue:
 ## Report by hand
 
 If the submit step fails, open an issue at
-[henols/firestarter](https://github.com/henols/firestarter/issues). Include:
+[henols/firestarter](https://github.com/henols/firestarter/issues). Include the data that
+[Contributing](Contributing#report-a-problem) lists, and also:
 
 - The part number and the manufacturer marking on the chip.
 - All output of the test.
-- Your board, and the shield revision from `firestarter hw`.
-- The output of `firestarter --version` and `firestarter fw`.
 - Special conditions, for example a chip from a used board, bent pins, or a socket adapter.
-
-Use a CLI and firmware with the same first two version numbers. A mixed pair can fail steps for a
-reason that is not the chip.
 
 ## What happens to a report
 
