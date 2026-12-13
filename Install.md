@@ -18,7 +18,8 @@ and the firmware on your board, and checks that they work together.
 
 - An RURP shield, any revision.
 - Python 3. `pip` tells you if your Python is too old for the CLI.
-- For an Arduino board only: avrdude. Refer to [Get avrdude](#get-avrdude).
+- For an Arduino board only: avrdude. The newest CLI can download it for you. Refer to
+  [Get avrdude](#get-avrdude).
 
 ## 1. Install the CLI
 
@@ -53,13 +54,15 @@ Do the steps for your board.
 
 ### Arduino Uno, Leonardo and 328PB boards
 
-1. Get avrdude, if you do not have it. Refer to [Get avrdude](#get-avrdude).
-2. Connect the Arduino to the computer with a USB cable.
-3. Install the firmware. Use your board flag, for example:
+1. Connect the Arduino to the computer with a USB cable.
+2. Install the firmware. Use your board flag, for example:
 
    ```bash
    firestarter fw -i -b uno
    ```
+
+The newest CLI finds the board itself, so `-b` is optional: it then only checks your flag
+against the board that it finds. With more than one board attached, it asks which one.
 
 If avrdude stops with a signature error, you used the wrong board flag.
 
@@ -72,10 +75,9 @@ sudo apt install avrdude    # Debian and Ubuntu
 brew install avrdude        # macOS
 ```
 
-The Arduino IDE and PlatformIO also include avrdude. The CLI looks for `avrdude` on your `PATH`.
-If avrdude is in a different directory, give it with `--avrdude-path`. With an old avrdude, the
-CLI also needs `avrdude.conf`. By default it looks in the avrdude directory. Give a different
-location with `-c` (`--avrdude-config-path`).
+The newest CLI looks for avrdude on your `PATH`, in the Arduino IDE and in PlatformIO. If it finds
+none, it asks, then downloads avrdude for your computer to `~/.firestarter/tools/`. An older CLI
+looks only on your `PATH`: install avrdude with the commands above first.
 
 ### MicroPetal Uno (beta)
 
@@ -108,6 +110,8 @@ ROM touch. That firmware cannot start the ROM loader, so you must set the BOOT s
    ```bash
    firestarter fw -i -b micropetal
    ```
+
+   The newest CLI finds the board in its ROM loader without `-b`.
 
 4. Remove the power, remove the BOOT shunt, then connect the board again.
 
@@ -215,7 +219,8 @@ Use a release with the same first two version numbers as your CLI.
 Do these checks first:
 
 1. Make sure that `firestarter --version` and `firestarter fw` show the same first two numbers.
-2. Connect only one programmer to the computer. Or give the port with `-p`, for example
+2. With more than one board attached, the newest CLI asks which one. Without a terminal, or
+   with an older CLI, connect only one board, or give the port with `-p`, for example
    `firestarter -p /dev/ttyACM0 fw`.
 3. If the firmware install fails, make sure that you used the correct board flag.
 4. Run the failed command again with `-v` for more output, for example `firestarter -v fw -i -b uno`.
