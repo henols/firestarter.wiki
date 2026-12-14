@@ -112,7 +112,7 @@ The board measures the rails against a reference inside its microcontroller. Tha
 differs from chip to chip, so a reading can be some percent wrong. A board that reads high can
 refuse a rail that is set correctly.
 
-To calibrate, measure the 5 V pin on the Arduino header with a multimeter, and give the reading:
+To calibrate, measure the 5 V pin on the board header with a multimeter, and give the reading:
 
 ```bash
 firestarter cal --vcc <volts>    # the voltage that the meter shows

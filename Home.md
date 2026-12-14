@@ -2,14 +2,15 @@
 
 # Firestarter
 
-Firestarter is an EPROM programmer made from an Arduino and the RURP shield. It reads, writes,
-erases and verifies 24, 28 and 32-pin EPROM, EEPROM, Flash and SRAM chips. You control it with
-the `firestarter` command on your computer, and the firmware on the Arduino operates the chip.
+Firestarter is an EPROM programmer made from an Arduino or a MicroPetal Uno and the RURP shield.
+It reads, writes, erases and verifies 24, 28 and 32-pin EPROM, EEPROM, Flash and SRAM chips. You
+control it with the `firestarter` command on your computer, and the firmware on the board operates
+the chip.
 
 ## Quick start
 
 1. Install the CLI: `pip install firestarter`.
-2. Connect the Arduino with the shield, and install the firmware: `firestarter fw -i -b <board>`.
+2. Connect the board with the shield, and install the firmware: `firestarter fw -i -b <board>`.
 3. Find your chip: `firestarter search 27C256`.
 4. Prepare the programmer for the chip, then read it: `firestarter read <chip>`.
 

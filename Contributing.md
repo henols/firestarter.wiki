@@ -19,7 +19,7 @@ Include this data in the report:
 - Your board flag, for example `uno`, and the revision printed on your shield.
 - The command that failed, and all its output. Run the command with `-v` for more output.
 - Your operating system and its version.
-- For a firmware install problem, the output of `avrdude -v`.
+- For a firmware install problem, the output of `firestarter -v fw -i -b <board>`.
 
 Firestarter has no private channel for security reports. Report them in the same tracker.
 
