@@ -2,12 +2,9 @@
 
 # Install
 
-Start here, whatever board you have. This page installs the `firestarter` CLI on your computer
-and the firmware on your board, and checks that they work together.
+## Requirements
 
-## What you need
-
-- One of these boards:
+- A board:
 
   | Board | Board flag |
   |---|---|
@@ -19,128 +16,107 @@ and the firmware on your board, and checks that they work together.
   \* Beta.
 
 - An RURP shield, any revision.
-- Python 3. `pip` tells you if your Python is too old for the CLI.
+- Python 3.
 
 ## 1. Install the CLI
 
 ```bash
-pip install firestarter
+pip install firestarter          # stable
+pip install --pre firestarter    # pre-release, for the MicroPetal Uno
 ```
 
-For the MicroPetal Uno, add `--pre`. Only a pre-release CLI knows the `micropetal` board.
-
-`pipx install firestarter` also works. It puts the CLI in its own environment. For a pre-release
-with pipx, use `pipx install --force --pip-args=--pre firestarter`.
-
-Make sure that the CLI answers:
+With pipx:
 
 ```bash
-firestarter --version
+pipx install firestarter
+pipx install --force --pip-args=--pre firestarter    # pre-release
 ```
 
-A stable version has no `b` and no `rc` in it. To try a pre-release, refer to
-[Beta Channel](Beta-Channel).
+For the pre-release channel, refer to [Beta Channel](Beta-Channel).
 
 ## 2. Install the firmware
 
-1. Remove the chip from the socket. Keep the socket empty during the install.
-2. Connect the board to the computer with a USB cable.
-3. Install the firmware. Use your board flag, for example:
-
-   ```bash
-   firestarter fw -i -b uno
-   ```
-
-The newest CLI finds the board itself, so `-b` is optional: it then only checks your flag
-against the board that it finds. With more than one board attached, it asks which one.
-
-Read the board notes for your board before the first install.
-
-### Board notes
-
-#### Arduino boards
-
-The CLI installs the firmware with avrdude. If avrdude stops with a signature error, you used the
-wrong board flag.
-
-To get avrdude, use the package manager of your system:
+Remove the chip from the socket. Keep the socket empty during the install.
 
 ```bash
-sudo apt install avrdude    # Debian and Ubuntu
+firestarter fw -i -b <board>
+```
+
+`-b` is optional. With more than one board connected, the CLI asks which one.
+
+### Arduino boards
+
+The install uses avrdude. If the CLI does not find avrdude, it offers to download it. To install
+avrdude yourself:
+
+```bash
+sudo apt install avrdude    # Debian, Ubuntu
 brew install avrdude        # macOS
 ```
 
-The newest CLI looks for avrdude on your `PATH`, in the Arduino IDE and in PlatformIO. If it finds
-none, it asks, then downloads avrdude for your computer to `~/.firestarter/tools/`. An older CLI
-looks only on your `PATH`.
+To install a firmware file by hand, download `firestarter_<board>.hex` from the
+[firmware releases](https://github.com/henols/firestarter_fw/releases). Use the same major and
+minor version as the CLI. Then run the command for your board:
 
-You can also install a firmware file by hand. Download `firestarter_<board>.hex` from the
-[firmware releases](https://github.com/henols/firestarter_fw/releases) and write it with avrdude.
-Use a release with the same first two version numbers as your CLI.
+| Board | Command |
+|---|---|
+| `uno` | `avrdude -p atmega328p -c arduino -b 115200 -P <port> -D -U flash:w:firestarter_uno.hex:i` |
+| `uno328pb` | `avrdude -p atmega328pb -c urclock -b 115200 -P <port> -D -U flash:w:firestarter_uno328pb.hex:i` |
+| `leonardo` | `avrdude -p atmega32u4 -c avr109 -b 57600 -P <port> -D -U flash:w:firestarter_leonardo.hex:i` |
 
-#### MicroPetal Uno
+On the Leonardo, push reset, then run the command within 8 seconds. The bootloader can use a
+different port.
 
-For the first install, put the board in boot mode:
+### MicroPetal Uno
+
+The first install needs the BOOT jumper:
 
 1. Disconnect USB.
 2. Put the BOOT jumper on J3 pins 1 and 3.
 3. Connect USB.
-4. Install the firmware as above.
-5. Disconnect USB, remove the jumper, and connect USB again.
+4. Run `firestarter fw -i -b micropetal`.
+5. Disconnect USB, remove the jumper, and connect USB.
 
-Later installs do not need the jumper. If the CLI tells you to fit the BOOT jumper, do these
-steps again.
+Later installs do not need the jumper.
 
-## 3. Check the board
+## 3. Check the installation
 
 ```bash
+firestarter --version
 firestarter fw
 firestarter hw
 ```
 
-`fw` shows the firmware version, the board and the port. `hw` shows the shield revision. These
-commands do not operate the chip socket.
+The CLI and the firmware must have the same major and minor version. A Rev 2.0 to 2.3 shield
+shows `Rev 2.0-class`.
 
-A Rev 2.0, 2.1, 2.2 or 2.3 shield shows `Rev 2.0-class`. This is correct.
-
-When both commands answer, you can read a chip. Refer to [Reading Chips](Reading-Chips).
+Next: [Reading Chips](Reading-Chips).
 
 ## Upgrade
 
-Upgrade the CLI first, then the firmware. The CLI installs the firmware that agrees with it.
+Upgrade the CLI first, then the firmware:
 
 ```bash
-pip install --upgrade firestarter        # add --pre for the MicroPetal
+pip install --upgrade firestarter    # add --pre for a pre-release
 firestarter fw -i -b <board>
 ```
 
-`firestarter --version` and `firestarter fw` must show the same first two version numbers.
-
 ### From an old CLI
 
-An old CLI used other field names in the chip database override and argcomplete for shell
-completion.
-
-- If your override file does not load, write it again with the current field names. Refer to
+- Write your override file again with the current field names. Refer to
   [Your override file](Chip-Database#your-override-file).
-- Remove the line `eval "$(register-python-argcomplete firestarter)"` from your shell startup
-  file, and add the line from [Shell completion](Commands#shell-completion).
+- Replace `eval "$(register-python-argcomplete firestarter)"` in your shell startup file with the
+  line from [Shell completion](Commands#shell-completion).
 
-## If something goes wrong
+## Troubleshooting
 
-Do these checks first:
+- `firestarter --version` and `firestarter fw` must show the same major and minor version.
+- To select a board, give its port: `firestarter -p /dev/ttyACM0 fw`.
+- Add `-v` for more output: `firestarter -v fw -i -b <board>`.
 
-1. Make sure that `firestarter --version` and `firestarter fw` show the same first two numbers.
-2. With more than one board attached, the newest CLI asks which one. Without a terminal, or
-   with an older CLI, connect only one board, or give the port with `-p`, for example
-   `firestarter -p /dev/ttyACM0 fw`.
-3. If the firmware install fails, make sure that you used the correct board flag.
-4. Run the failed command again with `-v` for more output, for example `firestarter -v fw -i -b uno`.
+To report a problem, refer to [Contributing](Contributing).
 
-If the problem continues, open an issue. Refer to [Contributing](Contributing) for what to include.
+## Build the firmware
 
-## Build the firmware yourself
-
-The build steps are in
-[DEVELOPMENT.md](https://github.com/henols/firestarter_fw/blob/main/DEVELOPMENT.md) in the
+Refer to [DEVELOPMENT.md](https://github.com/henols/firestarter_fw/blob/main/DEVELOPMENT.md) in the
 firmware repository.

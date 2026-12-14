@@ -2,9 +2,6 @@
 
 # Shield Revisions
 
-This page tells you how the RURP shield revisions are different, how to set the jumpers, and how
-to adjust the programming voltage.
-
 ## The revisions
 
 | Revision | Jumpers | `firestarter hw` shows | Notes |
@@ -16,14 +13,13 @@ to adjust the programming voltage.
 | Rev 2.2 | JP4 with 3 positions, JP5 | `Rev 2.0-class` | |
 | Rev 2.3 | JP4 with 3 positions, JP5 | `Rev 2.3` or `Rev 2.0-class` | |
 
-Rev 2.2 has the same JP4 as Rev 2.3, but the firmware detects it as Rev 2.0-class. The
-revisions in the Rev 2.0-class group operate the chip in the same way.
+The firmware detects Rev 2.2 as Rev 2.0-class. The revisions in this group operate the chip in
+the same way.
 
 ## Jumper settings
 
-`firestarter info <chip>` shows the jumper settings for the chip, for each revision group. It also
-draws the jumper header and marks the jumper that the chip needs. The shield cannot sense its
-jumpers, so `info` always shows all revision groups. Use the group of your shield.
+`firestarter info <chip>` shows the jumper settings for each revision group. Use the group of
+your shield.
 
 ```bash
 firestarter info <chip>
@@ -47,8 +43,7 @@ JP4 has two positions. The silkscreen reads "Only for ROMs with VPP on P1".
 - **Closed**: for a 28-pin chip with VPP on pin 1, for example a 2764 or a 27256.
 - **Open**: for all other chips.
 
-The Closed setting comes from the schematic. It is not measured on a Rev 2.0 board. These
-revisions cannot connect VPP to pin 21 of a 24-pin chip.
+These revisions cannot connect VPP to pin 21 of a 24-pin chip.
 
 ### Rev 2.2 and Rev 2.3
 
@@ -82,9 +77,7 @@ resistor, at about 13 V. You adjust both with the same potentiometer.
 | 28-pin and 32-pin UV-EPROMs (protocols `0x07` and `0x08`) | VPP | `firestarter vpp` |
 | 24-pin UV-EPROMs (protocol `0x0B`) and Intel flash (protocol `0x10`) | VPE | `firestarter vpe` |
 
-The steps to adjust the voltage are in
-[Prepare the programmer](Reading-Chips#prepare-the-programmer). The `vpp` and `vpe` commands do
-not connect the rail to the socket.
+The steps are in [Prepare the programmer](Reading-Chips#prepare-the-programmer).
 
 A chip with a VPP higher than the dropped VPP can reach also gets VPE directly.
 
@@ -99,8 +92,7 @@ continues.
   If your shield cannot reach the value, the firmware shows a low-voltage warning.
 - A Rev 0 shield cannot measure the rails. The firmware skips the VPP check and shows a warning.
 
-If your board has different resistors in the voltage divider, set their values. The firmware uses them
-to calculate the voltage:
+For other resistor values in the voltage divider:
 
 ```bash
 firestarter config --r16 <ohms> --r14r15 <ohms>
@@ -108,18 +100,14 @@ firestarter config --r16 <ohms> --r14r15 <ohms>
 
 ## Calibrate the voltage readings
 
-The board measures the rails against a reference inside its microcontroller. That reference
-differs from chip to chip, so a reading can be some percent wrong. A board that reads high can
-refuse a rail that is set correctly.
-
-To calibrate, measure the 5 V pin on the board header with a multimeter, and give the reading:
+The internal voltage reference of the microcontroller can be some percent wrong. Measure the 5 V
+pin of the board header with a multimeter, and give the reading:
 
 ```bash
 firestarter cal --vcc <volts>    # the voltage that the meter shows
 ```
 
-`cal` with no option shows the calibration. `cal --reset` removes it. The chip can stay in the
-socket, and no high voltage is used.
+`cal` shows the calibration. `cal --reset` removes it.
 
 ## Revision detection
 
@@ -131,7 +119,7 @@ the firmware repository.
 
 ## Override the revision
 
-The override tells the firmware which revision to use. The board keeps it.
+The board keeps the override.
 
 ```bash
 firestarter config --rev <N>    # set the override
@@ -154,9 +142,8 @@ Give the number from the table, not the revision name. The CLI removes the fract
 With an override, `hw` shows the override first, then the detected revision, for example
 `Rev 2.2 (override), Override HW: Rev 2.0-class`.
 
-Use an override only when the detected revision is wrong or unknown. Rev 0 and Rev 1 use a
-different control register from Rev 2.x. A wrong override between these two groups sends the
-wrong signals to the chip.
+**CAUTION: Rev 0 and Rev 1 use a different control register from Rev 2.x. A wrong override
+between these groups sends the wrong signals to the chip.**
 
 ## Rev 0 and Rev 1 with 32-pin EPROMs
 

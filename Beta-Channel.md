@@ -2,51 +2,45 @@
 
 # Beta Channel
 
-The beta channel gets new features and fixes before the stable release. A beta build can have
-bugs, and a beta feature can change or go away without notice. Use the stable release for work
-that matters. Refer to [Install](Install).
+The beta channel gets new features and fixes before the stable release. A beta feature can
+change or go away without notice.
 
-A beta version has a `b` and a number at the end, in the form `X.Y.ZbN`. On GitHub, a beta release
-has the label "Pre-release", never "Latest". `firestarter --version`
-shows the CLI version. `firestarter fw` shows the firmware version.
+A beta version has the form `X.Y.ZbN`. On GitHub, a beta release has the label "Pre-release".
 
 ## Install the beta
 
-1. Make a separate virtual environment. This keeps your stable install as it is.
+1. Make a separate virtual environment:
 
    ```bash
    python3 -m venv firestarter-beta
    source firestarter-beta/bin/activate   # Windows: firestarter-beta\Scripts\activate
    ```
 
-2. Install the newest pre-release of the CLI.
+2. Install the pre-release CLI:
 
    ```bash
    pip install --pre firestarter
    ```
 
-3. Install the firmware. Replace `<board>` with your board flag. Refer also to the
-   [board notes](Install#board-notes).
+3. Install the firmware. Refer to [Install the firmware](Install#2-install-the-firmware).
 
    ```bash
    firestarter fw -i -b <board>
    ```
 
-A beta CLI selects beta firmware automatically. `fw` has no `--pre` option. To install a
-stable firmware from a beta CLI, add `--stable` or `--firmware-version X.Y.Z`.
+A beta CLI installs beta firmware. To install a stable firmware from a beta CLI, add
+`--stable` or `--firmware-version X.Y.Z`.
 
 ## What is new
 
 The [CHANGELOG](https://github.com/henols/firestarter/blob/main/CHANGELOG.md) lists the changes in
-each pre-release. A pre-release also has more `dev` commands for bench work. `firestarter dev
---help` lists them.
+each pre-release. A pre-release has more `dev` commands: `firestarter dev --help`.
 
 ## Go back to stable
 
 1. Deactivate the beta environment, or remove it.
 2. In your stable environment, run `pip install firestarter`.
-3. Install the stable firmware. `-f` installs it also when the beta firmware has a higher
-   version number.
+3. Install the stable firmware. `-f` replaces a beta firmware with a higher version number.
 
    ```bash
    firestarter fw -i -f -b <board>

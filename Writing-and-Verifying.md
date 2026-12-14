@@ -2,9 +2,6 @@
 
 # Writing and Verifying
 
-This page tells you how to write a file to a chip, and how to check the chip after the write. To
-find a chip and put it in the socket, refer to [Reading Chips](Reading-Chips).
-
 ```bash
 firestarter write <chip> <file>
 firestarter verify <chip> <file>
@@ -12,17 +9,13 @@ firestarter blank <chip>
 firestarter erase <chip>
 ```
 
-The CLI does the blank check and the compare on your computer. The firmware only reads and writes
-the chip.
-
 ## Before you write
 
-Do the steps in [Prepare the programmer](Reading-Chips#prepare-the-programmer): set the jumpers,
-adjust the voltage and put the chip in the socket. If `info` gives other names for the chip, use
-the name of your manufacturer. Refer to [Naming a chip](Commands#naming-a-chip).
+Do the steps in [Prepare the programmer](Reading-Chips#prepare-the-programmer). If `info` gives
+other names for the chip, use the name of your manufacturer. Refer to
+[Naming a chip](Commands#naming-a-chip).
 
-**WARNING: A chip that gets the wrong VPP or the wrong jumper setting can be damaged. Do these
-steps for each new chip type.**
+**WARNING: A chip that gets the wrong VPP or the wrong jumper setting can be damaged.**
 
 ## Write a chip
 
@@ -30,16 +23,14 @@ steps for each new chip type.**
 firestarter write <chip> <file>
 ```
 
-`write` erases the chip, makes sure that the target region is blank, and then writes the file.
-The table below shows which of these steps apply to your chip.
+`write` erases the chip, checks that the target region is blank, and writes the file. The table
+gives the steps for each chip type.
 
-If a byte is not blank, the CLI stops before the write with a line like this:
+If a byte is not blank, the CLI stops before the write:
 
 ```
 Refusing write to <chip>: not blank at 0x000123, v: 0x4F.
 ```
-
-The erase and the blank check depend on the chip:
 
 | Chip | Erase before the write | Blank check before the write |
 |---|---|---|
@@ -65,37 +56,29 @@ The erase and the blank check depend on the chip:
 **CAUTION: `--skip-erase` on an electrically erasable chip that is not blank leaves bits that the
 write cannot change.**
 
-`--skip-sdp-unlock` has an effect only on protocol `0x0D`. There, the firmware unlocks the
-software data protection at the start of each write. If the protection is on and you give this
-option, the write fails.
+`--skip-sdp-unlock` applies only to protocol `0x0D`. With the protection on, the write fails.
 
-`--pulse-us` always shows the database pulse and your value. The firmware refuses a pulse that is
-too long for the chip before it switches on the high voltage.
+The firmware refuses a `--pulse-us` value that is too long for the chip.
 
 ### Page-write flash
 
-A protocol `0x05` chip writes a full page at a time. The database gives the page size. The start
-address and the file length must both be a multiple of the page size. If they are not, the CLI
-refuses the write.
+A protocol `0x05` chip writes a full page at a time. The start address and the file length must
+be a multiple of the page size.
 
 ### A19 on socket pin 1
 
 On some 8 Mbit UV-EPROMs, for example the 27C080, pin 1 is address line A19. On a Rev 2.x shield,
-solder jumper JP5 must be cut for these chips. `write` and `erase` ask you to confirm that JP5 is
-cut. Answer yes only when it is cut. Without a terminal, the CLI refuses the operation. Refer to
-[JP5 on Rev 2.x](Shield-Revisions#jp5-on-rev-2x).
+solder jumper JP5 must be cut for these chips. `write` and `erase` ask for a confirmation. Without
+a terminal, the CLI refuses the operation. Refer to [JP5 on Rev 2.x](Shield-Revisions#jp5-on-rev-2x).
 
 ## Check the write with --verify
 
-`write --verify` reads the written region again and compares it with the file. At the end, it
-prints one line, for example:
+`write --verify` reads the written region again and compares it with the file:
 
 ```
 Write to <chip>: verified -- the read-back matches.
 Write to <chip>: landed, but the read-back did not verify.
 ```
-
-[Exit codes](#exit-codes) gives the meaning of each exit code.
 
 ## verify
 
@@ -103,8 +86,7 @@ Write to <chip>: landed, but the read-back did not verify.
 firestarter verify <chip> <file>
 ```
 
-`verify` reads the chip and compares it with the file. Without `--size`, it compares as many bytes
-as the file holds.
+Compares the chip with the file. The default size is the file size.
 
 ## blank
 
@@ -112,8 +94,7 @@ as the file holds.
 firestarter blank <chip>
 ```
 
-`blank` reads the chip and makes sure that each byte is blank. Without `--size`, it checks the full
-chip.
+Checks that each byte is blank. The default size is the full chip.
 
 ## Options of verify and blank
 
@@ -124,13 +105,11 @@ chip.
 | `-f`, `--force` | Continue also when the VPP or the chip ID does not agree with the database. |
 | `--full` | Show each range that is different, not only the first. |
 
-The CLI refuses a region that goes past the end of the chip before it opens the port. `verify`
-also refuses a `--size` that is larger than the file.
+The CLI refuses a region past the end of the chip, and a `verify --size` larger than the file.
 
-With `--full`, the output shows a number of ranges, then a line `… and N more ranges, M bytes`. A
-last line gives one of these results: `blank/contact`, `address-line`, `match` or
-`indeterminate`. `blank/contact` means that almost all bytes read as `0xFF`. Then the chip is
-blank, or it does not touch the socket contacts.
+With `--full`, the last line gives one of these results: `blank/contact`, `address-line`,
+`match` or `indeterminate`. `blank/contact`: almost all bytes read `0xFF`. The chip is blank, or
+it has no contact with the socket.
 
 ## erase
 
@@ -138,9 +117,7 @@ blank, or it does not touch the socket contacts.
 firestarter erase <chip>
 ```
 
-`erase` erases an electrically erasable chip. It does not erase a UV-EPROM or an SRAM. It refuses
-a protocol `0x05` chip with `Erase not supported for <chip>`, because that chip erases each page
-when it writes it.
+Erases an electrically erasable chip. Not for a UV-EPROM, an SRAM or a protocol `0x05` chip.
 
 | Option | What it does |
 |---|---|
@@ -149,9 +126,8 @@ when it writes it.
 | `-f`, `--force` | Erase also when the VPP or the chip ID does not agree with the database. |
 | `--ignore-unsupported` | Exit with 0, not 1, when the chip has no erase. |
 
-`erase -b` does the check after the erase. `write -b` skips the check before the write. You cannot
-use `-s` and `-b` together. For all ranges that are not blank, run
-`firestarter blank <chip> --full` after the erase.
+`erase -b` checks after the erase. `write -b` skips the check before the write. `-s` and `-b`
+cannot be used together. For all ranges that are not blank: `firestarter blank <chip> --full`.
 
 ## Exit codes
 

@@ -2,8 +2,7 @@
 
 # Pin Maps
 
-Each chip in the database has one pin map. The pin map tells Firestarter which signal is on each
-pin of the chip. You do not select it: the database gives it for the part number.
+Each chip in the database has one pin map: the signal on each pin of the chip.
 
 ## Show the pin map of a chip
 
@@ -16,10 +15,7 @@ A signal name with `/` is active low. `NC` is a pin that the chip does not conne
 
 ## Where the chip goes in the socket
 
-The socket has 32 pins. A smaller chip goes in the end of the socket that is away from socket
-pin 1. The steps are in [Prepare the programmer](Reading-Chips#prepare-the-programmer).
-
-A 24-pin chip starts at socket pin 5, so chip pin N is at socket pin N + 4:
+Refer to [Prepare the programmer](Reading-Chips#prepare-the-programmer). A 24-pin chip starts at socket pin 5, so chip pin N is at socket pin N + 4:
 
 | Chip pins | Socket pins | Note |
 |---|---|---|
@@ -46,8 +42,8 @@ chips.
 
 ## Your own pin maps
 
-You can add pin maps in `~/.firestarter/pin-maps.json`. They have priority over the shipped pin
-maps. Refer to [Commands](Commands#files).
+Pin maps in `~/.firestarter/pin-maps.json` have priority over the shipped pin maps. Refer to
+[Commands](Commands#files).
 
 The Arduino pins and the control register of the shield are in
 [PINOUTS.md](https://github.com/henols/firestarter_fw/blob/main/PINOUTS.md) in the firmware

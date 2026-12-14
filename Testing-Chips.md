@@ -2,30 +2,26 @@
 
 # Testing Chips
 
-The database has hundreds of chips, but only a small number of them passed a test on real
-hardware.
-`firestarter dev test` tests one chip on your programmer and makes a report. Your report tells the
-project if the database entry for that chip works.
+`firestarter dev test` tests one chip and makes a report. The report shows if the database entry
+for that chip works.
 
 The chips that passed are in
 [VALIDATED-EPROMS.md](https://github.com/henols/firestarter/blob/main/VALIDATED-EPROMS.md). Before
 you test, look at the
 [open chip test reports](https://github.com/henols/firestarter/issues?q=is%3Aissue+is%3Aopen+label%3Adev-test).
-Your chip can already have an open report. A comment on that report helps more than a new report.
+If your chip has an open report, add a comment to it.
 
 ```bash
 firestarter dev test <chip>
 ```
 
-`dev test` is in the stable release. It is in the `dev` group, but it is a normal user command.
-
 ## WARNING: the test writes to the chip
 
-**`dev test` writes to the chip each time that it runs. It does not ask you first, and it has no
-read-only mode. Use a blank chip, or a chip with data that you do not need.**
+**`dev test` writes to the chip each time that it runs, with no confirmation. Use a blank chip,
+or a chip with data that you do not need.**
 
-- A **UV-EPROM** gets one small slot for each run. The slots start at the top of the chip and go
-  down. The rest of the chip does not change. The report shows the number of slots that are left. You can test a UV-EPROM that has data, if it has free slots.
+- A **UV-EPROM** gets one small slot for each run, from the top of the chip down. The rest of the
+  chip does not change. The report shows the number of slots that are left.
 - **All other chips** get a full write. All data on the chip is lost.
 
 Before the test, do the steps in
@@ -36,13 +32,11 @@ Before the test, do the steps in
 The test runs each operation that the chip supports: write, read back, compare, erase and blank
 check. It gives a result for each step.
 
-It does the write and compare three times, and it reads the chip three times. Then it compares the
-runs. A difference between runs can show a problem in the setup, for example a low supply voltage or
-a bad socket contact. Such a problem is not a fault of the chip.
+It does the write and compare three times, reads the chip three times, and compares the runs. A
+difference between runs shows a setup problem, for example a low supply voltage or a bad contact.
 
-`--fast` does one write and compare only. It is a weaker test: with one run, there is nothing to
-compare. The project does not use a `--fast` report as evidence that a chip works. Use `--fast` only to
-try something quickly.
+`--fast` does one write and compare only. A `--fast` report is not accepted as evidence that a
+chip works.
 
 The exit code is 0 when all steps pass, 2 for a marginal result, and 1 for a failure. A chip ID
 that does not agree with the database is a failure.
@@ -52,13 +46,9 @@ that does not agree with the database is a failure.
 The test writes the report to `~/.firestarter/reports/`, as `dev-test-<chip>.json` and
 `dev-test-<chip>.md`.
 
-At the end, the test asks you if it can file the report as a GitHub issue:
-
-- If the `gh` CLI is installed and logged in, it files the issue for you. If an issue for the same
-  result exists, it adds a comment to that issue.
-- If `gh` is not available, it prints a link that opens a filled-in issue form.
-
-`--submit` files the report with no question. This makes a public issue.
+At the end, the test offers to file the report as a public GitHub issue. With the `gh` CLI
+logged in, it files the issue, or comments on an existing issue for the same result. Without `gh`,
+it prints a link to a filled-in issue form. `--submit` files the report with no question.
 
 ## Report by hand
 
@@ -72,6 +62,5 @@ If the submit step fails, open an issue at
 
 ## What happens to a report
 
-A report does not change the database automatically. A maintainer compares each report with the
-datasheet of the chip. A chip that passes goes into the validated list. A failure report is as
-useful as a pass, because it can get a database entry corrected.
+A maintainer compares each report with the datasheet of the chip. A chip that passes goes into
+the validated list. A failure report can get a database entry corrected.

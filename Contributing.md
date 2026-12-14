@@ -4,20 +4,19 @@
 
 ## Report a problem
 
-Report each problem and each feature request in the issue tracker of
-[henols/firestarter](https://github.com/henols/firestarter/issues). This tracker is for all parts
-of Firestarter. The `firestarter_app`, `firestarter_fw` and `firestarter_ui` repositories do not
+Report problems and feature requests in
+[henols/firestarter](https://github.com/henols/firestarter/issues). The other repositories do not
 accept issues.
 
 Before you report, look at the [open issues](https://github.com/henols/firestarter/issues) and the
 [open chip test reports](https://github.com/henols/firestarter/issues?q=is%3Aissue+is%3Aopen+label%3Adev-test).
 If your problem has an open issue, add a comment to that issue.
 
-Include this data in the report:
+Include:
 
 - The output of `firestarter --version` and `firestarter fw`.
 - Your board flag, for example `uno`, and the revision printed on your shield.
-- The command that failed, and all its output. Run the command with `-v` for more output.
+- The command that failed, run with `-v`, and all its output.
 - Your operating system and its version.
 - For a firmware install problem, the output of `firestarter -v fw -i -b <board>`.
 
@@ -29,8 +28,6 @@ To test a chip and send the result, use `firestarter dev test`. Refer to
 [Testing Chips](Testing-Chips).
 
 ## Send a pull request
-
-Send a pull request to the repository that has the code that you change:
 
 | Change | Repository |
 |---|---|

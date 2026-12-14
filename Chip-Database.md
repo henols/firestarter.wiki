@@ -2,9 +2,8 @@
 
 # Chip Database
 
-The CLI includes a database of chips from many manufacturers. Each entry tells Firestarter how to
-operate one chip: its size, its voltages, its pin map and its programming protocol. This page tells
-you what the entries mean, and how to add or change an entry in your own file.
+Each database entry gives the size, the voltages, the pin map and the programming protocol of
+one chip.
 
 `firestarter info <chip>` shows the entry of a chip. `firestarter info -c <chip>` prints it as
 JSON.
@@ -13,7 +12,7 @@ JSON.
 
 | `support_status` | What the CLI does |
 |---|---|
-| `supported` | All commands. The project expects the chip to work. It does not mean that somebody tested it. Refer to [Testing Chips](Testing-Chips). |
+| `supported` | All commands. Tested chips: [Testing Chips](Testing-Chips). |
 | `read-only` | `read` and `dev read` only. A write or an erase can damage the chip on this shield. |
 | `adapter-required` | No chip command. The chip needs an adapter between the socket and the chip. |
 | `protocol-not-implemented` | No chip command. Firestarter cannot program this chip family. |
@@ -23,8 +22,8 @@ reason.
 
 ## Programming protocols
 
-Each entry has a protocol number. The protocol tells the firmware how to write, erase and identify
-the chip. `info` shows it on the `Protocol:` line.
+The protocol tells the firmware how to write, erase and identify the chip. `info` shows it on the
+`Protocol:` line.
 
 | Protocol | Chip family | Examples | Programming voltage |
 |---|---|---|---|
@@ -84,7 +83,7 @@ The database groups the entries by manufacturer. Each entry has this shape:
 
 | Field | Meaning |
 |---|---|
-| `part_number` | The part number. A comma separates alternative part numbers of the same chip. You can give each of them on the command line. |
+| `part_number` | The part number. A comma separates alternative part numbers of the same chip. Each one works on the command line. |
 | `pinout` | The pin map of the chip. Refer to [Pin Maps](Pin-Maps). |
 | `support_status` | Refer to [Support status](#support-status). |
 | `unsupported_reason` | Why the entry is not `supported`. |
@@ -109,7 +108,7 @@ erasable, and `0x20` means that it gives a readable ID.
 
 ## Your override file
 
-You can add entries, or change the shipped entries, in your own file:
+Add entries, or change the shipped entries, in:
 
 ```
 ~/.firestarter/database.json
@@ -145,8 +144,6 @@ This example sets a VPP of 13 V for the W27C512:
   ]
 }
 ```
-
-Run `firestarter info <chip>` to make sure that the CLI uses your values.
 
 A missing field stops the CLI with an error. An override file from 2.0.x does not load: the old
 fields `vcc`, `vdd`, `vpp` and `pulse_duration` are now `vcc_mv`, `vdd_mv`, `vpp_mv` and
