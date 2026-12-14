@@ -7,14 +7,16 @@ and the firmware on your board, and checks that they work together.
 
 ## What you need
 
-- One of these boards. Look at the main chip of your board to find its board flag:
+- One of these boards:
 
-  | Your board | Board flag | Chip marking | Notes |
-  |---|---|---|---|
-  | Arduino Uno | `uno` | `ATMEGA328P` | |
-  | Arduino Leonardo | `leonardo` | `ATMEGA32U4` | |
-  | Uno-shaped board with a 328PB | `uno328pb` | `ATMEGA328PB`, with a **B** at the end | It looks the same as an Uno. Only the chip marking is different. |
-  | MicroPetal Uno | `micropetal` | `PY32F071` | Beta only. Use a pre-release CLI. |
+  | Board | Board flag |
+  |---|---|
+  | Arduino Uno | `uno` |
+  | Arduino Leonardo | `leonardo` |
+  | Arduino Uno - 328PB | `uno328pb` |
+  | MicroPetal Uno\* | `micropetal` |
+
+  \* Beta.
 
 - An RURP shield, any revision.
 - Python 3. `pip` tells you if your Python is too old for the CLI.
@@ -41,7 +43,7 @@ A stable version has no `b` and no `rc` in it. To try a pre-release, refer to
 
 ## 2. Install the firmware
 
-1. Remove the chip from the socket.
+1. Remove the chip from the socket. Keep the socket empty during the install.
 2. Connect the board to the computer with a USB cable.
 3. Install the firmware. Use your board flag, for example:
 
@@ -56,7 +58,7 @@ Read the board notes for your board before the first install.
 
 ### Board notes
 
-#### Arduino Uno, Leonardo and 328PB boards
+#### Arduino boards
 
 The CLI installs the firmware with avrdude. If avrdude stops with a signature error, you used the
 wrong board flag.
@@ -72,22 +74,22 @@ The newest CLI looks for avrdude on your `PATH`, in the Arduino IDE and in Platf
 none, it asks, then downloads avrdude for your computer to `~/.firestarter/tools/`. An older CLI
 looks only on your `PATH`.
 
-#### MicroPetal Uno (beta)
+You can also install a firmware file by hand. Download `firestarter_<board>.hex` from the
+[firmware releases](https://github.com/henols/firestarter_fw/releases) and write it with avrdude.
+Use a release with the same first two version numbers as your CLI.
 
-**WARNING: Nobody has checked the socket commands of the MicroPetal on real hardware.** Before
-you put a chip in the socket, do sections 1 to 3 of the
-[board-arrival checklist](https://github.com/henols/firestarter_fw/blob/main/platform/py32f071/BRING-UP.md).
+#### MicroPetal Uno
 
-**WARNING: Keep the socket empty during each firmware install.** The ROM loader of the board
-controls the pins during the install, not Firestarter.
+For the first install, put the board in boot mode:
 
-The CLI does not use avrdude. It installs the firmware through the ROM loader of the board.
+1. Disconnect USB.
+2. Put the BOOT jumper on J3 pins 1 and 3.
+3. Connect USB.
+4. Install the firmware as above.
+5. Disconnect USB, remove the jumper, and connect USB again.
 
-For the first install only, put the board in upload mode. Refer to
-[Put the board in upload mode](https://github.com/AndersBNielsen/MicroPetal/blob/main/software/docs/ARDUINO-START.md#4-put-the-board-in-upload-mode)
-in the [MicroPetal](https://github.com/AndersBNielsen/MicroPetal) repository. Then install the
-firmware as above. Later installs do not need upload mode. If the CLI tells you to fit the BOOT
-jumper, do the first-install step again.
+Later installs do not need the jumper. If the CLI tells you to fit the BOOT jumper, do these
+steps again.
 
 ## 3. Check the board
 
@@ -123,13 +125,6 @@ completion.
   [Your override file](Chip-Database#your-override-file).
 - Remove the line `eval "$(register-python-argcomplete firestarter)"` from your shell startup
   file, and add the line from [Shell completion](Commands#shell-completion).
-
-## Install a firmware file by hand
-
-The CLI installs the firmware for you. For an Arduino board, you can also download
-`firestarter_<board>.hex` from the
-[firmware releases](https://github.com/henols/firestarter_fw/releases) and write it with avrdude.
-Use a release with the same first two version numbers as your CLI.
 
 ## If something goes wrong
 
