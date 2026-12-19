@@ -32,19 +32,22 @@ If a byte is not blank, the CLI stops before the write:
 Refusing write to <chip>: not blank at 0x000123, v: 0x4F.
 ```
 
-| Chip | Erase before the write | Blank check before the write |
-|---|---|---|
-| UV-EPROM | No. Erase it with UV light first. | Yes |
-| Electrically erasable EPROM and flash (protocols `0x06`, `0x07`, `0x08`, `0x0B`, `0x10`) | Yes | Only with `--skip-erase`, or for a NOR flash (`0x06`) write that does not start at address 0 |
-| 28C EEPROM (`0x0D`) and page-write flash (`0x05`) | No. The chip erases each page when it writes it. | No |
-| SRAM, FRAM and NVRAM | No | No. These chips have no blank state. |
+| Chip | Erase before the write |
+|---|---|
+| UV-EPROM | No. Erase it with UV light first. |
+| Electrically erasable EPROM and flash (protocols `0x06`, `0x07`, `0x08`, `0x0B`, `0x10`) | Yes |
+| 28C EEPROM (`0x0D`) and page-write flash (`0x05`) | No. The chip erases each page when it writes it. |
+| SRAM, FRAM and NVRAM | No |
+
+The write does no blank check before it starts. The firmware checks each byte that it writes, so a
+bit that cannot change shows as a write failure. To check a chip first, use `firestarter blank`.
 
 ### Write options
 
 | Option | What it does |
 |---|---|
 | `-a`, `--address` | The start address, in decimal or in hexadecimal with `0x`. |
-| `-b`, `--no-blank-check` | Skip the blank check. The erase still occurs. |
+| `-b`, `--no-blank-check` | No effect. The CLI accepts it so that old scripts continue to work. |
 | `--skip-erase` | Skip the erase too. |
 | `-f`, `--force` | Write also when the VPP or the chip ID does not agree with the database. |
 | `--vpe-as-vpp` | Put the VPE rail on the VPP pin, and not the dropped VPP. |
@@ -68,8 +71,8 @@ be a multiple of the page size.
 ### A19 on socket pin 1
 
 On some 8 Mbit UV-EPROMs, for example the 27C080, pin 1 is address line A19. On a Rev 2.x shield,
-solder jumper JP5 must be cut for these chips. `write` and `erase` ask for a confirmation. Without
-a terminal, the CLI refuses the operation. Refer to [JP5 on Rev 2.x](Shield-Revisions#jp5-on-rev-2x).
+solder jumper JP5 must be cut for these chips. The CLI cannot see the jumper, so it does not ask.
+Refer to [JP5 on Rev 2.x](Shield-Revisions#jp5-on-rev-2x).
 
 ## Check the write with --verify
 
@@ -117,7 +120,8 @@ it has no contact with the socket.
 firestarter erase <chip>
 ```
 
-Erases an electrically erasable chip. Not for a UV-EPROM, an SRAM or a protocol `0x05` chip.
+Erases an electrically erasable chip. Not for a UV-EPROM or an SRAM. A protocol `0x05` chip needs
+firmware 3.2.2 or later.
 
 | Option | What it does |
 |---|---|
@@ -126,7 +130,7 @@ Erases an electrically erasable chip. Not for a UV-EPROM, an SRAM or a protocol 
 | `-f`, `--force` | Erase also when the VPP or the chip ID does not agree with the database. |
 | `--ignore-unsupported` | Exit with 0, not 1, when the chip has no erase. |
 
-`erase -b` checks after the erase. `write -b` skips the check before the write. `-s` and `-b`
+`erase -b` checks after the erase. `write -b` has no effect. `-s` and `-b`
 cannot be used together. For all ranges that are not blank: `firestarter blank <chip> --full`.
 
 ## Exit codes

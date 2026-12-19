@@ -8,17 +8,24 @@ one chip.
 `firestarter info <chip>` shows the entry of a chip. `firestarter info -c <chip>` prints it as
 JSON.
 
-## Support status
+An entry holds only facts about the chip. It has no support status. Tested chips are in
+[Testing Chips](Testing-Chips).
 
-| `support_status` | What the CLI does |
+## When the CLI refuses a chip
+
+The CLI refuses a chip command only when the shield cannot do it. It calculates the reason from
+the facts in the entry:
+
+| Reason | `--force` |
 |---|---|
-| `supported` | All commands. Tested chips: [Testing Chips](Testing-Chips). |
-| `read-only` | `read` and `dev read` only. A write or an erase can damage the chip on this shield. |
-| `adapter-required` | No chip command. The chip needs an adapter between the socket and the chip. |
-| `protocol-not-implemented` | No chip command. Firestarter cannot program this chip family. |
+| The entry has no programming protocol. | No effect |
+| The programming voltage is more than 25 V. | No effect |
+| CE, OE or an address line is on a socket pin that the shield cannot drive. The chip needs an adapter. | No effect |
+| The pin map has too few address lines for the size of the chip. | No effect |
+| The operating voltage is less than 4.5 V. The shield supplies 5 V. | Continues, with a warning |
 
-`info` and `search` show all entries. For an entry that is not `supported`, `info` shows the
-reason.
+`info` and `search` show all entries. When the CLI cannot program an entry, `info` shows the
+reason on the `Cannot program:` line.
 
 ## Programming protocols
 
@@ -38,8 +45,8 @@ The protocol tells the firmware how to write, erase and identify the chip. `info
 
 On a protocol with no programming voltage, the firmware never switches on the high voltage.
 
-- **`0x05`**: the chip erases each page when it writes it. `erase` refuses these chips. A write
-  needs the page size of the chip.
+- **`0x05`**: the chip erases each page when it writes it. `erase` sends the software
+  chip-erase sequence. It needs firmware 3.2.2 or later. A write needs the page size of the chip.
 - **`0x06`**: `write` erases the chip before the write.
 - **`0x07`** and **`0x08`**: VPP goes to pin 1 or to /OE, one byte at a time, with a check of each
   byte. Some electrically erasable chips, for example the W27C512, also use `0x07`. `erase`
@@ -63,7 +70,6 @@ The database groups the entries by manufacturer. Each entry has this shape:
 {
   "part_number": "W27C512,W27E512",
   "pinout": "DIP28_27512",
-  "support_status": "supported",
   "electrical": {
     "pin_count": 28,
     "size_bytes": 65536,
@@ -85,14 +91,12 @@ The database groups the entries by manufacturer. Each entry has this shape:
 |---|---|
 | `part_number` | The part number. A comma separates alternative part numbers of the same chip. Each one works on the command line. |
 | `pinout` | The pin map of the chip. Refer to [Pin Maps](Pin-Maps). |
-| `support_status` | Refer to [Support status](#support-status). |
-| `unsupported_reason` | Why the entry is not `supported`. |
 | `electrical.pin_count` | 24, 28 or 32. |
 | `electrical.size_bytes` | The size of the chip, in bytes. |
 | `electrical.type` | `UV-EPROM`, `EEPROM`, `Flash/EEPROM` or `SRAM`. `EEPROM` and `Flash/EEPROM` are electrically erasable. |
 | `electrical.vcc_mv` | The operating supply voltage, in millivolts. |
 | `electrical.vdd_mv` | The supply voltage for programming. The shield supplies 5 V only. `info` shows a warning when this value is higher. |
-| `electrical.vpp_mv` | The programming voltage, in millivolts. It is used only on the protocols with a programming voltage. Adjust the shield to it before a write. |
+| `electrical.vpp_mv` | The programming voltage, in millivolts. Only an entry with a programming voltage (protocols `0x07`, `0x08`, `0x0B` and `0x10`) and a VPP pin has it. Adjust the shield to it before a write. |
 | `programming.algorithm` | The protocol number. |
 | `programming.pulse_duration_us` | The program pulse, in microseconds. `write --pulse-us` changes it for one write. |
 | `programming.chip_id_check` | `true` when the chip can give a manufacturer and device ID. |

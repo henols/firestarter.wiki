@@ -65,7 +65,8 @@ pin-1 VPP switch. The silkscreen reads "Cut for ROMs with A19 on P1".
 - Cut JP5 for a chip with address line A19 on pin 1, for example the 27C080 and M27C801.
 
 **WARNING: If JP5 is bridged, a write or an erase puts the programming voltage on A19 of these
-chips. The chip can be damaged.** `write` and `erase` ask you to confirm that JP5 is cut.
+chips. The chip can be damaged.** The CLI cannot see if JP5 is cut, so it does not ask. Cut JP5
+before you write or erase one of these chips.
 
 ## Adjust the programming voltage
 
