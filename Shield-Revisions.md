@@ -49,8 +49,8 @@ These revisions cannot connect VPP to pin 21 of a 24-pin chip.
 
 JP4 has three pads. The square common pad is at the corner.
 
-- **28-pin pole, toward the ZIF socket**: for a 28-pin chip with VPP on pin 1.
-- **24-pin pole, toward the board edge**: for a 24-pin chip with VPP on pin 21, for example a 2716.
+- **28-pin pole, toward the board edge**: for a 28-pin chip with VPP on pin 1.
+- **24-pin pole, toward the ZIF socket**: for a 24-pin chip with VPP on pin 21, for example a 2716.
 - **No jumper**: for all other chips.
 
 **CAUTION: The 24-pin pole connects socket pin 1 to socket pin 25. On a 28-pin or 32-pin chip,
