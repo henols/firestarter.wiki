@@ -88,6 +88,36 @@ firestarter hw
 The CLI and the firmware must have the same major and minor version. A Rev 2.0 to 2.3 shield
 shows `Rev 2.0-class`.
 
+## 4. Shell completion
+
+From CLI 3.3.2b3, tab completion works after the install. It completes the commands, the options
+and the chip names. You do not edit a shell startup file. Open a new terminal after the install.
+
+| Shell | What the install does |
+|---|---|
+| Bash | The package installs the completion script, and bash-completion loads it. This works for pip, `pip --user`, venv and pipx installs. Bash needs the bash-completion package. Most Linux systems have it. On macOS: `brew install bash-completion@2`. |
+| Fish | The first `firestarter` command writes `~/.config/fish/completions/firestarter.fish`. |
+| Zsh with oh-my-zsh | The first `firestarter` command writes `$ZSH_CUSTOM/completions/_firestarter`. |
+| Zsh without oh-my-zsh | Nothing. Do the step below. |
+
+For zsh without oh-my-zsh, add this line to `~/.zshrc`:
+
+```zsh
+eval "$(_FIRESTARTER_COMPLETE=zsh_source firestarter)"
+```
+
+Or write the script to `~/.zfunc` one time:
+
+```zsh
+mkdir -p ~/.zfunc
+_FIRESTARTER_COMPLETE=zsh_source firestarter > ~/.zfunc/_firestarter
+```
+
+Then add `fpath+=(~/.zfunc)` to `~/.zshrc`, before the `compinit` line.
+
+If completion does not work, or for PowerShell, refer to
+[Shell completion](Commands#shell-completion).
+
 Next: [Reading Chips](Reading-Chips).
 
 ## Upgrade
@@ -103,8 +133,8 @@ firestarter fw -i -b <board>
 
 - Write your override file again with the current field names. Refer to
   [Your override file](Chip-Database#your-override-file).
-- Replace `eval "$(register-python-argcomplete firestarter)"` in your shell startup file with the
-  line from [Shell completion](Commands#shell-completion).
+- Remove `eval "$(register-python-argcomplete firestarter)"` from your shell startup file.
+  Refer to [4. Shell completion](#4-shell-completion).
 
 ## Troubleshooting
 
