@@ -20,7 +20,7 @@ the facts in the entry:
 |---|---|
 | The entry has no programming protocol. | No effect |
 | The programming voltage is more than 25 V. | No effect |
-| CE, OE or an address line is on a socket pin that the shield cannot drive. The chip needs an adapter. | No effect |
+| CE, OE or an address line is on a socket pin that the shield cannot drive. The chip is not supported. | No effect |
 | The pin map has too few address lines for the size of the chip. | No effect |
 | The operating voltage is less than 4.5 V. The shield supplies 5 V. | Continues, with a warning |
 

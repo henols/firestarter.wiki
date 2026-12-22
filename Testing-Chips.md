@@ -58,7 +58,7 @@ If the submit step fails, open an issue at
 
 - The part number and the manufacturer marking on the chip.
 - All output of the test.
-- Special conditions, for example a chip from a used board, bent pins, or a socket adapter.
+- Special conditions, for example a chip from a used board or bent pins.
 
 ## What happens to a report
 
