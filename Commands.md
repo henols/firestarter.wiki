@@ -94,12 +94,11 @@ The CLI keeps its files in `~/.firestarter`. If you set the environment variable
 
 ## Shell completion
 
-Tab completion completes the commands, the options and the chip names. From CLI 3.3.2b3, it
-works after the install for Bash, Fish and Zsh with oh-my-zsh. Refer to
+Tab completion completes the commands, the options and the chip names. It works after the
+install for Bash, Fish and Zsh with oh-my-zsh. Refer to
 [Shell completion](Install#4-shell-completion).
 
-For an earlier CLI, for zsh without oh-my-zsh, or when the automatic completion does not work,
-do this:
+For zsh without oh-my-zsh, or when the automatic completion does not work, do this:
 
 | Shell | What to do |
 |---|---|

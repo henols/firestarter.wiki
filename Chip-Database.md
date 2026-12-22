@@ -46,7 +46,7 @@ The protocol tells the firmware how to write, erase and identify the chip. `info
 On a protocol with no programming voltage, the firmware never switches on the high voltage.
 
 - **`0x05`**: the chip erases each page when it writes it. `erase` sends the software
-  chip-erase sequence. It needs firmware 3.2.2 or later. A write needs the page size of the chip.
+  chip-erase sequence. A write needs the page size of the chip.
 - **`0x06`**: `write` erases the chip before the write.
 - **`0x07`** and **`0x08`**: VPP goes to pin 1 or to /OE, one byte at a time, with a check of each
   byte. Some electrically erasable chips, for example the W27C512, also use `0x07`. `erase`
@@ -149,6 +149,4 @@ This example sets a VPP of 13 V for the W27C512:
 }
 ```
 
-A missing field stops the CLI with an error. An override file from 2.0.x does not load: the old
-fields `vcc`, `vdd`, `vpp` and `pulse_duration` are now `vcc_mv`, `vdd_mv`, `vpp_mv` and
-`pulse_duration_us`, with numbers and no units.
+A missing field stops the CLI with an error.

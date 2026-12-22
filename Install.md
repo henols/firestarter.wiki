@@ -90,8 +90,8 @@ shows `Rev 2.0-class`.
 
 ## 4. Shell completion
 
-From CLI 3.3.2b3, tab completion works after the install. It completes the commands, the options
-and the chip names. You do not edit a shell startup file. Open a new terminal after the install.
+Tab completion works after the install. It completes the commands, the options and the chip
+names. You do not edit a shell startup file. Open a new terminal after the install.
 
 | Shell | What the install does |
 |---|---|
@@ -128,13 +128,6 @@ Upgrade the CLI first, then the firmware:
 pip install --upgrade firestarter    # add --pre for a pre-release
 firestarter fw -i -b <board>
 ```
-
-### From an old CLI
-
-- Write your override file again with the current field names. Refer to
-  [Your override file](Chip-Database#your-override-file).
-- Remove `eval "$(register-python-argcomplete firestarter)"` from your shell startup file.
-  Refer to [4. Shell completion](#4-shell-completion).
 
 ## Troubleshooting
 

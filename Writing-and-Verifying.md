@@ -120,8 +120,7 @@ it has no contact with the socket.
 firestarter erase <chip>
 ```
 
-Erases an electrically erasable chip. Not for a UV-EPROM or an SRAM. A protocol `0x05` chip needs
-firmware 3.2.2 or later.
+Erases an electrically erasable chip. Not for a UV-EPROM or an SRAM.
 
 | Option | What it does |
 |---|---|
