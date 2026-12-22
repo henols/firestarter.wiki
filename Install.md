@@ -11,9 +11,7 @@
   | Arduino Uno | `uno` |
   | Arduino Leonardo | `leonardo` |
   | Arduino Uno - 328PB | `uno328pb` |
-  | MicroPetal Uno\* | `micropetal` |
-
-  \* Beta.
+  | MicroPetal Uno | `micropetal` |
 
 - An RURP shield, any revision.
 - Python 3.
@@ -22,7 +20,7 @@
 
 ```bash
 pip install firestarter          # stable
-pip install --pre firestarter    # pre-release, for the MicroPetal Uno
+pip install --pre firestarter    # pre-release
 ```
 
 With pipx:
